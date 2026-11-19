@@ -461,7 +461,7 @@ export default class GroupAdmin {
     if (!groupId || !(/^\d+$/.test(groupId))) throw new ReplyError("❎ 请输入正确的群号")
 
     const kickSingleMember = async(id, isMore = false) => {
-      if (!id || !(/^\d+$/.test(id))) throw new ReplyError("❎ 请输入正确的QQ号")
+      if (!id) throw new ReplyError("❎ 被踢ID为空")
 
       // 判断是否为主人
       if (Config.masterQQ?.includes(Number(id) || String(id))) throw new ReplyError("❎ 该命令对主人无效")
@@ -485,7 +485,7 @@ export default class GroupAdmin {
 
       const res = await group.kickMember(id, block)
       if (!res) throw new ReplyError(`❎ 踢出${id}失败`)
-      return id
+      return `${Memberinfo.card || Memberinfo.nickname}(${id})`
     }
 
     if (Array.isArray(userId)) {
@@ -493,7 +493,7 @@ export default class GroupAdmin {
       for (const id of userId) {
         kickedIds.push(await kickSingleMember(id, true))
       }
-      return `✅ 已将「${kickedIds.join("，")}」踢出群聊`
+      return `✅ 已将「${kickedIds.join(" ")}」踢出群聊`
     } else {
       return `✅ 已将「${await kickSingleMember(userId)}」踢出群聊`
     }

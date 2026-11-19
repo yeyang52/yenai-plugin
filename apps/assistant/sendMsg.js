@@ -53,7 +53,7 @@ export class SendMsg extends plugin {
       bot = this.Bot
     }
 
-    if (!/^\d+$/.test(qq)) return e.reply("❎ QQ号不正确，人家做不到的啦>_<~")
+    if (!qq) return e.reply("❎ QID为空")
 
     if (!e.message[0].text) e.message.shift()
 

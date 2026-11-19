@@ -75,7 +75,7 @@ export class GroupVerify extends plugin {
     let qq = e.message.find(item => item.type == "at")?.qq
     if (!qq) qq = e.msg.replace(/#|绕过验证/g, "").trim()
 
-    if (!(/\d{5,}/.test(qq))) return e.reply("❎ 请输入正确的QQ号")
+    // if (!(/\d{5,}/.test(qq))) return e.reply("❎ 请输入正确的QQ号")
 
     if (qq == (e.bot ?? Bot).uin) return
     qq = Number(qq) || String(qq)

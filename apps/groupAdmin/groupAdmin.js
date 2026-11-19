@@ -181,7 +181,7 @@ export class GroupAdmin extends plugin {
     if (!common.checkPermission(e, "master", "owner")) return
     let qq = e.message.filter(item => item.type == "at").map(item => item.qq)
     if (qq.length < 1) qq = [ e.msg.replace(/#|(设置|取消)管理/g, "").trim() ]
-    if (!qq || !(/\d{5,}/.test(qq))) return e.reply("❎ 请输入正确的QQ号")
+    if (!qq) return e.reply("❎ QID为空")
     try {
       let add = /设置管理/.test(e.msg)
       let names = []

@@ -24,7 +24,7 @@
 }
 
 @mixin glass-effect {
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.5);
     box-shadow: 0 8px 32px 0 rgba(51, 51, 52, 0.5), inset 3px 3px 10px 0px rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -984,5 +984,125 @@ li {
                 color: #2e2e2e;
             }
         }
+    }
+}
+
+.mainHardware {
+    gap: 10px;
+
+    .li {
+        @extend %box-bg-style;
+        flex: 1;
+        padding: 12px;
+    }
+
+    .resource-heading {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        color: #4f5c6e;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: left;
+    }
+
+    .resource-icon {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .resource-icon--cpu {
+        color: #7084cf;
+    }
+
+    .resource-icon--gpu {
+        color: #d29a55;
+    }
+
+    .resource-icon--ram {
+        color: #4c9f93;
+    }
+
+    .resource-icon--swap {
+        color: #9874c8;
+    }
+
+    .resource-icon--other {
+        color: #68768a;
+    }
+
+    article {
+        width: 100%;
+        max-width: 100%;
+        align-items: stretch;
+        gap: 5px;
+        margin-top: 12px;
+        text-align: left;
+        white-space: normal;
+    }
+
+    .resource-info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 5px 0;
+        border-bottom: 1px solid rgba(95, 112, 135, 0.12);
+
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+    }
+
+    .resource-info-label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #68768a;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .resource-info-icon {
+        width: 13px;
+        height: 13px;
+        flex: 0 0 13px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .resource-info-item:nth-child(3n + 1) .resource-info-icon {
+        color: #7084cf;
+    }
+
+    .resource-info-item:nth-child(3n + 2) .resource-info-icon {
+        color: #4c9f93;
+    }
+
+    .resource-info-item:nth-child(3n) .resource-info-icon {
+        color: #d29a55;
+    }
+
+    .resource-info-value {
+        color: #4e5e73;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.45;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 }

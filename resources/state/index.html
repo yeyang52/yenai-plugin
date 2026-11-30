@@ -115,11 +115,38 @@
         </div>
     </div>
 </div>
-<div class="box" data-boxInfo="主硬件">
-    <div class="title"><img src="{{_res_path}}state/icon/资源.png" class="icon">资源使用</div>
+<div class="box clear-style" data-boxInfo="主硬件">
     <ul class="mainHardware">
         {{each visualData group i}}
         <li class="li">
+            <div class="resource-heading">
+                {{if group.title == "CPU"}}
+                <svg class="resource-icon resource-icon--cpu" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+                    <path d="M9 10h6M9 14h6M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"></path>
+                </svg>
+                {{else if group.title == "GPU"}}
+                <svg class="resource-icon resource-icon--gpu" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+                    <path d="M8 21h8m-4-4v4m-5-12h10m-10 4h6"></path>
+                </svg>
+                {{else if group.title == "RAM"}}
+                <svg class="resource-icon resource-icon--ram" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="7" width="16" height="10" rx="2"></rect>
+                    <path d="M8 10v4m4-4v4m4-4v4M7 17v3m5-3v3m5-3v3M7 4v3m5-3v3m5-3v3"></path>
+                </svg>
+                {{else if group.title == "SWAP"}}
+                <svg class="resource-icon resource-icon--swap" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                    <path d="M8 9h8m-8 4h5m-5 4h8"></path>
+                </svg>
+                {{else}}
+                <svg class="resource-icon resource-icon--other" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"></path>
+                </svg>
+                {{/if}}
+                <span>{{group.title}}</span>
+            </div>
             <div class="container-box" data-num="{{group.inner}}" id="box">
                 <div class="circle-outer"></div>
                 <svg>
@@ -131,13 +158,55 @@
                         style="stroke-dashoffset:{{group.percentage.per}}"></circle>
                 </svg>
             </div>
-            <article>
-                <summary>{{group.title}}</summary>
+            <article class="resource-meta">
                 {{if group.detailed}}
-                <div class="detailed">{{group.detailed}}</div>
+                <div class="resource-info-item">
+                    <div class="resource-info-label">
+                        <svg class="resource-info-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 6h12M9 12h12M9 18h12"></path>
+                            <circle cx="4" cy="6" r="1"></circle>
+                            <circle cx="4" cy="12" r="1"></circle>
+                            <circle cx="4" cy="18" r="1"></circle>
+                        </svg>
+                        <span>
+                            {{if group.title == "CPU"}}处理器型号
+                            {{else if group.title == "GPU"}}显卡型号
+                            {{else if group.title == "RAM"}}内存频率
+                            {{else if group.title == "SWAP"}}可用空间
+                            {{else if group.title == "Node"}}Node.js 版本
+                            {{else}}设备信息
+                            {{/if}}
+                        </span>
+                    </div>
+                    <div class="resource-info-value">{{group.detailed}}</div>
+                </div>
                 {{/if}}
-                {{each group.info info}}
-                <p>{{info}}</p>
+                {{each group.info info index}}
+                {{if info}}
+                <div class="resource-info-item">
+                    <div class="resource-info-label">
+                        <svg class="resource-info-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 6h12M9 12h12M9 18h12"></path>
+                            <circle cx="4" cy="6" r="1"></circle>
+                            <circle cx="4" cy="12" r="1"></circle>
+                            <circle cx="4" cy="18" r="1"></circle>
+                        </svg>
+                        <span>
+                            {{if group.title == "CPU"}}核心与主频
+                            {{else if group.title == "GPU" && index == 0}}显存占用
+                            {{else if group.title == "GPU"}}厂商与温度
+                            {{else if group.title == "RAM" && index == 0}}内存用量
+                            {{else if group.title == "RAM"}}缓冲区 / 缓存
+                            {{else if group.title == "SWAP"}}交换空间用量
+                            {{else if group.title == "Node" && index == 0}}进程内存
+                            {{else if group.title == "Node"}}堆内存（总量 / 已用）
+                            {{else}}详细信息
+                            {{/if}}
+                        </span>
+                    </div>
+                    <div class="resource-info-value">{{info}}</div>
+                </div>
+                {{/if}}
                 {{/each}}
             </article>
         </li>

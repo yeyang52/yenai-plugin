@@ -83,8 +83,8 @@
   border-radius: 50%;
   background: var(--bg);
 }
-.mainHardware svg,
-.HardDisk_li .left svg {
+.mainHardware .container-box > svg,
+.HardDisk_li .left .container-box > svg {
   width: 100%;
   height: 100%;
   position: absolute;
@@ -93,8 +93,8 @@
   z-index: 1;
   transform: rotate(-90deg);
 }
-.mainHardware svg circle,
-.HardDisk_li .left svg circle {
+.mainHardware .container-box > svg circle,
+.HardDisk_li .left .container-box > svg circle {
   cy: calc(var(--circle) / 2);
   cx: calc(var(--circle) / 2);
   r: calc(var(--circle) / 2);
@@ -199,9 +199,9 @@ li {
   list-style: none;
 }
 
-.box[data-boxInfo=系统信息] > div, .box:not(.clear-style) {
+.mainHardware .li, .box[data-boxInfo=系统信息] > div, .box:not(.clear-style) {
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.5);
   box-shadow: 0 8px 32px 0 rgba(51, 51, 52, 0.5), inset 3px 3px 10px 0px rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -879,4 +879,106 @@ li {
 .box[data-boxInfo=系统信息] > div .sysData .secondary {
   font-size: 12px;
   color: #2e2e2e;
+}
+
+.mainHardware {
+  gap: 10px;
+}
+.mainHardware .li {
+  flex: 1;
+  padding: 12px;
+}
+.mainHardware .resource-heading {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #4f5c6e;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+.mainHardware .resource-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mainHardware .resource-icon--cpu {
+  color: #7084cf;
+}
+.mainHardware .resource-icon--gpu {
+  color: #d29a55;
+}
+.mainHardware .resource-icon--ram {
+  color: #4c9f93;
+}
+.mainHardware .resource-icon--swap {
+  color: #9874c8;
+}
+.mainHardware .resource-icon--other {
+  color: #68768a;
+}
+.mainHardware article {
+  width: 100%;
+  max-width: 100%;
+  align-items: stretch;
+  gap: 5px;
+  margin-top: 12px;
+  text-align: left;
+  white-space: normal;
+}
+.mainHardware .resource-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(95, 112, 135, 0.12);
+}
+.mainHardware .resource-info-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.mainHardware .resource-info-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #68768a;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.mainHardware .resource-info-icon {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mainHardware .resource-info-item:nth-child(3n+1) .resource-info-icon {
+  color: #7084cf;
+}
+.mainHardware .resource-info-item:nth-child(3n+2) .resource-info-icon {
+  color: #4c9f93;
+}
+.mainHardware .resource-info-item:nth-child(3n) .resource-info-icon {
+  color: #d29a55;
+}
+.mainHardware .resource-info-value {
+  color: #4e5e73;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }/*# sourceMappingURL=index.css.map */

@@ -20,7 +20,7 @@ if (chartData) {
   let option = {
     animation: false,
     textStyle: {
-      fontFamily: "FZB, Number, \"汉仪文黑-65W\", YS, PingFangSC-Medium, \"PingFang SC\""
+      fontFamily: "jnt , FZB, Number, \"汉仪文黑-65W\", YS, PingFangSC-Medium, \"PingFang SC\""
     },
     color,
     // title: {

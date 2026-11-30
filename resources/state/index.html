@@ -123,12 +123,6 @@
             <div class="container-box" data-num="{{group.inner}}" id="box">
                 <div class="circle-outer"></div>
                 <svg>
-                    <!-- <defs>
-                        <radialGradient id="gradient{{i}}" cx="50%" cy="50%" r="60%" fx="50%" fy="50%">
-                            <stop offset="30%" stop-color="var({{group.color}}-dark)" />
-                            <stop offset="100%" stop-color="var({{group.color}}-light)" />
-                        </radialGradient>
-                    </defs> -->
                     {{if group.title == "RAM" && group?.buffcache?.isBuff}}
                     <circle id="circle" stroke="{{group.buffcache?.percentage?.color}}"
                         style="stroke-dashoffset:{{group.buffcache?.percentage?.per}}"></circle>

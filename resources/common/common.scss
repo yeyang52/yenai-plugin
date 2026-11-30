@@ -15,6 +15,11 @@ $fonts: (
     src: url(./font/MapleMono-NF-Regular.ttf) format('truetype');
 }
 
+@font-face {
+    font-family: "jnt";
+    src: url(./font/jnt.ttf) format('truetype');
+}
+
 .font-YS {
     font-family: "汉仪文黑-65W", YS, PingFangSC-Medium, "PingFang SC", sans-serif;
 }
@@ -33,7 +38,7 @@ $fonts: (
 body {
     font-size: 18px;
     color: #1e1f20;
-    font-family: 'FZB', "汉仪文黑-65W", PingFangSC-Medium, "PingFang SC", sans-serif;
+    font-family: 'jnt', 'FZB', "汉仪文黑-65W", PingFangSC-Medium, "PingFang SC", sans-serif;
     transform: scale(1.4);
     transform-origin: 0 0;
     width: 600px;

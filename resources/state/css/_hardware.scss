@@ -1,4 +1,3 @@
-@use 'shared' as *;
 @use 'base' as *;
 
 // 主硬件资源卡片
@@ -90,8 +89,8 @@
         column-gap: 5px;
 
         .used {
-            color: #263b58;
-            font-weight: 700;
+            color: #17191d;
+            font-weight: 800;
             white-space: nowrap;
         }
 
@@ -102,9 +101,9 @@
         }
 
         .total {
-            color: #778398;
+            color: #8995a7;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 500;
             white-space: nowrap;
         }
     }

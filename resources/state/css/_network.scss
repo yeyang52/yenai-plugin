@@ -83,32 +83,96 @@
         .data {
             display: flex;
             flex-direction: column;
-            font-size: 17px;
-            margin: 5px 10px;
-            margin-bottom: 10px;
-            padding: 5px 10px;
+            gap: 2px;
+            margin: 5px 10px 10px;
+            padding: 8px 14px;
             @extend %box-bag;
 
-            .row {
-                display: flex;
-                flex: 1;
+            .site-header,
+            .site-row {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 104px 128px;
+                align-items: center;
+                column-gap: 12px;
             }
 
-            .header-row {
-                font-size: 18px;
-                color: #494d53;
+            .site-header {
+                padding: 5px 10px 8px;
+                color: #778398;
+                font-size: 12px;
+                font-weight: 700;
+
+                .site-status,
+                .site-delay {
+                    text-align: center;
+                }
             }
 
-            .cell {
-                flex: 1;
-                padding: 5px;
-                text-align: center;
+            .site-row {
+                padding: 9px 10px;
+                border-top: 1px solid rgba(95, 112, 135, 0.12);
 
-                &:first-child {
-                    flex: 3;
-                    text-align: left;
+                .site-name {
+                    min-width: 0;
+                    color: #263b58;
+                    font-size: 15px;
+                    font-weight: 700;
+                    overflow-wrap: anywhere;
                 }
 
+                .site-status,
+                .site-delay {
+                    display: flex;
+                    justify-content: center;
+                    min-width: 0;
+                }
+
+                .result-badge {
+                    display: inline-flex;
+                    justify-content: center;
+                    align-items: center;
+                    min-width: 68px;
+                    max-width: 100%;
+                    padding: 5px 10px;
+                    border: 1px solid rgba(95, 112, 135, 0.12);
+                    border-radius: 999px;
+                    background: rgba(255, 255, 255, 0.48);
+                    font-size: 14px;
+                    font-weight: 700;
+                    line-height: 1.2;
+                    text-align: center;
+                    overflow-wrap: anywhere;
+                }
+
+                .latency-badge {
+                    min-width: 84px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 520px) {
+        .psTest .data {
+            padding: 6px 8px;
+
+            .site-header,
+            .site-row {
+                grid-template-columns: minmax(0, 1fr) 70px 96px;
+                column-gap: 6px;
+            }
+
+            .site-row {
+                padding: 8px 6px;
+
+                .site-name {
+                    font-size: 13px;
+                }
+
+                .result-badge {
+                    min-width: 0;
+                    padding: 4px 6px;
+                    font-size: 12px;
+                }
             }
         }
     }

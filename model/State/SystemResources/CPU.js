@@ -12,9 +12,13 @@ export default async function getCpuInfo() {
     si.get({ currentLoad: "currentLoad" })
   ])
   const currentLoad = load.currentLoad?.currentLoad
-  let { manufacturer, speed, cores, brand } = cpu ?? {}
+  const { speed, cores, physicalCores, brand } = cpu ?? {}
   if (currentLoad == null || currentLoad == undefined) return false
-  manufacturer = manufacturer?.split(" ")?.[0] ?? "unknown"
+  const coreDetails = [
+    Number.isFinite(physicalCores) && physicalCores > 0 ? `${physicalCores}核` : "",
+    Number.isFinite(cores) && cores > 0 ? `${cores}线程` : "",
+    Number.isFinite(speed) && speed > 0 ? `${speed}GHz` : ""
+  ].filter(Boolean).join(" ")
   return {
     percentage: currentLoad / 100,
     inner: Math.round(currentLoad) + "%",
@@ -22,8 +26,8 @@ export default async function getCpuInfo() {
     info: [
       { title: "处理器型号", value: brand || false, icon: "cpu-model.svg" },
       {
-        title: "核心与主频",
-        value: `${manufacturer} ${cores}核 ${speed ? `${speed}GHz` : ""}`,
+        title: "核心 / 线程 / 主频",
+        value: coreDetails,
         icon: "cpu-core.svg"
       }
     ]

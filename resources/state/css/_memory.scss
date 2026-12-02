@@ -28,7 +28,6 @@
         --stroke: 6px;
         --inner: calc(var(--w) - var(--gap));
         --circle: calc(var(--inner) - var(--stroke));
-        --center: calc(var(--circle) - var(--stroke));
         width: 12%;
         display: flex;
         align-items: center;
@@ -45,10 +44,26 @@
 
         .fs {
             display: flex;
+            align-items: baseline;
             justify-content: space-between;
 
             .name {
                 color: #000;
+            }
+
+            .size {
+                display: flex;
+                align-items: baseline;
+                gap: 5px;
+                color: #17191d;
+                font-weight: 700;
+                white-space: nowrap;
+
+                .separator,
+                .total {
+                    color: #8995a7;
+                    font-weight: 500;
+                }
             }
         }
 
@@ -67,21 +82,51 @@
         }
 
         .fsInfo {
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: center;
+            gap: 8px;
 
-            >div {
+            .fsInfo-item {
                 display: flex;
                 align-items: center;
+                gap: 4px;
+                min-width: 0;
+                white-space: nowrap;
+
+                &:nth-child(2) {
+                    justify-content: center;
+                }
+
+                &:nth-child(3) {
+                    justify-content: flex-end;
+                }
 
                 .icon {
+                    flex: 0 0 8px;
                     width: 8px;
                     height: 8px;
                     border-radius: 50%;
                     background: #45BC83;
-                    margin-right: 5px
+                    margin-right: 1px;
                 }
             }
+
+            .fsInfo-label {
+                color: #778398;
+                font-size: 11px;
+                font-weight: 500;
+                white-space: nowrap;
+            }
+
+            .fsInfo-value {
+                color: #17191d;
+                font-size: 12px;
+                font-weight: 700;
+                line-height: 1.2;
+                white-space: nowrap;
+            }
+
         }
     }
 
@@ -102,7 +147,7 @@
 
         .disk-name {
             min-width: 0;
-            color: #465367;
+            color: #17191d;
             font-size: 12px;
             font-weight: 700;
             overflow-wrap: anywhere;
@@ -156,23 +201,6 @@
             font-size: 10px;
             font-weight: 500;
         }
-    }
-}
-
-.HardDisk_li {
-
-    .mount {
-        @extend %text-overflow-mission;
-        min-width: 15px;
-        max-width: 3em;
-        line-height: 25px;
-        text-align: left;
-    }
-
-    .percentage {
-        min-width: 2em;
-        line-height: 25px;
-        text-align: center;
     }
 }
 

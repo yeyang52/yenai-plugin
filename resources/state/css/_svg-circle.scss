@@ -1,10 +1,4 @@
 :root {
-    // 圆环及内层圆面的背景色
-    --bg: rgba(255, 255, 255);
-    // 圆环阴影的底色
-    --back-bg: #c5ccda;
-    // 圆环高光的颜色
-    --back-shadow: #fff;
     // 中心百分比文字颜色
     --text-color: #514f4f;
     // 圆环容器的宽度和高度
@@ -12,13 +6,11 @@
     // 外圆与内圆之间的间距
     --gap: 8px;
     // SVG 进度线的粗细
-    --stroke: 12px;
+    --stroke: 14px;
     // 内层圆面的直径
     --inner: calc(var(--w) - var(--gap));
     // SVG 进度圆的直径
     --circle: calc(var(--inner) - var(--stroke));
-    // 中心圆面的直径
-    --center: calc(var(--circle) - var(--stroke));
 }
 
 // 硬件与磁盘使用率环形图
@@ -45,41 +37,8 @@
         font-weight: 700;
     }
 
-    // 圆环底层
-    .circle-outer {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        background: var(--bg);
-    }
-
-    .circle-outer::before {
-        width: var(--inner);
-        height: var(--inner);
-        box-shadow: inset 8px 8px 10px var(--back-bg),
-            inset -4px -4px 8px var(--back-shadow);
-    }
-
-    .circle-outer::after {
-        width: var(--center);
-        height: var(--center);
-        box-shadow: 6px 6px 8px var(--back-bg), -2px -2px 8px var(--back-shadow);
-    }
-
-    .circle-outer::before,
-    .circle-outer::after {
-        content: "";
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        border-radius: 50%;
-        background: var(--bg);
-    }
-
     // 使用 SVG 绘制动态进度
-    .container-box > svg {
+    .container-box>svg {
         width: 100%;
         height: 100%;
         position: absolute;
@@ -89,7 +48,7 @@
         transform: rotate(-90deg);
     }
 
-    .container-box > svg circle {
+    .container-box>svg circle {
         cy: calc(var(--circle) / 2);
         cx: calc(var(--circle) / 2);
         r: calc(var(--circle) / 2);
@@ -107,10 +66,10 @@
         stroke-width: var(--stroke);
     }
 
-    .li {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
+}
 
+.mainHardware .li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }

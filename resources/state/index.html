@@ -13,7 +13,6 @@
 <script>
     var chartData = JSON.parse(`{{@chartData}}`)
     var Config = JSON.parse(`{{@Config}}`)
-    var redisChartData = JSON.parse(`{{@redis.connectionData}}`)
     var _res_path = `{{_res_path}}`
 </script>
 <script src="{{_res_path}}state/js/modules/echarts.min.js"></script>
@@ -119,7 +118,7 @@
         </div>
         <div class="sysData">
             <div class="main">{{otherInfo.sysTime.main}}</div>
-            <div class="secondary">{{otherInfo.sysTime.secondary}}</div>
+            <div class="secondary">启动于 {{otherInfo.sysTime.secondary}}</div>
         </div>
     </div>
     <div>
@@ -153,12 +152,7 @@
                 <span>{{group.title}}</span>
             </div>
             <div class="container-box" data-num="{{group.inner}}" id="box">
-                <div class="circle-outer"></div>
                 <svg>
-                    {{if group.title == "RAM" && group?.buffcache?.isBuff}}
-                    <circle id="circle" stroke="{{group.buffcache?.percentage?.color}}"
-                        style="stroke-dashoffset:{{group.buffcache?.percentage?.per}}"></circle>
-                    {{/if}}
                     <circle id="circle" stroke="{{group.percentage.color}}"
                         style="stroke-dashoffset:{{group.percentage.per}}"></circle>
                 </svg>
@@ -201,7 +195,6 @@
         <li class="HardDisk_li">
             <div class="left">
                 <div class="container-box" data-num="{{$value.use}}%" id="box">
-                    <div class="circle-outer"></div>
                     <svg>
                         <circle id="circle" stroke="{{$value.color}}" style="stroke-dashoffset:{{$value.per}}">
                         </circle>
@@ -211,21 +204,30 @@
             <div class="right">
                 <div class="fs">
                     <div class="name">{{$value.mount}}</div>
-                    <div class="size">{{$value.used}} / {{$value.size}}</div>
+                    <div class="size">
+                        <span class="used">{{$value.used}}</span>
+                        <span class="separator">/</span>
+                        <span class="total">{{$value.size}}</span>
+                    </div>
                 </div>
                 <div class="progress">
                     <div class="bar" style="width: {{$value.use}}%;background: {{$value.color}};"></div>
                 </div>
                 <div class="fsInfo">
-                    <div>
+                    <div class="fsInfo-item">
                         <div class="icon" style="background: {{$value.color}};"></div>
-                        已使用 {{$value.used}}
+                        <span class="fsInfo-label">已使用</span>
+                        <span class="fsInfo-value">{{$value.used}}</span>
                     </div>
-                    <div>
+                    <div class="fsInfo-item">
                         <div class="icon" style="background: #8E8691;"></div>
-                        未使用 {{$value.available}}
+                        <span class="fsInfo-label">未使用</span>
+                        <span class="fsInfo-value">{{$value.available}}</span>
                     </div>
-                    <div>文件系统 {{$value.type}} </div>
+                    <div class="fsInfo-item">
+                        <span class="fsInfo-label">文件系统</span>
+                        <span class="fsInfo-value">{{$value.type}}</span>
+                    </div>
                 </div>
             </div>
         </li>
@@ -334,19 +336,22 @@
             </img>
         </div>
         <div class="data">
-            <div class="row header-row">
-                <div class="cell">网址</div>
-                <div class="cell">状态码</div>
-                <div class="cell">延迟</div>
+            <div class="site-header">
+                <div class="site-name">检测目标</div>
+                <div class="site-status">状态码</div>
+                <div class="site-delay">响应耗时</div>
             </div>
             {{each network.psTest}}
-            <div class="row">
-                <div class="cell">{{$value.name}}</div>
-                <div class="cell">{{@$value.status}}</div>
-                <div class="cell">{{@$value.delay}}</div>
+            <div class="site-row">
+                <div class="site-name">{{$value.name}}</div>
+                <div class="site-status">
+                    <span class="result-badge status-badge">{{@$value.status}}</span>
+                </div>
+                <div class="site-delay">
+                    <span class="result-badge latency-badge">{{@$value.delay}}</span>
+                </div>
             </div>
             {{/each}}
-
         </div>
     </div>
     {{/if}}
@@ -362,43 +367,56 @@
     </div>
     <div class="data">
         <div class="info">
-            <div class="state">
-                <span>状态</span>
+            <div class="state-row">
+                <span class="section-label">运行状态</span>
                 <span class="runState">运行中</span>
             </div>
-            <div class="version">
-                <span>版本</span>
-                <span>{{redis.redis_version}}</span>
+            <div class="meta-row">
+                <span class="meta-label">版本</span>
+                <strong class="meta-value">{{redis.redis_version}}</strong>
             </div>
-            <div class="runTime">
-                <div>运行时间</div>
-                <div class="redisTime">{{redis.uptime}}</div>
+            <div class="runtime">
+                <span class="meta-label">运行时间</span>
+                <strong class="meta-value">{{redis.uptime}}</strong>
             </div>
         </div>
         <div class="redisMemory">
-            <div>内存使用
-                {{if !redis.maxmemory}}
-                <span style="font-size: 13px;color: #5b5b5b;">(未设置限制)</span>
-                {{/if}}
+            <div class="memory-heading">
+                <span class="section-label">内存使用</span>
+                <span class="memory-usage">
+                    {{if redis.maxmemory}}限额占用{{else}}物理占用{{/if}} {{redis.memoryUsage}}
+                </span>
             </div>
             <div class="memDataNum">{{redis.used_memory_human}}</div>
             <div class="progressBar">
                 <div class="progress" style="width: {{redis.memoryUsage}};"></div>
             </div>
-            {{if redis.maxmemory}}
-            <div class="memData">限制: {{redis.maxmemory}}</div>
-            {{else}}
-            <div class="memData">占用物理内存的 {{redis.memoryUsage}}</div>
-            {{/if}}
-            <div class="memData">峰值: {{redis.used_memory_peak_human}}</div>
+            <div class="memory-meta">
+                {{if redis.maxmemory}}
+                <div class="memory-stat">
+                    <span>内存上限</span>
+                    <strong>{{redis.maxmemory}}</strong>
+                </div>
+                {{/if}}
+                <div class="memory-stat">
+                    <span>历史峰值</span>
+                    <strong>{{redis.used_memory_peak_human}}</strong>
+                </div>
+            </div>
         </div>
         <div class="connected">
-            <div>连接数</div>
+            <div class="section-label">当前连接</div>
             <div class="connectedNum">{{redis.connected_clients}}</div>
-            <div class="connectedChart" id="connectedChart"></div>
-            <script src="../../../../../plugins/yenai-plugin/resources/state/js/connectedChart.js"></script>
-            <div>客户端: {{redis.connected_clients}}</div>
-            <div>阻塞:{{redis.blocked_clients}}</div>
+            <div class="connection-meta">
+                <div class="connection-detail">
+                    <span>累计处理命令</span>
+                    <strong>{{redis.total_commands_processed}}</strong>
+                </div>
+                <div class="connection-detail blocked">
+                    <span>阻塞连接</span>
+                    <strong>{{redis.blocked_clients}}</strong>
+                </div>
+            </div>
         </div>
     </div>
     <div class="keyspace">
@@ -497,13 +515,13 @@
     <div class='content'>
         {{each fastFetch}}
         <div class='speed'>
-            <p>
+            <div class="speed-label">
                 {{if $value.icon}}
                 <span class="icon" style="color:{{$value.icon.color}}">{{$value.icon.icon}}</span>
                 {{/if}}
-                {{$value.key}}
-            </p>
-            <p>{{$value.value}}</p>
+                <span>{{$value.key}}</span>
+            </div>
+            <div class="speed-value">{{$value.value}}</div>
         </div>
         {{/each}}
     </div>

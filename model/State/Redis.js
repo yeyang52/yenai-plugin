@@ -3,27 +3,7 @@ import { getFileSize } from "./utils.js"
 import { Config, Log_Prefix } from "../../components/index.js"
 import os from "os"
 
-// 全局变量存储连接数据（最近一小时，60分钟）
-let connectionData = []
 const REDIS_PERFIX = `${Log_Prefix}[Steat][Redis]`
-
-let connectionDataInterval = setInterval(async() => {
-  try {
-    const data = parseInfo(await redis.info("clients"))
-    const timestamp = Date.now()
-
-    // 添加新数据
-    connectionData.push([ timestamp, data.Clients.connected_clients ])
-    // console.log(connectionData)
-    // 保持最近60分钟数据（一小时）
-    if (connectionData.length > 60) {
-      connectionData.shift()
-    }
-  } catch (error) {
-    logger.error(`${REDIS_PERFIX} 收集Redis连接数据失败:`, error)
-    clearInterval(connectionDataInterval)
-  }
-}, 60 * 1000)
 
 export default async function getRedisInfo(isPro) {
   const { showRedisInfo } = Config.state
@@ -41,15 +21,17 @@ export default async function getRedisInfo(isPro) {
     let maxmemory = +maxmemoryConfig.maxmemory
 
     // 防御性检查：确保必要的数据结构存在
-    if (!data.Memory || !data.Clients || !data.Stats || !data.Server) {
+    if (!data.Memory || !data.Clients || !data.Stats || !data.Server ||
+      data.Stats.total_commands_processed === undefined) {
       logger.error(`${REDIS_PERFIX} Redis info 数据格式异常`)
       return false
     }
 
     const { used_memory, used_memory_human, used_memory_peak_human } = data.Memory
     const { connected_clients, blocked_clients } = data.Clients
-    const { total_connections_received, total_commands_processed } = data.Stats
-    const { redis_version, process_id } = data.Server
+    const totalCommandsProcessed = data.Stats.total_commands_processed
+      .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+    const { redis_version } = data.Server
 
     // 改进除零处理：仅当 maxmemory 为 0 时使用系统总内存
     const effectiveMaxMemory = maxmemory > 0 ? maxmemory : os.totalmem()
@@ -57,16 +39,13 @@ export default async function getRedisInfo(isPro) {
 
     return {
       uptime: formatDuration(data.Server.uptime_in_seconds, "dd天 hh:mm:ss"),
-      connectionData: JSON.stringify(connectionData),
       redis_version,
-      process_id,
       memoryUsage,
       used_memory_peak_human,
       used_memory_human,
       connected_clients,
       blocked_clients,
-      total_connections_received,
-      total_commands_processed,
+      total_commands_processed: totalCommandsProcessed,
       Keyspace: data.Keyspace,
       maxmemory: maxmemory === 0 ? false : getFileSize(maxmemory)
     }

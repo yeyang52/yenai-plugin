@@ -1,6 +1,5 @@
 import si from "systeminformation"
 import { getFileSize } from "../utils.js"
-import { Circle } from "./index.js"
 import { Log_Prefix } from "#yenai.components"
 
 const memLayoutPromise = si.memLayout().catch(error => {
@@ -11,21 +10,16 @@ const memLayoutPromise = si.memLayout().catch(error => {
 /** 获取当前内存占用 */
 export default async function getMemUsage() {
   const [ memoryData, memLayout ] = await Promise.all([
-    si.get({ mem: "total,used,active,buffcache" }),
+    si.get({ mem: "total,active" }),
     memLayoutPromise
   ])
-  const { total, used, active, buffcache } = memoryData.mem
-  const usedPercentage = (used / total).toFixed(2)
+  const { total, active } = memoryData.mem
   const activePercentage = (active / total).toFixed(2)
-  // const buffcachePercentage = (buffcache / total).toFixed(2)
 
-  const buffcacheMem = getFileSize(buffcache)
   const totalMem = getFileSize(total)
   const activeMem = getFileSize(active)
 
-  const isBuff = buffcache && buffcache != 0
   const memoryClockSpeed = memLayout[0]?.clockSpeed
-  // const buffcacheInner = isBuff ? `/${Math.round(buffcachePercentage * 100)}` : ""
 
   return {
     percentage: activePercentage,
@@ -39,19 +33,7 @@ export default async function getMemUsage() {
         used: activeMem,
         total: totalMem,
         icon: "ram-usage.svg"
-      },
-      {
-        title: "缓冲区 / 缓存",
-        value: isBuff ? `缓冲区/缓存 ${buffcacheMem}` : "",
-        icon: "ram-cache.svg"
       }
-    ],
-    buffcache: {
-      percentage: {
-        ...Circle(usedPercentage),
-        color: "#bcbbbbb0"
-      },
-      isBuff
-    }
+    ]
   }
 }

@@ -60,7 +60,9 @@ export function getDiskSpeed() {
       ...item,
       rIO_sec: "<span>" + getFileSize(item.rIO_sec, { showByte: false }) + "</span>",
       wIO_sec: "<span>" + getFileSize(item.wIO_sec, { showByte: false }) + "</span>",
-      tIO_sec: item.tIO_sec !== undefined ? "<span>" + getFileSize(item.tIO_sec, { showByte: false }) + "</span>" : false
+      tIO_sec: Number.isFinite(item.tIO_sec)
+        ? "<span>" + getFileSize(item.tIO_sec, { showByte: false }) + "</span>"
+        : false
     }
   })
 }
@@ -73,6 +75,7 @@ function Circle(res) {
 /**
  * 判断是否为不需要展示的挂载
  * macOS 系统内部卷、隐藏挂载（如 Time Machine 的 .timemachine、NFS 备份快照等）
+ * @param item
  */
 function isHiddenMount(item) {
   const mount = item.mount || ""
@@ -88,6 +91,7 @@ function isHiddenMount(item) {
 /**
  * macOS 根目录 "/" 显示的是系统快照卷（sealed system volume）的用量，
  * 真正的用户数据在 /System/Volumes/Data，这里把它的数据合并到根目录上展示
+ * @param list
  */
 function mergeRootWithDataVolume(list) {
   const root = list.find(item => item.mount === "/")

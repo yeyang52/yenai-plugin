@@ -20,46 +20,73 @@
     }
 
     >.data {
-        display: flex;
-        height: 170px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
+        min-height: 170px;
         margin-bottom: 10px;
-
         font-size: 15px;
         color: #232323;
 
         >div {
-            flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             justify-content: space-around;
         }
 
+        .section-label {
+            color: #778398;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
         .info {
             padding-right: 20px;
 
-            div:has(span) {
+            .state-row,
+            .meta-row,
+            .runtime {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                gap: 10px;
             }
 
             .runState {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
                 color: #45BC83;
                 border-radius: 50px;
-                padding: 3px 5px;
+                background: rgba(69, 188, 131, 0.1);
+                padding: 4px 9px;
+                font-size: 13px;
+                font-weight: 700;
             }
 
-            .runTime {
+            .runState::before {
+                content: "";
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+
+            .meta-label {
+                color: #778398;
+                font-size: 13px;
+            }
+
+            .meta-value {
+                min-width: 0;
+                font-size: 14px;
+                text-align: right;
+                overflow-wrap: anywhere;
+            }
+
+            .runtime {
                 border-top: #bcbcbcb9 1px solid;
                 padding-top: 10px;
-
-                div {
-                    margin-bottom: 5px;
-                }
-
-                .redisTime {
-                    text-align: right;
-                }
             }
         }
 
@@ -68,25 +95,61 @@
             border-left: #bcbcbcb9 1px solid;
             border-right: #bcbcbcb9 1px solid;
 
+            .memory-heading {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .memory-usage {
+                color: #778398;
+                font-size: 12px;
+                text-align: right;
+                white-space: nowrap;
+            }
+
             .memDataNum {
-                font-size: 20px;
+                color: #17191d;
+                font-size: 24px;
                 font-weight: 700;
+                line-height: 1.1;
             }
 
             .progressBar {
                 background: #E6E7EB;
-                height: 5px;
+                height: 6px;
                 border-radius: 20px;
-                margin: 11px 0;
+                margin: 9px 0;
+                overflow: hidden;
 
                 .progress {
                     background: #8E8691;
-                    height: 5px;
+                    height: 100%;
                     border-radius: inherit;
-                    width: 20%;
+                    min-width: 2px;
+                }
+            }
+
+            .memory-meta {
+                display: flex;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 8px 18px;
+            }
+
+            .memory-stat {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                font-size: 11px;
+
+                span {
+                    color: #778398;
                 }
 
-                .memData {
+                strong {
+                    color: #434242;
                     font-size: 12px;
                 }
             }
@@ -94,14 +157,43 @@
 
         .connected {
             padding-left: 20px;
+            justify-content: space-between;
 
             .connectedNum {
-                font-size: 20px;
-                font-weight: 700;
+                color: #17191d;
+                font-size: 32px;
+                font-weight: 800;
+                line-height: 1;
             }
 
-            .connectedChart {
-                height: 20px;
+            .connection-meta {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding-top: 10px;
+                border-top: #bcbcbcb9 1px solid;
+            }
+
+            .connection-detail {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                color: #778398;
+                font-size: 12px;
+
+                strong {
+                    min-width: 0;
+                    color: #434242;
+                    font-size: 14px;
+                    font-variant-numeric: tabular-nums;
+                    text-align: right;
+                    overflow-wrap: anywhere;
+                }
+
+                &.blocked strong {
+                    color: #c27b4f;
+                }
             }
         }
     }
@@ -128,6 +220,32 @@
                 flex: 1;
                 padding: 5px;
                 text-align: left;
+            }
+        }
+    }
+
+    @media (max-width: 700px) {
+        >.data {
+            grid-template-columns: 1fr;
+            min-height: 0;
+            gap: 14px;
+
+            .info {
+                padding-right: 0;
+            }
+
+            .redisMemory {
+                padding: 14px 0;
+                border-top: #bcbcbcb9 1px solid;
+                border-bottom: #bcbcbcb9 1px solid;
+                border-left: 0;
+                border-right: 0;
+                gap: 8px;
+            }
+
+            .connected {
+                min-height: 70px;
+                padding-left: 0;
             }
         }
     }

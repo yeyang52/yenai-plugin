@@ -1,15 +1,11 @@
 @charset "UTF-8";
 :root {
-  --bg: rgba(255, 255, 255);
-  --back-bg: #c5ccda;
-  --back-shadow: #fff;
   --text-color: #514f4f;
   --w: 110px;
   --gap: 8px;
-  --stroke: 12px;
+  --stroke: 14px;
   --inner: calc(var(--w) - var(--gap));
   --circle: calc(var(--inner) - var(--stroke));
-  --center: calc(var(--circle) - var(--stroke));
 }
 
 .mainHardware,
@@ -34,38 +30,6 @@
   transform: translate(-50%, -50%);
   color: var(--text-color);
   font-weight: 700;
-}
-.mainHardware .circle-outer,
-.HardDisk_li .left .circle-outer {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: var(--bg);
-}
-.mainHardware .circle-outer::before,
-.HardDisk_li .left .circle-outer::before {
-  width: var(--inner);
-  height: var(--inner);
-  box-shadow: inset 8px 8px 10px var(--back-bg), inset -4px -4px 8px var(--back-shadow);
-}
-.mainHardware .circle-outer::after,
-.HardDisk_li .left .circle-outer::after {
-  width: var(--center);
-  height: var(--center);
-  box-shadow: 6px 6px 8px var(--back-bg), -2px -2px 8px var(--back-shadow);
-}
-.mainHardware .circle-outer::before,
-.mainHardware .circle-outer::after,
-.HardDisk_li .left .circle-outer::before,
-.HardDisk_li .left .circle-outer::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--bg);
 }
 .mainHardware .container-box > svg,
 .HardDisk_li .left .container-box > svg {
@@ -92,8 +56,8 @@
   stroke-dashoffset: calc(3.14 * var(--circle));
   stroke-width: var(--stroke);
 }
-.mainHardware .li,
-.HardDisk_li .left .li {
+
+.mainHardware .li {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -106,7 +70,7 @@
   box-shadow: rgba(0, 0, 0, 0.3294117647) -1px 1px 2px;
 }
 
-.speed p, .HardDisk_li .mount, .box[data-boxInfo=进程负载] .process .form .cell {
+.speed p, .box[data-boxInfo=进程负载] .process .form .cell {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -316,74 +280,157 @@ li {
   margin: 5px 10px;
 }
 .box[data-boxInfo=redis] > .data {
-  display: flex;
-  height: 170px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
+  min-height: 170px;
   margin-bottom: 10px;
   font-size: 15px;
   color: #232323;
 }
 .box[data-boxInfo=redis] > .data > div {
-  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
 }
+.box[data-boxInfo=redis] > .data .section-label {
+  color: #778398;
+  font-size: 12px;
+  font-weight: 700;
+}
 .box[data-boxInfo=redis] > .data .info {
   padding-right: 20px;
 }
-.box[data-boxInfo=redis] > .data .info div:has(span) {
+.box[data-boxInfo=redis] > .data .info .state-row,
+.box[data-boxInfo=redis] > .data .info .meta-row,
+.box[data-boxInfo=redis] > .data .info .runtime {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
 }
 .box[data-boxInfo=redis] > .data .info .runState {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #45BC83;
   border-radius: 50px;
-  padding: 3px 5px;
+  background: rgba(69, 188, 131, 0.1);
+  padding: 4px 9px;
+  font-size: 13px;
+  font-weight: 700;
 }
-.box[data-boxInfo=redis] > .data .info .runTime {
+.box[data-boxInfo=redis] > .data .info .runState::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.box[data-boxInfo=redis] > .data .info .meta-label {
+  color: #778398;
+  font-size: 13px;
+}
+.box[data-boxInfo=redis] > .data .info .meta-value {
+  min-width: 0;
+  font-size: 14px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.box[data-boxInfo=redis] > .data .info .runtime {
   border-top: rgba(188, 188, 188, 0.7254901961) 1px solid;
   padding-top: 10px;
-}
-.box[data-boxInfo=redis] > .data .info .runTime div {
-  margin-bottom: 5px;
-}
-.box[data-boxInfo=redis] > .data .info .runTime .redisTime {
-  text-align: right;
 }
 .box[data-boxInfo=redis] > .data .redisMemory {
   padding: 0 20px;
   border-left: rgba(188, 188, 188, 0.7254901961) 1px solid;
   border-right: rgba(188, 188, 188, 0.7254901961) 1px solid;
 }
+.box[data-boxInfo=redis] > .data .redisMemory .memory-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.box[data-boxInfo=redis] > .data .redisMemory .memory-usage {
+  color: #778398;
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
 .box[data-boxInfo=redis] > .data .redisMemory .memDataNum {
-  font-size: 20px;
+  color: #17191d;
+  font-size: 24px;
   font-weight: 700;
+  line-height: 1.1;
 }
 .box[data-boxInfo=redis] > .data .redisMemory .progressBar {
   background: #E6E7EB;
-  height: 5px;
+  height: 6px;
   border-radius: 20px;
-  margin: 11px 0;
+  margin: 9px 0;
+  overflow: hidden;
 }
 .box[data-boxInfo=redis] > .data .redisMemory .progressBar .progress {
   background: #8E8691;
-  height: 5px;
+  height: 100%;
   border-radius: inherit;
-  width: 20%;
+  min-width: 2px;
 }
-.box[data-boxInfo=redis] > .data .redisMemory .progressBar .memData {
+.box[data-boxInfo=redis] > .data .redisMemory .memory-meta {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.box[data-boxInfo=redis] > .data .redisMemory .memory-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+}
+.box[data-boxInfo=redis] > .data .redisMemory .memory-stat span {
+  color: #778398;
+}
+.box[data-boxInfo=redis] > .data .redisMemory .memory-stat strong {
+  color: #434242;
   font-size: 12px;
 }
 .box[data-boxInfo=redis] > .data .connected {
   padding-left: 20px;
+  justify-content: space-between;
 }
 .box[data-boxInfo=redis] > .data .connected .connectedNum {
-  font-size: 20px;
-  font-weight: 700;
+  color: #17191d;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
 }
-.box[data-boxInfo=redis] > .data .connected .connectedChart {
-  height: 20px;
+.box[data-boxInfo=redis] > .data .connected .connection-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: rgba(188, 188, 188, 0.7254901961) 1px solid;
+}
+.box[data-boxInfo=redis] > .data .connected .connection-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #778398;
+  font-size: 12px;
+}
+.box[data-boxInfo=redis] > .data .connected .connection-detail strong {
+  min-width: 0;
+  color: #434242;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.box[data-boxInfo=redis] > .data .connected .connection-detail.blocked strong {
+  color: #c27b4f;
 }
 .box[data-boxInfo=redis] .keyspace {
   margin-top: 10px;
@@ -405,6 +452,28 @@ li {
   flex: 1;
   padding: 5px;
   text-align: left;
+}
+@media (max-width: 700px) {
+  .box[data-boxInfo=redis] > .data {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 14px;
+  }
+  .box[data-boxInfo=redis] > .data .info {
+    padding-right: 0;
+  }
+  .box[data-boxInfo=redis] > .data .redisMemory {
+    padding: 14px 0;
+    border-top: rgba(188, 188, 188, 0.7254901961) 1px solid;
+    border-bottom: rgba(188, 188, 188, 0.7254901961) 1px solid;
+    border-left: 0;
+    border-right: 0;
+    gap: 8px;
+  }
+  .box[data-boxInfo=redis] > .data .connected {
+    min-height: 70px;
+    padding-left: 0;
+  }
 }
 
 .botInfo {
@@ -636,7 +705,6 @@ li {
   --stroke: 6px;
   --inner: calc(var(--w) - var(--gap));
   --circle: calc(var(--inner) - var(--stroke));
-  --center: calc(var(--circle) - var(--stroke));
   width: 12%;
   display: flex;
   align-items: center;
@@ -651,10 +719,24 @@ li {
 }
 .memory .right .fs {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
 }
 .memory .right .fs .name {
   color: #000;
+}
+.memory .right .fs .size {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: #17191d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.memory .right .fs .size .separator,
+.memory .right .fs .size .total {
+  color: #8995a7;
+  font-weight: 500;
 }
 .memory .right .progress {
   background: #E6E7EB;
@@ -669,19 +751,44 @@ li {
   width: 20%;
 }
 .memory .right .fsInfo {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
 }
-.memory .right .fsInfo > div {
+.memory .right .fsInfo .fsInfo-item {
   display: flex;
   align-items: center;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
 }
-.memory .right .fsInfo > div .icon {
+.memory .right .fsInfo .fsInfo-item:nth-child(2) {
+  justify-content: center;
+}
+.memory .right .fsInfo .fsInfo-item:nth-child(3) {
+  justify-content: flex-end;
+}
+.memory .right .fsInfo .fsInfo-item .icon {
+  flex: 0 0 8px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: #45BC83;
-  margin-right: 5px;
+  margin-right: 1px;
+}
+.memory .right .fsInfo .fsInfo-label {
+  color: #778398;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.memory .right .fsInfo .fsInfo-value {
+  color: #17191d;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 .memory .disk-io {
   display: flex;
@@ -698,7 +805,7 @@ li {
 }
 .memory .disk-io .disk-name {
   min-width: 0;
-  color: #465367;
+  color: #17191d;
   font-size: 12px;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -745,18 +852,6 @@ li {
   color: #778398;
   font-size: 10px;
   font-weight: 500;
-}
-
-.HardDisk_li .mount {
-  min-width: 15px;
-  max-width: 3em;
-  line-height: 25px;
-  text-align: left;
-}
-.HardDisk_li .percentage {
-  min-width: 2em;
-  line-height: 25px;
-  text-align: center;
 }
 
 .copyright.abs {
@@ -827,27 +922,85 @@ li {
 .box[data-boxInfo=网络] .psTest .data {
   display: flex;
   flex-direction: column;
-  font-size: 17px;
-  margin: 5px 10px;
-  margin-bottom: 10px;
-  padding: 5px 10px;
+  gap: 2px;
+  margin: 5px 10px 10px;
+  padding: 8px 14px;
 }
-.box[data-boxInfo=网络] .psTest .data .row {
-  display: flex;
-  flex: 1;
+.box[data-boxInfo=网络] .psTest .data .site-header,
+.box[data-boxInfo=网络] .psTest .data .site-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px 128px;
+  align-items: center;
+  -moz-column-gap: 12px;
+       column-gap: 12px;
 }
-.box[data-boxInfo=网络] .psTest .data .header-row {
-  font-size: 18px;
-  color: #494d53;
+.box[data-boxInfo=网络] .psTest .data .site-header {
+  padding: 5px 10px 8px;
+  color: #778398;
+  font-size: 12px;
+  font-weight: 700;
 }
-.box[data-boxInfo=网络] .psTest .data .cell {
-  flex: 1;
-  padding: 5px;
+.box[data-boxInfo=网络] .psTest .data .site-header .site-status,
+.box[data-boxInfo=网络] .psTest .data .site-header .site-delay {
   text-align: center;
 }
-.box[data-boxInfo=网络] .psTest .data .cell:first-child {
-  flex: 3;
-  text-align: left;
+.box[data-boxInfo=网络] .psTest .data .site-row {
+  padding: 9px 10px;
+  border-top: 1px solid rgba(95, 112, 135, 0.12);
+}
+.box[data-boxInfo=网络] .psTest .data .site-row .site-name {
+  min-width: 0;
+  color: #263b58;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.box[data-boxInfo=网络] .psTest .data .site-row .site-status,
+.box[data-boxInfo=网络] .psTest .data .site-row .site-delay {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.box[data-boxInfo=网络] .psTest .data .site-row .result-badge {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 68px;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid rgba(95, 112, 135, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.48);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.box[data-boxInfo=网络] .psTest .data .site-row .latency-badge {
+  min-width: 84px;
+}
+@media (max-width: 520px) {
+  .box[data-boxInfo=网络] .psTest .data {
+    padding: 6px 8px;
+  }
+  .box[data-boxInfo=网络] .psTest .data .site-header,
+  .box[data-boxInfo=网络] .psTest .data .site-row {
+    grid-template-columns: minmax(0, 1fr) 70px 96px;
+    -moz-column-gap: 6px;
+         column-gap: 6px;
+  }
+  .box[data-boxInfo=网络] .psTest .data .site-row {
+    padding: 8px 6px;
+  }
+  .box[data-boxInfo=网络] .psTest .data .site-row .site-name {
+    font-size: 13px;
+  }
+  .box[data-boxInfo=网络] .psTest .data .site-row .result-badge {
+    min-width: 0;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
 }
 
 .speed {
@@ -893,32 +1046,65 @@ li {
   margin-right: 7px;
 }
 .fastFetch .speed {
-  height: 35px;
-  gap: 15px;
-  font-size: 15px;
-  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 68px;
+  height: auto;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(95, 112, 135, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.32);
 }
-.fastFetch .speed p:first-child {
-  max-width: 22%;
-  text-overflow: clip;
+.fastFetch .speed .speed-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #687386;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
 }
-.fastFetch .speed p:last-child {
-  text-align: left;
-  font-weight: 500;
+.fastFetch .speed .speed-label > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fastFetch .speed .speed-value {
+  min-width: 0;
+  color: #30343b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .fastFetch .icon {
   font-family: "MapleMono";
-  margin-right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
   font-size: 15px;
 }
 .fastFetch .content {
   display: grid;
-  grid-template-columns: repeat(2, 50%);
-  -moz-column-gap: 10px;
-       column-gap: 10px;
-  row-gap: 5px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
   margin: 5px 10px;
-  padding: 5px 15px;
+  padding: 10px;
+}
+@media (max-width: 600px) {
+  .fastFetch .content {
+    grid-template-columns: 1fr;
+  }
 }
 
 .title,
@@ -1043,8 +1229,8 @@ li {
        column-gap: 5px;
 }
 .mainHardware .resource-usage .used {
-  color: #263b58;
-  font-weight: 700;
+  color: #17191d;
+  font-weight: 800;
   white-space: nowrap;
 }
 .mainHardware .resource-usage .separator {
@@ -1053,8 +1239,8 @@ li {
   font-weight: 500;
 }
 .mainHardware .resource-usage .total {
-  color: #778398;
+  color: #8995a7;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }/*# sourceMappingURL=index.css.map */

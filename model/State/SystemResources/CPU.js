@@ -20,8 +20,12 @@ export default async function getCpuInfo() {
     inner: Math.round(currentLoad) + "%",
     title: "CPU",
     info: [
-      { title: "处理器型号", value: brand || false },
-      { title: "核心与主频", value: `${manufacturer} ${cores}核 ${speed ? `${speed}GHz` : ""}` }
+      { title: "处理器型号", value: brand || false, icon: "cpu-model.svg" },
+      {
+        title: "核心与主频",
+        value: `${manufacturer} ${cores}核 ${speed ? `${speed}GHz` : ""}`,
+        icon: "cpu-core.svg"
+      }
     ]
   }
 }

@@ -25,7 +25,7 @@
                 <img src="{{$value.avatar?.path}}">
             </div>
             <div class="onlineStatus">
-                <img src="{{_res_path}}state/icon/{{$value.status}}.png">
+                <img src="{{_res_path}}state/icon/bot-online-status/{{$value.status}}.png">
             </div>
         </div>
         <div class="header">
@@ -35,7 +35,7 @@
             <div class="bot-meta">
                 <div class="meta-item botVersion">
                     <div class="meta-heading">
-                        <img src="{{_res_path}}state/icon/机器人.svg">
+                        <img src="{{_res_path}}state/icon/bot.svg">
                         <span>版本</span>
                     </div>
                     <div class="meta-value">{{$value.botVersion}}</div>
@@ -50,7 +50,7 @@
                 </div>
                 <div class="meta-item botrunTime">
                     <div class="meta-heading">
-                        <img src="{{_res_path}}state/icon/时间.svg">
+                        <img src="{{_res_path}}state/icon/bot-runtime.svg">
                         <span>Bot运行时间</span>
                     </div>
                     <div class="meta-value">{{$value.botRunTime}}</div>
@@ -92,7 +92,7 @@
 <div class="box clear-style" data-boxInfo="系统信息">
     <div>
         <div class="sysTitle">
-            <img src="{{_res_path}}state/icon/系统.svg" class="icon">
+            <img src="{{_res_path}}state/icon/system.svg" class="icon">
             系统
             </img>
         </div>
@@ -103,7 +103,7 @@
     </div>
     <div>
         <div class="sysTitle">
-            <img src="{{_res_path}}state/icon/主机名.svg" class="icon">
+            <img src="{{_res_path}}state/icon/hostname.svg" class="icon">
             主机名
             </img>
         </div>
@@ -124,7 +124,7 @@
     </div>
     <div>
         <div class="sysTitle">
-            <img src="{{_res_path}}state/icon/插件.svg" class="icon">
+            <img src="{{_res_path}}state/icon/plugin.svg" class="icon">
             插件数
             </img>
         </div>
@@ -168,7 +168,7 @@
                 {{if info.value}}
                 <div class="resource-info-item">
                     <div class="resource-info-label">
-                        <img class="resource-info-icon" src="{{_res_path}}state/icon/info.svg" alt="">
+                        <img class="resource-info-icon" src="{{_res_path}}state/icon/{{info.icon}}" alt="">
                         <span>{{info.title}}</span>
                     </div>
                     {{if info.used && info.total}}
@@ -192,7 +192,7 @@
 {{if disks.disksSize}}
 <div class="box memory" data-boxInfo="磁盘">
     <div class="title">
-        <img src="{{_res_path}}state/icon/磁盘.svg" class="icon">
+        <img src="{{_res_path}}state/icon/disk.svg" class="icon">
         磁盘使用
         </img>
     </div>
@@ -268,7 +268,7 @@
     {{if network.speed}}
     <div class="networkInfo">
         <div class="title">
-            <img src="{{_res_path}}state/icon/网络.svg" class="icon">
+            <img src="{{_res_path}}state/icon/network.svg" class="icon">
             网络状态
             </img>
         </div>
@@ -281,7 +281,7 @@
         <div class="data">
             <div class="upload">
                 <div class="icon">
-                    <img src="{{_res_path}}state/icon/上传.svg">
+                    <img src="{{_res_path}}state/icon/upload.svg">
                 </div>
                 <div class="info">
                     <p class="text">上传速度</p>
@@ -292,7 +292,7 @@
             </div>
             <div class="download">
                 <div class="icon">
-                    <img src="{{_res_path}}state/icon/下载.svg">
+                    <img src="{{_res_path}}state/icon/download.svg">
                 </div>
                 <div class="info">
                     <p class="text">下载速度</p>
@@ -303,7 +303,7 @@
             {{if network.speed.traffic}}
             <div class="uploadVolume">
                 <div class="icon">
-                    <img src="{{_res_path}}state/icon/上传流量.svg">
+                    <img src="{{_res_path}}state/icon/upload-traffic.svg">
                 </div>
                 <div class="info">
                     <p class="text">上传量</p>
@@ -314,7 +314,7 @@
             </div>
             <div class="downloadVolume">
                 <div class="icon">
-                    <img src="{{_res_path}}state/icon/下载流量.svg">
+                    <img src="{{_res_path}}state/icon/download-traffic.svg">
                 </div>
                 <div class="info">
                     <p class="text">下载量</p>
@@ -329,7 +329,7 @@
     {{/if}} {{if network.psTest}}
     <div class="psTest">
         <div class="title">
-            <img src="{{_res_path}}state/icon/网络测试.svg" class="icon">
+            <img src="{{_res_path}}state/icon/network-test.svg" class="icon">
             网站测试
             </img>
         </div>
@@ -403,7 +403,7 @@
     </div>
     <div class="keyspace">
         <div class="title">
-            <img src="{{_res_path}}state/icon/统计图.svg" class="icon">
+            <img src="{{_res_path}}state/icon/statistics.svg" class="icon">
             键值统计
         </div>
         <div class="data">
@@ -430,7 +430,7 @@
 <div class="box" data-boxInfo="进程负载">
     <div class="info">
         <div class="title">
-            <img src="{{_res_path}}state/icon/进程信息.svg" class="icon">
+            <img src="{{_res_path}}state/icon/process-info.svg" class="icon">
             进程信息
         </div>
         <div class="list">
@@ -458,7 +458,7 @@
     </div>
     <div class="process">
         <div class="title">
-            <img src="{{_res_path}}state/icon/进程列表.svg" class="icon">
+            <img src="{{_res_path}}state/icon/process-list.svg" class="icon">
             进程列表
         </div>
         <div class="form">
@@ -492,7 +492,7 @@
 
 <div class='box fastFetch' data-boxInfo='FastFetch'>
     <div class='title'>
-        <img src="{{_res_path}}state/icon/设置.svg" class='icon'>系统信息
+        <img src="{{_res_path}}state/icon/settings.svg" class='icon'>系统信息
     </div>
     <div class='content'>
         {{each fastFetch}}

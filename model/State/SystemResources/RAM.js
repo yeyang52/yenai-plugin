@@ -32,9 +32,19 @@ export default async function getMemUsage() {
     inner: `${Math.round(activePercentage * 100)}%`,
     title: "RAM",
     info: [
-      { title: "内存频率", value: memoryClockSpeed ? `${memoryClockSpeed}MHz` : false },
-      { title: "内存用量", value: `${activeMem} / ${totalMem}`, used: activeMem, total: totalMem },
-      { title: "缓冲区 / 缓存", value: isBuff ? `缓冲区/缓存 ${buffcacheMem}` : "" }
+      { title: "内存频率", value: memoryClockSpeed ? `${memoryClockSpeed}MHz` : false, icon: "ram-frequency.svg" },
+      {
+        title: "内存用量",
+        value: `${activeMem} / ${totalMem}`,
+        used: activeMem,
+        total: totalMem,
+        icon: "ram-usage.svg"
+      },
+      {
+        title: "缓冲区 / 缓存",
+        value: isBuff ? `缓冲区/缓存 ${buffcacheMem}` : "",
+        icon: "ram-cache.svg"
+      }
     ],
     buffcache: {
       percentage: {

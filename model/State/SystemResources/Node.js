@@ -17,8 +17,12 @@ export default async function getNodeInfo() {
     inner: Math.round(occupy * 100) + "%",
     title: "Node",
     info: [
-      { title: "Node.js 版本", value: process.version },
-      { title: "进程内存（RSS / 堆总量 / 堆已用）", value: `${rss} / ${heapTotal} / ${heapUsed}` }
+      { title: "Node.js 版本", value: process.version, icon: "node-version.svg" },
+      {
+        title: "进程内存（RSS / 堆总量 / 堆已用）",
+        value: `${rss} / ${heapTotal} / ${heapUsed}`,
+        icon: "node-memory.svg"
+      }
     ]
   }
 }

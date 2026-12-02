@@ -39,12 +39,13 @@ export default async function getGPU() {
       inner: Math.round(utilizationGpu) + "%",
       title: "GPU",
       info: [
-        { title: "显卡型号", value: model },
+        { title: "显卡型号", value: model, icon: "gpu-model.svg" },
         {
           title: "显存占用",
           value: `${usedMemory} / ${totalMemory}`,
           used: usedMemory,
-          total: totalMemory
+          total: totalMemory,
+          icon: "gpu-memory.svg"
         }
       ]
     }

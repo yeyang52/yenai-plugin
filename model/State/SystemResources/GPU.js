@@ -1,29 +1,30 @@
 import si from "systeminformation"
 import { Log_Prefix } from "#yenai.components"
-let isGPU = false;
 
-(async function initGetIsGPU() {
-  const { controllers } = await si.graphics()
-  // 初始化GPU获取
-  if (controllers?.find(item =>
-    item.memoryUsed && item.memoryFree && item.utilizationGpu)
-  ) {
-    isGPU = true
-  }
-})()
+let initialGraphicsPromise = si.graphics().catch(error => {
+  logger.warn(`${Log_Prefix}[State] 初始化GPU信息失败`, error)
+  return null
+})
+let hasGPU = null
 
 /** 获取GPU占用 */
 export default async function getGPU() {
-  if (!isGPU) return false
+  if (hasGPU === false) return false
   try {
-    const { controllers } = await si.graphics()
-    let graphics = controllers?.find(item =>
-      item.memoryUsed && item.memoryFree && item.utilizationGpu
+    const pending = initialGraphicsPromise
+    const result = pending ? await pending : await si.graphics()
+    if (initialGraphicsPromise === pending) initialGraphicsPromise = null
+
+    const controllers = result?.controllers
+    const graphics = controllers?.find(item =>
+      item.memoryUsed != null && item.memoryFree != null && item.utilizationGpu != null
     )
     if (!graphics) {
+      hasGPU = false
       logger.warn(`${Log_Prefix}[State]状态GPU数据异常：\n`, controllers)
       return false
     }
+    hasGPU = true
     let {
       model, temperatureGpu, utilizationGpu,
       memoryTotal, memoryUsed /* powerDraw */
@@ -48,7 +49,7 @@ export default async function getGPU() {
       ]
     }
   } catch (e) {
-    logger.warn(`${Log_Prefix}[State] 获取GPU失败`)
+    logger.warn(`${Log_Prefix}[State] 获取GPU失败`, e)
     return false
   }
 }

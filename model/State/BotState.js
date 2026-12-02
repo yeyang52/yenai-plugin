@@ -1,10 +1,14 @@
 import { createRequire } from "module"
 import moment from "moment"
-import { Plugin_Path, Config } from "#yenai.components"
+import { Plugin_Path, Config, Log_Prefix } from "#yenai.components"
 import request from "#yenai.request"
 import { formatDuration } from "../../tools/index.js"
+import { createAbortCont } from "./utils.js"
 // import { getImgPalette } from "./utils.js"
 const require = createRequire(import.meta.url)
+const AVATAR_CACHE_TTL = 60 * 60 * 1000
+const AVATAR_FAILURE_RETRY_DELAY = 30 * 1000
+const avatarCache = new Map()
 
 export default async function getBotState(e) {
   const botList = _getBotList(e)
@@ -16,14 +20,16 @@ export default async function getBotState(e) {
 
     // 头像
     const avatarUrl = bot.avatar ?? (Number(bot.uin) ? `https://q1.qlogo.cn/g?b=qq&s=0&nk=${bot.uin}` : "default")
-    const avatar = await getAvatarColor(avatarUrl)
 
     const verKey = e.isPro ? "version" : "ver"
     const platform = apk
       ? `${apk.display} v${apk[verKey]}`
       : version?.version ?? false
 
-    const messageCount = await getMessageCount(bot)
+    const [ avatar, messageCount ] = await Promise.all([
+      getAvatarColor(avatarUrl),
+      getMessageCount(bot)
+    ])
 
     const countContacts = getCountContacts(bot)
 
@@ -58,23 +64,45 @@ export default async function getBotState(e) {
 
 async function getAvatarColor(url) {
   const defaultAvatar = `${Plugin_Path}/resources/state/img/default_avatar.jpg`
-  try {
-    if (url == "default") {
-      url = defaultAvatar
-    } else if (Config.state.avatarDownloader) {
-      const buffBase64 = await request.get(url, {
-        responseType: "arrayBuffer"
-      })
-      url = `data:image/jpeg;base64,${Buffer.from(buffBase64).toString("base64")}`
-    }
-    return {
-      path: url
-    }
-  } catch {
-    return {
-      path: url
-    }
+  if (url === "default") return { path: defaultAvatar }
+  if (!Config.state.avatarDownloader) return { path: url }
+
+  const cached = avatarCache.get(url)
+  if (cached && Date.now() < cached.expiresAt) {
+    return { path: cached.value ?? await cached.pending }
   }
+
+  const pending = (async() => {
+    let clearTimeout
+    try {
+      const abortController = await createAbortCont(5000)
+      clearTimeout = abortController.clearTimeout
+      const buffBase64 = await request.get(url, {
+        responseType: "arrayBuffer",
+        signal: abortController.controller.signal,
+        origError: true,
+        outErrorLog: false
+      })
+      return `data:image/jpeg;base64,${Buffer.from(buffBase64).toString("base64")}`
+    } catch (error) {
+      logger.debug(`${Log_Prefix}[State] 获取Bot头像失败 ${url}`, error)
+      return url
+    } finally {
+      clearTimeout?.()
+    }
+  })()
+  avatarCache.set(url, {
+    value: null,
+    pending,
+    expiresAt: Date.now() + AVATAR_CACHE_TTL
+  })
+
+  const value = await pending
+  avatarCache.set(url, {
+    value,
+    expiresAt: Date.now() + (value === url ? AVATAR_FAILURE_RETRY_DELAY : AVATAR_CACHE_TTL)
+  })
+  return { path: value }
 }
 
 const fmt = (n, suf) => (n ? `${n} <span class="suffix">${suf}</span>` : n)

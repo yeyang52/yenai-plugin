@@ -1,14 +1,17 @@
 import si from "systeminformation"
+import { Log_Prefix } from "#yenai.components"
 
-let cpu = null;
-(async() => {
-  cpu = await si.cpu()
-})()
+const cpuInfoPromise = si.cpu().catch(error => {
+  logger.warn(`${Log_Prefix}[State] 获取CPU信息失败`, error)
+  return null
+})
 
 export default async function getCpuInfo() {
-  let { currentLoad: { currentLoad } } = await si.get({
-    currentLoad: "currentLoad"
-  })
+  const [ cpu, load ] = await Promise.all([
+    cpuInfoPromise,
+    si.get({ currentLoad: "currentLoad" })
+  ])
+  const currentLoad = load.currentLoad?.currentLoad
   let { manufacturer, speed, cores, brand } = cpu ?? {}
   if (currentLoad == null || currentLoad == undefined) return false
   manufacturer = manufacturer?.split(" ")?.[0] ?? "unknown"

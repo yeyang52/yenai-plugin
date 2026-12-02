@@ -55,14 +55,14 @@ function setColor(use, userColor) {
 export function getDiskSpeed() {
   let data = Monitor.disksIO
   if (!data?.length) return false
-  data.map(item => {
-    item.rIO_sec = "<span>" + getFileSize(item.rIO_sec, { showByte: false }) + "</span>"
-    item.wIO_sec = "<span>" + getFileSize(item.wIO_sec, { showByte: false }) + "</span>"
-    item.tIO_sec = item.tIO_sec !== undefined ? "<span>" + getFileSize(item.tIO_sec, { showByte: false }) + "</span>" : false
-    return item
+  return data.map(item => {
+    return {
+      ...item,
+      rIO_sec: "<span>" + getFileSize(item.rIO_sec, { showByte: false }) + "</span>",
+      wIO_sec: "<span>" + getFileSize(item.wIO_sec, { showByte: false }) + "</span>",
+      tIO_sec: item.tIO_sec !== undefined ? "<span>" + getFileSize(item.tIO_sec, { showByte: false }) + "</span>" : false
+    }
   })
-
-  return data
 }
 function Circle(res) {
   let perimeter = 3.14 * 54

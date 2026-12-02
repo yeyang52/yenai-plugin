@@ -1015,20 +1015,20 @@ li {
   align-items: center;
   gap: 5px;
   color: #778398;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.3;
 }
 .mainHardware .resource-info-icon {
-  width: 13px;
-  height: 13px;
-  flex: 0 0 13px;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
   -o-object-fit: contain;
      object-fit: contain;
 }
 .mainHardware .resource-info-value {
   color: #263b58;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.45;
   text-align: left;
@@ -1049,12 +1049,12 @@ li {
 }
 .mainHardware .resource-usage .separator {
   color: #aab3c0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 .mainHardware .resource-usage .total {
   color: #778398;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }/*# sourceMappingURL=index.css.map */

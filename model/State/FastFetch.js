@@ -3,10 +3,12 @@ import util from "util"
 import { Config, Log_Prefix } from "../../components/index.js"
 
 const execAsync = util.promisify(child_process.exec)
-// let getFastFetchFun = null;
-// (async() => {
-//   getFastFetchFun = await initFastFetch()
-// })()
+const FASTFETCH_TIMEOUT = 5000
+const FASTFETCH_CACHE_TTL = 15 * 1000
+const FASTFETCH_FALLBACK_CACHE_TTL = 60 * 1000
+const FASTFETCH_FAILURE_TTL = 60 * 1000
+let fastFetchCache
+let fastFetchRequest
 
 /**
  * 获取FastFetch
@@ -15,19 +17,45 @@ const execAsync = util.promisify(child_process.exec)
 export default async function getFastFetch(e) {
   if (!isFeatureVisible(e.isPro)) return false
 
-  try {
-    return await getFastFetchFun()
-  } catch (error) {
-    logger.error(`${Log_Prefix}[State][FastFetch]Error 无法获取FastFetch 请检查是否使用git bash启动Yunzai-bot或手动安装 fastfetch 项目地址：https://github.com/fastfetch-cli/fastfetch\n错误信息：${error.message}`)
-    return false
+  if (fastFetchCache && Date.now() < fastFetchCache.expiresAt) {
+    return fastFetchCache.value
   }
+  if (fastFetchRequest) return fastFetchCache?.value ?? fastFetchRequest
+
+  fastFetchRequest = getFastFetchFun()
+    .then(({ value, ttl }) => {
+      fastFetchCache = {
+        value,
+        expiresAt: Date.now() + ttl
+      }
+      return value
+    })
+    .catch(error => {
+      logger.error(`${Log_Prefix}[State][FastFetch]Error 无法获取FastFetch 请检查是否使用git bash启动Yunzai-bot或手动安装 fastfetch 项目地址：https://github.com/fastfetch-cli/fastfetch\n错误信息：${error.message}`)
+      fastFetchCache = {
+        value: false,
+        expiresAt: Date.now() + FASTFETCH_FAILURE_TTL
+      }
+      return false
+    })
+    .finally(() => {
+      fastFetchRequest = null
+    })
+
+  return fastFetchCache?.value ?? fastFetchRequest
 }
 
 async function getFastFetchFun() {
   try {
-    return await directlyGetFastFetch()
+    return {
+      value: await directlyGetFastFetch(),
+      ttl: FASTFETCH_CACHE_TTL
+    }
   } catch (error) {
-    return await getNeowofetch()
+    return {
+      value: await getNeowofetch(),
+      ttl: FASTFETCH_FALLBACK_CACHE_TTL
+    }
   }
 }
 
@@ -45,7 +73,9 @@ function isPlatformWin() {
 }
 
 async function directlyGetFastFetch() {
-  let { stdout } = await execAsync("fastfetch --config ./plugins/yenai-plugin/resources/state/fastfetch/config.jsonc")
+  let { stdout } = await execAsync("fastfetch --config ./plugins/yenai-plugin/resources/state/fastfetch/config.jsonc", {
+    timeout: FASTFETCH_TIMEOUT
+  })
   const regex = /^(.*)\s+\((#[0-9A-Fa-f]{6})\)(.*?): (.*)/
   const lines = stdout.split("\n").filter(i => i.includes(":")).map(line => {
     const match = line.match(regex)
@@ -64,7 +94,9 @@ async function directlyGetFastFetch() {
 }
 
 async function getNeowofetch() {
-  let { stdout } = await execAsync("pnpx neowofetch --stdout")
+  let { stdout } = await execAsync("pnpx neowofetch --stdout", {
+    timeout: FASTFETCH_TIMEOUT
+  })
   return stdout.split("\n").filter(i => i.includes(":")).map(line => {
     let res = line.split(": ")
     return {
@@ -76,7 +108,9 @@ async function getNeowofetch() {
 
 export async function getDiskIo() {
   try {
-    let { stdout } = await execAsync("fastfetch -s diskio --format json")
+    let { stdout } = await execAsync("fastfetch -s diskio --format json", {
+      timeout: FASTFETCH_TIMEOUT
+    })
     if (!stdout) return false
     let data = JSON.parse(stdout)[0]
     if (data.error) return false
@@ -93,7 +127,9 @@ export async function getDiskIo() {
 }
 export async function getNetIo() {
   try {
-    let { stdout } = await execAsync("fastfetch -s netIO --format json")
+    let { stdout } = await execAsync("fastfetch -s netIO --format json", {
+      timeout: FASTFETCH_TIMEOUT
+    })
     if (!stdout) return false
     let data = JSON.parse(stdout)[0]
     if (data.error) return false

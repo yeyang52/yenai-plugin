@@ -4,6 +4,10 @@ import Monitor from "./Monitor.js"
 import { createAbortCont, getFileSize } from "./utils.js"
 import _ from "lodash"
 
+const NETWORK_CACHE_TTL = 15 * 1000
+const NETWORK_FAILURE_RETRY_DELAY = 30 * 1000
+const networkTestCache = new Map()
+
 /** 获取当前网速 */
 export function getNetwork() {
   let network = Monitor.network
@@ -44,35 +48,62 @@ export async function getNetworkTestList(e) {
     return false
   }
 
-  return concurRequests(list, concurNum, timeout)
-}
-
-const concurRequests = (urls, maxNum, timeout) => {
-  if (urls.length === 0) {
-    return Promise.resolve([])
+  const key = JSON.stringify({ list, concurNum, timeout })
+  let cache = networkTestCache.get(key)
+  if (!cache) {
+    cache = { value: null, expiresAt: 0, pending: null }
+    networkTestCache.set(key, cache)
   }
 
-  return new Promise((resolve) => {
-    let nextIndex = 0
-    let finishCount = 0
-    const result = []
-    async function _request() {
-      if (nextIndex >= urls.length) return
-      const i = nextIndex
-      const url = urls[nextIndex++]
-      const resp = await handleSite(url, timeout)
-      result[i] = resp
-      finishCount++
-      if (finishCount === urls.length) {
-        logger.debug(`${Log_Prefix}[State] 已完成所有网络测试`)
-        return resolve(result)
-      }
-      _request()
+  const now = Date.now()
+  if (cache.value !== null && now < cache.expiresAt) return cache.value
+  if (cache.pending) return cache.value ?? cache.pending
+  if (cache.value !== null) {
+    cache.pending = refreshNetworkTestCache(cache, list, concurNum, timeout)
+    return cache.value
+  }
+
+  cache.pending = refreshNetworkTestCache(cache, list, concurNum, timeout)
+  return cache.pending
+}
+
+async function refreshNetworkTestCache(cache, list, concurNum, timeout) {
+  try {
+    const value = await concurRequests(list, concurNum, timeout)
+    cache.value = value
+    cache.expiresAt = Date.now() + NETWORK_CACHE_TTL
+    return value
+  } catch (error) {
+    logger.error(`${Log_Prefix}[State] 网络测试结果更新失败`, error)
+    cache.value = cache.value ?? false
+    cache.expiresAt = Date.now() + NETWORK_FAILURE_RETRY_DELAY
+    return cache.value
+  } finally {
+    cache.pending = null
+  }
+}
+
+const concurRequests = async(urls, maxNum, timeout) => {
+  if (urls.length === 0) {
+    return []
+  }
+
+  const configuredConcurrency = Number(maxNum)
+  const concurrency = Number.isFinite(configuredConcurrency) && configuredConcurrency > 0
+    ? Math.min(Math.floor(configuredConcurrency), urls.length)
+    : 1
+  let nextIndex = 0
+  const result = []
+
+  await Promise.all(Array.from({ length: concurrency }, async() => {
+    while (nextIndex < urls.length) {
+      const index = nextIndex++
+      result[index] = await handleSite(urls[index], timeout)
     }
-    for (let i = 0; i < Math.min(maxNum, urls.length); i++) {
-      _request()
-    }
-  })
+  }))
+
+  logger.debug(`${Log_Prefix}[State] 已完成所有网络测试`)
+  return result
 }
 
 const handleSite = (site, timeout) => {

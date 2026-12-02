@@ -9,39 +9,42 @@ export default async function getStyle() {
     backdrop: await getBackground()
   }
 }
+
 export async function getBackground() {
   const { backdrop, backdropDefault } = Config.state.style
-  let { controller, clearTimeout } = await createAbortCont(5000)
+  return fetchBackground(backdrop, backdropDefault)
+}
+
+async function fetchBackground(backdrop, backdropDefault) {
   try {
     if (!backdrop) throw Error("配置项backdrop为空")
+    const { controller, clearTimeout } = await createAbortCont(5000)
     const startTime = Date.now()
-
-    const buffer = await requset.get(backdrop, {
-      statusCode: "arrayBuffer",
-      signal: controller.signal,
-      outErrorLog: false
-    })
+    let buffer
+    try {
+      buffer = await requset.get(backdrop, {
+        statusCode: "arrayBuffer",
+        signal: controller.signal,
+        outErrorLog: false
+      })
+    } finally {
+      clearTimeout()
+    }
 
     const endTime = Date.now()
-
     const elapsedTime = logger.green((endTime - startTime) + "ms")
-
     const fileSizeInBytes = buffer.byteLength
     const fileSizeInKB = logger.cyan((fileSizeInBytes / 1024).toFixed(2) + "KB")
-
     logger.info(`${Log_Prefix}[State] 背景图片请求成功 ${fileSizeInKB} ${elapsedTime}`)
 
-    const buffBase64 = arrayBufferToBase64(buffer)
-    return `data:image/jpeg;base64,${buffBase64}`
+    return `data:image/jpeg;base64,${arrayBufferToBase64(buffer)}`
   } catch (err) {
-    if (err.message.includes("aborted")) {
+    if (err.message?.includes("aborted")) {
       err.message = "请求超时"
     }
-    const bg = getDefaultBackdrop(backdropDefault)
-    backdrop && logger.warn(`${Log_Prefix}[State] 背景图请求失败，使用默认背景图 ${logger.yellow(bg.fileName)} ，错误原因: ${logger.red(err.message)}`)
-    return bg.path
-  } finally {
-    clearTimeout()
+    const fallback = getDefaultBackdrop(backdropDefault)
+    backdrop && logger.warn(`${Log_Prefix}[State] 背景图请求失败，使用默认背景图 ${logger.yellow(fallback.fileName)} ，错误原因: ${logger.red(err.message)}`)
+    return fallback.path
   }
 }
 

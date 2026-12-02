@@ -1,4 +1,3 @@
-import _ from "lodash"
 import si from "systeminformation"
 import { Config } from "../../components/index.js"
 import { getFileSize } from "./utils.js"
@@ -18,22 +17,19 @@ export default async function(e) {
     if (showMax.show) {
       switch (showMax.order) {
         case "cpu":
-          result.push(..._.orderBy(ps.list, "cpu", "desc").slice(0, showMax.showNum))
+          result.push(...getTopProcesses(ps.list, "cpu", showMax.showNum))
           break
         case "mem":
-          result.push(..._.orderBy(ps.list, "mem", "desc").slice(0, showMax.showNum))
+          result.push(...getTopProcesses(ps.list, "mem", showMax.showNum))
           break
         case "cpu_mem": {
-          const cpuOrder = _.orderBy(ps.list, "cpu", "desc")
-          const memOrder = _.orderBy(ps.list, "mem", "desc")
-
           const cpuNum = Math.ceil(showMax.showNum / 2)
           const memNum = showMax.showNum - cpuNum
 
           result.push(
-            ...cpuOrder.slice(0, cpuNum),
+            ...getTopProcesses(ps.list, "cpu", cpuNum),
             "hr",
-            ...memOrder.slice(0, memNum)
+            ...getTopProcesses(ps.list, "mem", memNum)
           )
           break
         }
@@ -84,16 +80,32 @@ export default async function(e) {
     return false
   }
 }
+
+function getTopProcesses(list, key, limit) {
+  const top = []
+  for (const process of list) {
+    const index = top.findIndex(item => process[key] > item[key])
+    if (index === -1) {
+      if (top.length < limit) top.push(process)
+      continue
+    }
+
+    top.splice(index, 0, process)
+    if (top.length > limit) top.pop()
+  }
+  return top
+}
+
 function getProcessChild(list, pids) {
   const processMap = {}
-  pids = pids.map(i => +i ?? i)
+  const pidSet = new Set(pids.map(Number).filter(Number.isFinite))
   list.forEach(process => {
-    process.parentPid = +process.parentPid ?? process.parentPid
-    if (pids.includes(process.parentPid)) {
-      if (processMap[process.parentPid]) {
-        processMap[process.parentPid].push(process)
+    const parentPid = Number(process.parentPid)
+    if (pidSet.has(parentPid)) {
+      if (processMap[parentPid]) {
+        processMap[parentPid].push(process)
       } else {
-        processMap[process.parentPid] = [ process ]
+        processMap[parentPid] = [ process ]
       }
     }
   })

@@ -276,6 +276,13 @@
         </div>
         {{if chartData}}
         <div class="chartBox">
+            <div class="chart-heading">
+                <span class="chart-title">流量趋势</span>
+                <div class="chart-meta">
+                    <span class="chart-range" id="chartRange">采样范围</span>
+                    <span class="chart-unit" id="chartUnit">单位：B/s</span>
+                </div>
+            </div>
             <div id="Chart" style="height: 250px"></div>
             <script src="{{_res_path}}state/js/chart.js"></script>
         </div>

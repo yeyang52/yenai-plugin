@@ -224,29 +224,4 @@
         }
     }
 
-    @media (max-width: 700px) {
-        >.data {
-            grid-template-columns: 1fr;
-            min-height: 0;
-            gap: 14px;
-
-            .info {
-                padding-right: 0;
-            }
-
-            .redisMemory {
-                padding: 14px 0;
-                border-top: #bcbcbcb9 1px solid;
-                border-bottom: #bcbcbcb9 1px solid;
-                border-left: 0;
-                border-right: 0;
-                gap: 8px;
-            }
-
-            .connected {
-                min-height: 70px;
-                padding-left: 0;
-            }
-        }
-    }
 }

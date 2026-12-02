@@ -24,15 +24,44 @@
         }
 
         .chartBox {
-            padding: 5px 10px;
+            padding: 8px 10px 12px;
             margin: 20px;
             border-radius: 10px;
         }
 
+        .chart-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 8px;
+            padding: 3px 2px 0;
+        }
+
+        .chart-title {
+            color: #41454c;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .chart-meta {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .chart-range,
+        .chart-unit {
+            color: #778398;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
         .data {
             display: grid;
-            margin: 20px;
-            grid-template-columns: repeat(4, 1fr);
+            margin: 12px 20px 20px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 10px;
             white-space: nowrap;
 
@@ -74,10 +103,7 @@
                 }
             }
         }
-
     }
-
-
 
     .psTest {
         .data {
@@ -151,29 +177,4 @@
         }
     }
 
-    @media (max-width: 520px) {
-        .psTest .data {
-            padding: 6px 8px;
-
-            .site-header,
-            .site-row {
-                grid-template-columns: minmax(0, 1fr) 70px 96px;
-                column-gap: 6px;
-            }
-
-            .site-row {
-                padding: 8px 6px;
-
-                .site-name {
-                    font-size: 13px;
-                }
-
-                .result-badge {
-                    min-width: 0;
-                    padding: 4px 6px;
-                    font-size: 12px;
-                }
-            }
-        }
-    }
 }

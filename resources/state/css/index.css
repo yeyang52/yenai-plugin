@@ -125,8 +125,7 @@ li {
   padding: 10px;
 }
 .box {
-  -moz-column-break-inside: avoid;
-       break-inside: avoid;
+  break-inside: avoid;
   display: block;
 }
 .box .time {
@@ -453,28 +452,6 @@ li {
   padding: 5px;
   text-align: left;
 }
-@media (max-width: 700px) {
-  .box[data-boxInfo=redis] > .data {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    gap: 14px;
-  }
-  .box[data-boxInfo=redis] > .data .info {
-    padding-right: 0;
-  }
-  .box[data-boxInfo=redis] > .data .redisMemory {
-    padding: 14px 0;
-    border-top: rgba(188, 188, 188, 0.7254901961) 1px solid;
-    border-bottom: rgba(188, 188, 188, 0.7254901961) 1px solid;
-    border-left: 0;
-    border-right: 0;
-    gap: 8px;
-  }
-  .box[data-boxInfo=redis] > .data .connected {
-    min-height: 70px;
-    padding-left: 0;
-  }
-}
 
 .botInfo {
   display: flex;
@@ -598,8 +575,7 @@ li {
   flex: 0 0 auto;
   width: 15px;
   height: 15px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 .botInfo .header .bot-meta .meta-item .meta-value {
   color: #202b3a;
@@ -661,8 +637,7 @@ li {
   flex: 0 0 auto;
   width: 15px;
   height: 15px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 .botInfo .header .bot-stats .stat-value {
   display: block;
@@ -859,7 +834,6 @@ li {
   left: 50%;
   bottom: 10px;
   transform: translateX(-50%);
-  width: -moz-max-content;
   width: max-content;
 }
 
@@ -877,14 +851,39 @@ li {
   margin-right: 7px;
 }
 .box[data-boxInfo=网络] .networkInfo .chartBox {
-  padding: 5px 10px;
+  padding: 8px 10px 12px;
   margin: 20px;
   border-radius: 10px;
 }
+.box[data-boxInfo=网络] .networkInfo .chart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 8px;
+  padding: 3px 2px 0;
+}
+.box[data-boxInfo=网络] .networkInfo .chart-title {
+  color: #41454c;
+  font-size: 14px;
+  font-weight: 700;
+}
+.box[data-boxInfo=网络] .networkInfo .chart-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.box[data-boxInfo=网络] .networkInfo .chart-range,
+.box[data-boxInfo=网络] .networkInfo .chart-unit {
+  color: #778398;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
 .box[data-boxInfo=网络] .networkInfo .data {
   display: grid;
-  margin: 20px;
-  grid-template-columns: repeat(4, 1fr);
+  margin: 12px 20px 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   white-space: nowrap;
 }
@@ -931,8 +930,7 @@ li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 104px 128px;
   align-items: center;
-  -moz-column-gap: 12px;
-       column-gap: 12px;
+  column-gap: 12px;
 }
 .box[data-boxInfo=网络] .psTest .data .site-header {
   padding: 5px 10px 8px;
@@ -979,28 +977,6 @@ li {
 }
 .box[data-boxInfo=网络] .psTest .data .site-row .latency-badge {
   min-width: 84px;
-}
-@media (max-width: 520px) {
-  .box[data-boxInfo=网络] .psTest .data {
-    padding: 6px 8px;
-  }
-  .box[data-boxInfo=网络] .psTest .data .site-header,
-  .box[data-boxInfo=网络] .psTest .data .site-row {
-    grid-template-columns: minmax(0, 1fr) 70px 96px;
-    -moz-column-gap: 6px;
-         column-gap: 6px;
-  }
-  .box[data-boxInfo=网络] .psTest .data .site-row {
-    padding: 8px 6px;
-  }
-  .box[data-boxInfo=网络] .psTest .data .site-row .site-name {
-    font-size: 13px;
-  }
-  .box[data-boxInfo=网络] .psTest .data .site-row .result-badge {
-    min-width: 0;
-    padding: 4px 6px;
-    font-size: 12px;
-  }
 }
 
 .speed {
@@ -1101,11 +1077,6 @@ li {
   margin: 5px 10px;
   padding: 10px;
 }
-@media (max-width: 600px) {
-  .fastFetch .content {
-    grid-template-columns: 1fr;
-  }
-}
 
 .title,
 .header-row {
@@ -1171,8 +1142,7 @@ li {
   width: 18px;
   height: 18px;
   flex: 0 0 18px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 .mainHardware article {
   display: flex;
@@ -1209,8 +1179,7 @@ li {
   width: 14px;
   height: 14px;
   flex: 0 0 14px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 .mainHardware .resource-info-value {
   color: #263b58;
@@ -1225,8 +1194,7 @@ li {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  -moz-column-gap: 5px;
-       column-gap: 5px;
+  column-gap: 5px;
 }
 .mainHardware .resource-usage .used {
   color: #17191d;
@@ -1243,4 +1211,4 @@ li {
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-}/*# sourceMappingURL=index.css.map */
+}

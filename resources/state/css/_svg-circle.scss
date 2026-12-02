@@ -1,25 +1,27 @@
 :root {
+    // 圆环及内层圆面的背景色
     --bg: rgba(255, 255, 255);
-    /* 背景颜色 */
+    // 圆环阴影的底色
     --back-bg: #c5ccda;
-    /* 定义宽度 */
-    --w: 110px;
+    // 圆环高光的颜色
     --back-shadow: #fff;
-    /* 父容器gap间距 */
-    --gap: 8px;
-    /* 第二层圆形宽度 */
-    --inner: calc(var(--w) - var(--gap));
-    /* 文本颜色 */
+    // 中心百分比文字颜色
     --text-color: #514f4f;
-    /* 定义stroke的宽度 */
+    // 圆环容器的宽度和高度
+    --w: 110px;
+    // 外圆与内圆之间的间距
+    --gap: 8px;
+    // SVG 进度线的粗细
     --stroke: 12px;
-    /* svg环形宽度 更正内容*/
+    // 内层圆面的直径
+    --inner: calc(var(--w) - var(--gap));
+    // SVG 进度圆的直径
     --circle: calc(var(--inner) - var(--stroke));
-    /* 第三层圆形宽度 */
+    // 中心圆面的直径
     --center: calc(var(--circle) - var(--stroke));
 }
 
-
+// 硬件与磁盘使用率环形图
 .mainHardware,
 .HardDisk_li .left {
     width: 100%;
@@ -32,7 +34,6 @@
         position: relative;
     }
 
-    /* 添加百分比显示文字 */
     .container-box::after {
         content: attr(data-num);
         position: absolute;
@@ -44,12 +45,12 @@
         font-weight: 700;
     }
 
+    // 圆环底层
     .circle-outer {
         position: relative;
         width: 100%;
         height: 100%;
         border-radius: 50%;
-        // box-shadow: 6px 6px 8px var(--back-bg), -3px -3px 8px var(--back-shadow);
         background: var(--bg);
     }
 
@@ -66,7 +67,6 @@
         box-shadow: 6px 6px 8px var(--back-bg), -2px -2px 8px var(--back-shadow);
     }
 
-    /* 合并代码 */
     .circle-outer::before,
     .circle-outer::after {
         content: "";
@@ -78,6 +78,7 @@
         background: var(--bg);
     }
 
+    // 使用 SVG 绘制动态进度
     .container-box > svg {
         width: 100%;
         height: 100%;
@@ -93,14 +94,14 @@
         cx: calc(var(--circle) / 2);
         r: calc(var(--circle) / 2);
         fill: none;
-        /* 圆角 */
         stroke-linecap: round;
         position: absolute;
+        // 容器半宽，用于居中 SVG 圆
         --z: calc(var(--w) / 2);
+        // SVG 进度圆的半径
         --c: calc(var(--circle) / 2);
         transform: translate(calc(var(--z) - var(--c)),
                 calc(var(--z) - var(--c)));
-        /* 圆的周长 */
         stroke-dasharray: calc(3.14 * var(--circle));
         stroke-dashoffset: calc(3.14 * var(--circle));
         stroke-width: var(--stroke);

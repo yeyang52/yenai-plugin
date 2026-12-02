@@ -1,0 +1,48 @@
+@use 'shared' as *;
+@use 'base' as *;
+
+// 通用标题和表头
+.title,
+.header-row {
+    font-weight: 700;
+}
+
+// 系统信息
+.box[data-boxInfo="系统信息"] {
+    display: flex;
+    gap: 10px;
+
+    >div {
+        @extend %box-bg-style;
+        flex: 1;
+        padding: 20px;
+
+        .sysTitle {
+            @include box-title;
+            border-bottom: none;
+            color: #404040;
+            padding: 0;
+            font-size: 14px;
+
+            .icon {
+                width: 16px;
+                height: 16px;
+                margin-right: 7px;
+            }
+        }
+
+        .sysData {
+            margin-top: 10px;
+
+            .main {
+                font-size: 16px;
+                margin-bottom: 5px;
+            }
+
+            .secondary {
+                font-size: 12px;
+                color: #2e2e2e;
+            }
+        }
+    }
+}

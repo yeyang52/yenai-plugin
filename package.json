@@ -1,6 +1,6 @@
 {
   "name": "yenai-plugin",
-  "version": "2.0.0",
+  "version": "2.0.3",
   "description": "Yunzai-Bot插件扩展",
   "main": "index.js",
   "type": "module",

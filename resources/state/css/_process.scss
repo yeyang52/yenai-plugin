@@ -1,0 +1,141 @@
+@use 'shared' as *;
+
+// 进程负载盒子
+.box[data-boxInfo="进程负载"] {
+    .title {
+        @include box-title;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 7px;
+        }
+    }
+
+    .info {
+        .title {
+            margin-bottom: 10px;
+        }
+
+        .list {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            margin: 10px 10px 14px;
+
+            .stat {
+                @extend %box-bag;
+                --stat-color: #465367;
+                display: flex;
+                min-width: 0;
+                flex-direction: column;
+                gap: 4px;
+                padding: 8px 10px;
+                border-top: 2px solid var(--stat-color);
+            }
+
+            .total {
+                --stat-color: #333333;
+            }
+
+            .running {
+                --stat-color: #54ad57;
+            }
+
+            .blocked {
+                --stat-color: #cc8823;
+            }
+
+            .sleeping {
+                --stat-color: #3698e8;
+            }
+
+            .unknown {
+                --stat-color: #778398;
+            }
+
+            .stat-label {
+                color: #778398;
+                font-size: 11px;
+                font-weight: 600;
+                line-height: 1.2;
+            }
+
+            .stat-value {
+                color: var(--stat-color);
+                font-size: 18px;
+                font-weight: 700;
+                line-height: 1.1;
+            }
+        }
+    }
+
+    .process {
+        .title {
+            margin: 10px 0;
+        }
+
+        .form {
+            @extend %box-bag;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin: 0 10px 10px;
+            padding: 8px;
+            font-size: 13px;
+
+            .row {
+                display: grid;
+                grid-template-columns: minmax(0, 2.2fr) minmax(50px, 0.8fr) repeat(2, minmax(70px, 1fr));
+                align-items: center;
+                gap: 4px;
+                border-radius: 8px;
+
+                &[data-state="running"] {
+                    color: rgb(58 159 62);
+                }
+
+                &[data-state="blocked"] {
+                    color: rgb(204 136 35);
+                }
+            }
+
+            .header-row {
+                border-radius: 8px;
+                background: rgba(95, 112, 135, 0.08);
+                color: #778398;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+
+                .cell[data-sort="true"] {
+                    &::after {
+                        content: "↓";
+                        margin-left: 5px;
+                        color: #7184cf;
+                        font-size: 10px;
+                    }
+                }
+            }
+
+            .cell {
+                min-width: 0;
+                padding: 8px 6px;
+                text-align: left;
+                @extend %text-overflow-mission;
+
+                &:nth-child(2),
+                &:nth-child(3),
+                &:nth-child(4) {
+                    text-align: center;
+                }
+            }
+
+            hr {
+                width: 100%;
+                border: 0;
+                border-top: 1px dashed rgba(95, 112, 135, 0.2);
+            }
+        }
+    }
+}

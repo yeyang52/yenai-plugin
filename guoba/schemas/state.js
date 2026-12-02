@@ -298,12 +298,6 @@ export default [
     }
   },
   {
-    field: "state.style.BotNameColor",
-    label: "Bot昵称颜色",
-    bottomHelpMessage: "支持渐变色请以gradient:开头 如 gradient:271.14deg,#001bff 0.98%,#00f0ff 25.79%,#fce84a 47.33%,#f34628 65.77%,#b275ff 91.4%",
-    component: "Input"
-  },
-  {
     field: "state.style.progressBarColor.high",
     label: "进度条严重颜色",
     component: "GColorPicker"
@@ -328,31 +322,6 @@ export default [
     label: "redis值颜色",
     component: "GColorPicker"
   },
-  {
-    field: "state.style.botInfoColor.botVersion",
-    label: "bot版本颜色",
-    component: "GColorPicker"
-  },
-  {
-    field: "state.style.botInfoColor.platform",
-    label: "bot平台颜色",
-    component: "GColorPicker"
-  },
-  {
-    field: "state.style.botInfoColor.botRunTime",
-    label: "bot运行时间颜色",
-    component: "GColorPicker"
-  },
-  {
-    field: "state.style.botInfoColor.contacts",
-    label: "联系人信息颜色",
-    component: "GTags",
-    bottomHelpMessage: "支持多种颜色 从低到高依次使用 不足从头取 当只有一种颜色时所有信息都使用同一种颜色",
-    componentProps: {
-      allowAdd: true,
-      allowDel: true
-    }
-  }
 ]
 function getBackdropDirectory() {
   const Bg_Path = "./plugins/yenai-plugin/resources/state/img/bg"

@@ -1,0 +1,111 @@
+@use 'shared' as *;
+@use 'base' as *;
+
+// 主硬件资源卡片
+.mainHardware {
+    gap: 10px;
+
+    .li {
+        @extend %box-bg-style;
+        flex: 1;
+        padding: 12px;
+    }
+
+    .resource-heading {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        color: #17191d;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: left;
+    }
+
+    .resource-icon {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        object-fit: contain;
+    }
+
+    article {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        align-items: stretch;
+        gap: 5px;
+        margin-top: 12px;
+        text-align: left;
+        white-space: normal;
+    }
+
+    .resource-info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 5px 0;
+        border-bottom: 1px solid rgba(95, 112, 135, 0.12);
+
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+    }
+
+    .resource-info-label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #778398;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .resource-info-icon {
+        width: 13px;
+        height: 13px;
+        flex: 0 0 13px;
+        object-fit: contain;
+    }
+
+    .resource-info-value {
+        color: #263b58;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.45;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .resource-usage {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        column-gap: 5px;
+
+        .used {
+            color: #263b58;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .separator {
+            color: #aab3c0;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .total {
+            color: #778398;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+    }
+}

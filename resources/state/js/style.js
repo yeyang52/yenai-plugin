@@ -1,21 +1,8 @@
 /* eslint-disable no-undef */
 
 const {
-  BotNameColor, progressBarColor, redisInfoValColor, startColumn, botInfoColor
+  progressBarColor, redisInfoValColor, startColumn
 } = Config.style
-// 修改BotNameColor
-const botNameElements = document.querySelectorAll(".header h1")
-botNameElements.forEach(BotNameElement => {
-  const BotNameColorGradient = BotNameColor.match(/gradient:(.*)/)?.[1]
-  if (BotNameColorGradient) {
-    BotNameElement.style.backgroundImage = `linear-gradient(${BotNameColorGradient})`
-    BotNameElement.style.color = "transparent"
-    BotNameElement.style.backgroundClip = "text"
-  } else {
-    BotNameElement.style.color = BotNameColor
-    BotNameElement.style.backgroundImage = "none"
-  }
-})
 const { high, medium, low } = progressBarColor
 // 进度条颜色
 const documentElement = document.documentElement
@@ -78,12 +65,3 @@ if (hardDiskLieElements.length >= 2) {
     item.style.width = maxWidth + 0.3 + "px"
   })
 }
-document.querySelectorAll(".botVersion").forEach((element, key) => {
-  element.style.background = botInfoColor.botVersion
-})
-document.querySelectorAll(".platform").forEach((element, key) => {
-  element.style.background = botInfoColor.platform
-})
-document.querySelectorAll(".contacts").forEach((element, key) => {
-  element.style.background = botInfoColor.contacts[key % botInfoColor.contacts.length]
-})

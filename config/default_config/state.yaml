@@ -120,9 +120,6 @@ style:
   # random - 随机选择背景目录里的一张图片
   # default_bg.jpg 可直接指定bg目录里一张图片，注意请带上后缀名
   backdropDefault: "random"
-  # Bot昵称的颜色
-  # 支持渐变色请以gradient:开头 如 gradient:271.14deg,#001bff 0.98%,#00f0ff 25.79%,#fce84a 47.33%,#f34628 65.77%,#b275ff 91.4%
-  BotNameColor: "#000"
   #主硬件进度条和磁盘进度条的颜色
   progressBarColor:
     high: "#d73403"
@@ -134,16 +131,3 @@ style:
       - "#8070F9"
   # redis信息值颜色
   redisInfoValColor: "#485ab6"
-  # bot信息颜色
-  botInfoColor:
-    # bot版本颜色
-    botVersion: "#FBE0F3"
-    # bot平台颜色
-    platform: "#F0EDF2"
-    # bot运行时间颜色
-    botRunTime: "#F1EBFA"
-    # 联系人信息颜色 从第一个板块开始取色，取完后从头开始取
-    contacts:
-      - "#F1EDFE"
-      - "#FDF1E6"
-      - "#E9F4FC"

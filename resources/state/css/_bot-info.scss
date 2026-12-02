@@ -1,0 +1,241 @@
+@use 'shared' as *;
+
+// Bot信息样式
+.botInfo {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 8px 0;
+
+    .avatar-box {
+        @include flex-center;
+        flex-direction: column;
+        margin-left: 16px;
+        margin-right: 20px;
+        position: relative;
+
+        .avatar {
+            position: relative;
+            height: 112px;
+            width: 112px;
+            border-radius: 25%;
+
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: inherit;
+            }
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: -5px;
+                z-index: -1;
+                border-radius: inherit;
+                box-shadow: -2px 2px 5px 1px rgba(8, 8, 8, 0.5);
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: -0.8em;
+                background: radial-gradient(circle at top center,
+                        rgba(255, 200, 135, 0.6) 0%,
+                        transparent 50%),
+                    radial-gradient(circle at top left,
+                        rgba(102, 190, 240, 0.6) 0%,
+                        transparent 50%),
+                    radial-gradient(circle at top right,
+                        rgba(255, 100, 100, 0.6) 0%,
+                        transparent 50%),
+                    radial-gradient(circle at bottom center,
+                        rgba(147, 112, 190, 0.6) 0%,
+                        transparent 80%);
+                border-radius: inherit;
+                filter: blur(0.4em);
+                opacity: 1;
+                z-index: -2;
+            }
+        }
+
+        .onlineStatus {
+            position: absolute;
+            bottom: -6px;
+            right: -9px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+
+            img {
+                width: 100%;
+                height: 100%;
+            }
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                margin: 0px;
+                border-radius: 50%;
+                box-shadow: -2px 2px 5px 1px rgba(8, 8, 8, 0.5);
+            }
+        }
+    }
+
+    .header {
+        font-size: 14px;
+        flex: 1;
+        min-width: 0;
+        color: #343b49;
+
+        h1 {
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(89, 101, 123, 0.16);
+            color: #000;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.01em;
+
+            .name {
+                display: inline-block;
+                max-width: 100%;
+                box-sizing: border-box;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                color: #202b3a;
+                text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+            }
+        }
+
+        .bot-meta {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(89, 101, 123, 0.16);
+
+            .meta-item {
+                flex: 1;
+                min-width: 0;
+                padding: 0 12px;
+
+                &:first-child {
+                    padding-left: 0;
+                }
+
+                &:not(:last-child) {
+                    border-right: 1px solid rgba(89, 101, 123, 0.18);
+                }
+
+                .meta-heading {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    margin-bottom: 5px;
+                    color: #596476;
+                    font-size: 12px;
+                    font-weight: 700;
+                    line-height: 1.2;
+                }
+
+                img {
+                    display: block;
+                    flex: 0 0 auto;
+                    width: 15px;
+                    height: 15px;
+                    object-fit: contain;
+                }
+
+                .meta-value {
+                    color: #202b3a;
+                    font-size: 14px;
+                    font-weight: 700;
+                    line-height: 1.25;
+                    white-space: normal;
+                    overflow-wrap: anywhere;
+                    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+                }
+            }
+        }
+
+        .bot-stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+            padding: 9px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.28);
+
+            .stat-group {
+                min-width: 0;
+                padding: 0 6px;
+
+                &:first-child {
+                    padding-left: 0;
+                    border-right: 1px solid rgba(89, 101, 123, 0.18);
+                }
+
+                &:last-child {
+                    padding-right: 0;
+                }
+
+                .stat-group-title {
+                    margin-bottom: 7px;
+                    color: #465367;
+                    font-size: 12px;
+                    font-weight: 700;
+                    line-height: 1.2;
+                }
+
+                .stat-items {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    align-items: center;
+                    gap: 4px;
+                }
+
+                .stat-item {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 5px;
+                    min-width: 0;
+                    color: #1d2734;
+                    font-size: 14px;
+                    font-weight: 700;
+                    line-height: 1.2;
+                    white-space: normal;
+
+                    img {
+                        display: block;
+                        flex: 0 0 auto;
+                        width: 15px;
+                        height: 15px;
+                        object-fit: contain;
+                    }
+                }
+            }
+
+            .stat-value {
+                display: block;
+                flex: 0 1 auto;
+                min-width: 0;
+                font-weight: 700;
+                white-space: normal;
+                overflow-wrap: anywhere;
+
+                .suffix {
+                    margin-left: 2px;
+                    color: #344050;
+                    font-size: 12px;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+
+}

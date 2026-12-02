@@ -1,0 +1,83 @@
+@use 'shared' as *;
+
+// 变量
+:root {
+    --high-color: #d73403;
+    --medium-color: #ffa500;
+    --low-color: #84A0DF;
+}
+
+// 基础布局
+body {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-around;
+    color: #000;
+}
+
+.container {
+    background: {
+        image: url('../img/default_bg.jpg');
+        color: #e9e9e9;
+        position: center top;
+        repeat: no-repeat;
+        size: cover;
+    }
+
+    width: 650px;
+
+    &>.box:nth-child(2) {
+        margin-top: 0;
+    }
+
+    position: relative;
+}
+
+li {
+    list-style: none;
+}
+
+%box-bg-style {
+    border-radius: 18px;
+
+    @include glass-effect;
+}
+
+// 通用盒子样式
+.box {
+    margin: 20px 10px;
+    position: relative;
+
+    &:not(.clear-style) {
+        @extend %box-bg-style;
+        padding: 10px;
+    }
+
+    break-inside: avoid;
+    display: block;
+
+    .time {
+        position: absolute;
+        right: 20px;
+        top: -30px;
+        font-size: 11px;
+        color: #0e0e0e;
+        text-shadow: 1px 1px 2px #fff;
+        font-weight: 700;
+    }
+}
+
+// 主硬件盒子
+.box[data-boxInfo="主硬件"] {
+    .title {
+        @include box-title;
+        margin-bottom: 10px;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 7px;
+        }
+    }
+}

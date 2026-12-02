@@ -1,0 +1,84 @@
+@use 'shared' as *;
+
+// 网速信息
+.speed {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    height: 25px;
+    padding: 0px 10px;
+    font-size: 16px;
+    line-height: 25px;
+
+    p {
+        margin: 0;
+        @extend %text-overflow-mission;
+
+        &:first-child {
+            flex: 0 0 32%;
+            max-width: 32%;
+        }
+
+        &:last-child {
+            flex: 1 1 68%;
+            text-align: right;
+            font-weight: 700;
+            color: #333;
+        }
+
+        img {
+            vertical-align: middle;
+            height: 14px;
+            margin-right: 6px;
+        }
+    }
+}
+
+
+// 快速测速
+.fastFetch {
+    .title {
+        @include box-title;
+        margin-bottom: 10px;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 7px;
+        }
+    }
+
+    .speed {
+        height: 35px;
+        gap: 15px;
+        font-size: 15px;
+        padding: 0;
+
+        p:first-child {
+            max-width: 22%;
+            text-overflow: clip;
+        }
+
+        p:last-child {
+            text-align: left;
+            font-weight: 500;
+        }
+    }
+
+    .icon {
+        font-family: "MapleMono";
+        margin-right: 10px;
+        font-size: 15px;
+    }
+
+    .content {
+        display: grid;
+        grid-template-columns: repeat(2, 50%);
+        column-gap: 10px;
+        row-gap: 5px;
+        margin: 5px 10px;
+        padding: 5px 15px;
+        @extend %box-bag;
+    }
+}

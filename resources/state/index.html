@@ -32,40 +32,59 @@
             <h1>
                 <div class="name">{{$value.nickname}}</div>
             </h1>
-            <p>
-                <span style="background: #FBE0F3" class="botVersion">
-                    <img src="../../../../../plugins/yenai-plugin/resources/state/icon/机器人.png">
-                    {{$value.botVersion}}
-                </span>
+            <div class="bot-meta">
+                <div class="meta-item botVersion">
+                    <div class="meta-heading">
+                        <img src="{{_res_path}}state/icon/机器人.svg">
+                        <span>版本</span>
+                    </div>
+                    <div class="meta-value">{{$value.botVersion}}</div>
+                </div>
                 {{if $value.platform}}
-                <span style="background: #F0EDF2" class="platform">
-                    <img src="../../../../../plugins/yenai-plugin/resources/state/icon/platform.png">
-                    {{$value.platform}}
-                </span>
-                <span style="background: #F1EBFA" class="botrunTime">
-                    <img src="../../../../../plugins/yenai-plugin/resources/state/icon/时间.png">
-                    Bot已运行 {{$value.botRunTime}}
-                </span>
+                <div class="meta-item platform">
+                    <div class="meta-heading">
+                        <img src="{{_res_path}}state/icon/platform.svg">
+                        <span>平台</span>
+                    </div>
+                    <div class="meta-value">{{$value.platform}}</div>
+                </div>
+                <div class="meta-item botrunTime">
+                    <div class="meta-heading">
+                        <img src="{{_res_path}}state/icon/时间.svg">
+                        <span>Bot运行时间</span>
+                    </div>
+                    <div class="meta-value">{{$value.botRunTime}}</div>
+                </div>
                 {{/if}}
-            </p>
-            <p>
-                {{each $value.countContacts v i}}
-                {{if v}}
-                <span class="contacts">
-                    <img src="{{_res_path}}state/icon/{{i}}.png">
-                    {{@v}}
-                </span>
-                {{/if}}
-                {{/each}}
-                {{each $value.messageCount v i}}
-                {{if v}}
-                <span class="contacts">
-                    <img src="{{_res_path}}state/icon/{{i}}.png">
-                    {{@v}}
-                </span>
-                {{/if}}
-                {{/each}}
-            </p>
+            </div>
+            <div class="bot-stats">
+                <div class="stat-group">
+                    <div class="stat-group-title">联系人</div>
+                    <div class="stat-items">
+                        {{each $value.countContacts v i}}
+                        {{if v}}
+                        <div class="stat-item">
+                            <img src="{{_res_path}}state/icon/{{i}}.svg">
+                            <span class="stat-value">{{@v}}</span>
+                        </div>
+                        {{/if}}
+                        {{/each}}
+                    </div>
+                </div>
+                <div class="stat-group">
+                    <div class="stat-group-title">消息统计</div>
+                    <div class="stat-items">
+                        {{each $value.messageCount v i}}
+                        {{if v}}
+                        <div class="stat-item">
+                            <img src="{{_res_path}}state/icon/{{i}}.svg">
+                            <span class="stat-value">{{@v}}</span>
+                        </div>
+                        {{/if}}
+                        {{/each}}
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -73,7 +92,7 @@
 <div class="box clear-style" data-boxInfo="系统信息">
     <div>
         <div class="sysTitle">
-            <img src="../../../../../plugins/yenai-plugin/resources/state/icon/系统.png" class="icon">
+            <img src="{{_res_path}}state/icon/系统.svg" class="icon">
             系统
             </img>
         </div>
@@ -84,7 +103,7 @@
     </div>
     <div>
         <div class="sysTitle">
-            <img src="../../../../../plugins/yenai-plugin/resources/state/icon/主机名.png" class="icon">
+            <img src="{{_res_path}}state/icon/主机名.svg" class="icon">
             主机名
             </img>
         </div>
@@ -94,7 +113,7 @@
     </div>
     <div>
         <div class="sysTitle">
-            <img src="../../../../../plugins/yenai-plugin/resources/state/icon/time.png" class="icon">
+            <img src="{{_res_path}}state/icon/time.svg" class="icon">
             运行时间
             </img>
         </div>
@@ -105,7 +124,7 @@
     </div>
     <div>
         <div class="sysTitle">
-            <img src="../../../../../plugins/yenai-plugin/resources/state/icon/插件.png" class="icon">
+            <img src="{{_res_path}}state/icon/插件.svg" class="icon">
             插件数
             </img>
         </div>
@@ -121,29 +140,15 @@
         <li class="li">
             <div class="resource-heading">
                 {{if group.title == "CPU"}}
-                <svg class="resource-icon resource-icon--cpu" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="7" y="7" width="10" height="10" rx="2"></rect>
-                    <path d="M9 10h6M9 14h6M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"></path>
-                </svg>
+                <img class="resource-icon" src="{{_res_path}}state/icon/cpu.svg" alt="">
                 {{else if group.title == "GPU"}}
-                <svg class="resource-icon resource-icon--gpu" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="13" rx="2"></rect>
-                    <path d="M8 21h8m-4-4v4m-5-12h10m-10 4h6"></path>
-                </svg>
+                <img class="resource-icon" src="{{_res_path}}state/icon/gpu.svg" alt="">
                 {{else if group.title == "RAM"}}
-                <svg class="resource-icon resource-icon--ram" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="4" y="7" width="16" height="10" rx="2"></rect>
-                    <path d="M8 10v4m4-4v4m4-4v4M7 17v3m5-3v3m5-3v3M7 4v3m5-3v3m5-3v3"></path>
-                </svg>
+                <img class="resource-icon" src="{{_res_path}}state/icon/ram.svg" alt="">
                 {{else if group.title == "SWAP"}}
-                <svg class="resource-icon resource-icon--swap" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="4" y="4" width="16" height="16" rx="3"></rect>
-                    <path d="M8 9h8m-8 4h5m-5 4h8"></path>
-                </svg>
+                <img class="resource-icon" src="{{_res_path}}state/icon/swap.svg" alt="">
                 {{else}}
-                <svg class="resource-icon resource-icon--other" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"></path>
-                </svg>
+                <img class="resource-icon" src="{{_res_path}}state/icon/other.svg" alt="">
                 {{/if}}
                 <span>{{group.title}}</span>
             </div>
@@ -159,52 +164,22 @@
                 </svg>
             </div>
             <article class="resource-meta">
-                {{if group.detailed}}
+                {{each group.info info}}
+                {{if info.value}}
                 <div class="resource-info-item">
                     <div class="resource-info-label">
-                        <svg class="resource-info-icon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M9 6h12M9 12h12M9 18h12"></path>
-                            <circle cx="4" cy="6" r="1"></circle>
-                            <circle cx="4" cy="12" r="1"></circle>
-                            <circle cx="4" cy="18" r="1"></circle>
-                        </svg>
-                        <span>
-                            {{if group.title == "CPU"}}处理器型号
-                            {{else if group.title == "GPU"}}显卡型号
-                            {{else if group.title == "RAM"}}内存频率
-                            {{else if group.title == "SWAP"}}可用空间
-                            {{else if group.title == "Node"}}Node.js 版本
-                            {{else}}设备信息
-                            {{/if}}
-                        </span>
+                        <img class="resource-info-icon" src="{{_res_path}}state/icon/info.svg" alt="">
+                        <span>{{info.title}}</span>
                     </div>
-                    <div class="resource-info-value">{{group.detailed}}</div>
-                </div>
-                {{/if}}
-                {{each group.info info index}}
-                {{if info}}
-                <div class="resource-info-item">
-                    <div class="resource-info-label">
-                        <svg class="resource-info-icon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M9 6h12M9 12h12M9 18h12"></path>
-                            <circle cx="4" cy="6" r="1"></circle>
-                            <circle cx="4" cy="12" r="1"></circle>
-                            <circle cx="4" cy="18" r="1"></circle>
-                        </svg>
-                        <span>
-                            {{if group.title == "CPU"}}核心与主频
-                            {{else if group.title == "GPU" && index == 0}}显存占用
-                            {{else if group.title == "GPU"}}厂商与温度
-                            {{else if group.title == "RAM" && index == 0}}内存用量
-                            {{else if group.title == "RAM"}}缓冲区 / 缓存
-                            {{else if group.title == "SWAP"}}交换空间用量
-                            {{else if group.title == "Node" && index == 0}}进程内存
-                            {{else if group.title == "Node"}}堆内存（总量 / 已用）
-                            {{else}}详细信息
-                            {{/if}}
-                        </span>
+                    {{if info.used && info.total}}
+                    <div class="resource-info-value resource-usage">
+                        <span class="used">{{info.used}}</span>
+                        <span class="separator">/</span>
+                        <span class="total">{{info.total}}</span>
                     </div>
-                    <div class="resource-info-value">{{info}}</div>
+                    {{else}}
+                    <div class="resource-info-value">{{info.value}}</div>
+                    {{/if}}
                 </div>
                 {{/if}}
                 {{/each}}
@@ -217,7 +192,7 @@
 {{if disks.disksSize}}
 <div class="box memory" data-boxInfo="磁盘">
     <div class="title">
-        <img src="../../../../../plugins/yenai-plugin/resources/state/icon/磁盘.png" class="icon">
+        <img src="{{_res_path}}state/icon/磁盘.svg" class="icon">
         磁盘使用
         </img>
     </div>
@@ -258,11 +233,27 @@
     </ul>
     {{if disks.disksIo}}
     {{each disks.disksIo}}
-    <div class="speed">
-        <p>{{$value.name}}</p>
-        <p>R {{@$value.rIO_sec}}/s - W {{@$value.wIO_sec}}/s{{if $value.tIO_sec}} - T
-            {{@$value.tIO_sec}}/s{{/if}}
-        </p>
+    <div class="disk-io">
+        <div class="disk-io-heading">
+            <span class="disk-name">{{$value.name}}</span>
+            <span class="disk-io-label">读写速率</span>
+        </div>
+        <div class="disk-io-metrics">
+            <div class="disk-io-metric">
+                <span class="metric-label">读取</span>
+                <div class="metric-value">{{@$value.rIO_sec}}<span class="metric-unit">/s</span></div>
+            </div>
+            <div class="disk-io-metric">
+                <span class="metric-label">写入</span>
+                <div class="metric-value">{{@$value.wIO_sec}}<span class="metric-unit">/s</span></div>
+            </div>
+            {{if $value.tIO_sec}}
+            <div class="disk-io-metric">
+                <span class="metric-label">总计</span>
+                <div class="metric-value">{{@$value.tIO_sec}}<span class="metric-unit">/s</span></div>
+            </div>
+            {{/if}}
+        </div>
     </div>
     {{/each}}
     {{/if}}
@@ -277,7 +268,7 @@
     {{if network.speed}}
     <div class="networkInfo">
         <div class="title">
-            <img src="../../../../../plugins/yenai-plugin/resources/state/icon/网络.png" class="icon">
+            <img src="{{_res_path}}state/icon/网络.svg" class="icon">
             网络状态
             </img>
         </div>
@@ -290,7 +281,7 @@
         <div class="data">
             <div class="upload">
                 <div class="icon">
-                    <img src="../../../../../plugins/yenai-plugin/resources/state/icon/上传.png">
+                    <img src="{{_res_path}}state/icon/上传.svg">
                 </div>
                 <div class="info">
                     <p class="text">上传速度</p>
@@ -301,7 +292,7 @@
             </div>
             <div class="download">
                 <div class="icon">
-                    <img src="../../../../../plugins/yenai-plugin/resources/state/icon/下载.png">
+                    <img src="{{_res_path}}state/icon/下载.svg">
                 </div>
                 <div class="info">
                     <p class="text">下载速度</p>
@@ -312,7 +303,7 @@
             {{if network.speed.traffic}}
             <div class="uploadVolume">
                 <div class="icon">
-                    <img src="../../../../../plugins/yenai-plugin/resources/state/icon/上传流量.png">
+                    <img src="{{_res_path}}state/icon/上传流量.svg">
                 </div>
                 <div class="info">
                     <p class="text">上传量</p>
@@ -323,7 +314,7 @@
             </div>
             <div class="downloadVolume">
                 <div class="icon">
-                    <img src="../../../../../plugins/yenai-plugin/resources/state/icon/下载流量.png">
+                    <img src="{{_res_path}}state/icon/下载流量.svg">
                 </div>
                 <div class="info">
                     <p class="text">下载量</p>
@@ -338,7 +329,7 @@
     {{/if}} {{if network.psTest}}
     <div class="psTest">
         <div class="title">
-            <img src="../../../../../plugins/yenai-plugin/resources/state/icon/网络测试.png" class="icon">
+            <img src="{{_res_path}}state/icon/网络测试.svg" class="icon">
             网站测试
             </img>
         </div>
@@ -365,7 +356,7 @@
 {{if redis}}
 <div class="box" data-boxInfo="redis">
     <div class="title">
-        <img src="../../../../../plugins/yenai-plugin/resources/state/icon/redis.png" alt="Redis" class="icon">
+        <img src="{{_res_path}}state/icon/redis.svg" alt="Redis" class="icon">
         Redis 服务器
         </img>
     </div>
@@ -412,7 +403,7 @@
     </div>
     <div class="keyspace">
         <div class="title">
-            <img src="{{_res_path}}state/icon/统计图.png" class="icon">
+            <img src="{{_res_path}}state/icon/统计图.svg" class="icon">
             键值统计
         </div>
         <div class="data">
@@ -439,20 +430,35 @@
 <div class="box" data-boxInfo="进程负载">
     <div class="info">
         <div class="title">
-            <img src="{{_res_path}}state/icon/进程信息.png" class="icon">
+            <img src="{{_res_path}}state/icon/进程信息.svg" class="icon">
             进程信息
         </div>
         <div class="list">
-            <div>全部: <span style="color: #333333;">{{processLoad.all}}</span></div>
-            <div>运行中: <span style="color: #54ad57;">{{processLoad.running}}</span></div>
-            <div>阻塞: <span style="color: #cc8823;">{{processLoad.blocked}}</span></div>
-            <div>休眠: <span style="color: #3698e8;">{{processLoad.sleeping}}</span></div>
-            <div>未知: <span>{{processLoad.unknown}}</span></div>
+            <div class="stat total">
+                <span class="stat-label">全部</span>
+                <span class="stat-value">{{processLoad.all}}</span>
+            </div>
+            <div class="stat running">
+                <span class="stat-label">运行中</span>
+                <span class="stat-value">{{processLoad.running}}</span>
+            </div>
+            <div class="stat blocked">
+                <span class="stat-label">阻塞</span>
+                <span class="stat-value">{{processLoad.blocked}}</span>
+            </div>
+            <div class="stat sleeping">
+                <span class="stat-label">休眠</span>
+                <span class="stat-value">{{processLoad.sleeping}}</span>
+            </div>
+            <div class="stat unknown">
+                <span class="stat-label">未知</span>
+                <span class="stat-value">{{processLoad.unknown}}</span>
+            </div>
         </div>
     </div>
     <div class="process">
         <div class="title">
-            <img src="{{_res_path}}state/icon/进程列表.png" class="icon">
+            <img src="{{_res_path}}state/icon/进程列表.svg" class="icon">
             进程列表
         </div>
         <div class="form">
@@ -470,9 +476,7 @@
             {{else}}
             <div class="row" data-state="{{v.state}}">
                 <div class="cell">{{v.name}}</div>
-                {{if v.pid !== false}}
-                <div class="cell">{{v.pid}}</div>
-                {{/if}}
+                <div class="cell">{{if v.pid !== false}}{{v.pid}}{{else}}—{{/if}}</div>
                 <div class="cell">{{v.cpu}}</div>
                 <div class="cell">{{v.mem}}</div>
             </div>
@@ -488,7 +492,7 @@
 
 <div class='box fastFetch' data-boxInfo='FastFetch'>
     <div class='title'>
-        <img src="../../../../../plugins/yenai-plugin/resources/state/icon/设置.png" class='icon'>系统信息
+        <img src="{{_res_path}}state/icon/设置.svg" class='icon'>系统信息
     </div>
     <div class='content'>
         {{each fastFetch}}

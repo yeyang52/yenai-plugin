@@ -15,7 +15,14 @@ export default async function getSwapInfo() {
     percentage: swapUsagePercentage / 100,
     inner: `${Math.round(swapUsagePercentage)}%`,
     title: "SWAP",
-    detailed: `Available ${formatSwapfree} `,
-    info: [ `${formatSwapused} / ${formatSwaptotal}` ]
+    info: [
+      { title: "可用空间", value: formatSwapfree },
+      {
+        title: "交换空间用量",
+        value: `${formatSwapused} / ${formatSwaptotal}`,
+        used: formatSwapused,
+        total: formatSwaptotal
+      }
+    ]
   }
 }

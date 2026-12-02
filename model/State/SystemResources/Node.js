@@ -4,11 +4,11 @@ import { getFileSize } from "../utils.js"
 /** 获取nodejs内存情况 */
 export default async function getNodeInfo() {
   let memory = process.memoryUsage()
-  // 总共
+  // 进程常驻内存
   let rss = getFileSize(memory.rss)
-  // 堆
+  // V8 堆内存总量
   let heapTotal = getFileSize(memory.heapTotal)
-  // 栈
+  // V8 堆内存已用
   let heapUsed = getFileSize(memory.heapUsed)
   // 占用率
   let occupy = (memory.rss / (os.totalmem() - os.freemem())).toFixed(2)
@@ -16,10 +16,9 @@ export default async function getNodeInfo() {
     percentage: occupy,
     inner: Math.round(occupy * 100) + "%",
     title: "Node",
-    detailed: process.version,
     info: [
-        `总 ${rss}`,
-        `${heapTotal} | ${heapUsed}`
+      { title: "Node.js 版本", value: process.version },
+      { title: "进程内存（RSS / 堆总量 / 堆已用）", value: `${rss} / ${heapTotal} / ${heapUsed}` }
     ]
   }
 }

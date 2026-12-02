@@ -16,8 +16,9 @@ export default async function getCpuInfo() {
     percentage: currentLoad / 100,
     inner: Math.round(currentLoad) + "%",
     title: "CPU",
-    detailed: brand || false,
-    info: [ `${manufacturer} ${cores}核 ${speed ? `${speed}GHz` : ""}` ]
-
+    info: [
+      { title: "处理器型号", value: brand || false },
+      { title: "核心与主频", value: `${manufacturer} ${cores}核 ${speed ? `${speed}GHz` : ""}` }
+    ]
   }
 }

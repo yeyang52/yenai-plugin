@@ -33,6 +33,13 @@ export default async function getBotState(e) {
       ? `${version.name}${apk ? ` ${version.version}` : ""}`
       : `ICQQ v${require("icqq/package.json").version}`
 
+    const testData = botVersion === "标准输入"
+      ? {
+          platform: "标准输入",
+          botRunTime: formatDuration(process.uptime(), "dd天hh:mm:ss", true)
+        }
+      : {}
+
     return {
       avatar,
       nickname,
@@ -41,7 +48,8 @@ export default async function getBotState(e) {
       platform,
       botVersion,
       messageCount,
-      countContacts
+      countContacts,
+      ...testData
     }
   })
 

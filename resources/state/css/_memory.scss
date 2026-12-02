@@ -1,0 +1,186 @@
+@use 'shared' as *;
+
+// 内存和硬盘
+.memory {
+    .title {
+        @include box-title;
+        margin-bottom: 10px;
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 7px;
+        }
+    }
+
+    li {
+        @extend %box-bag;
+        margin: 10px;
+        display: flex;
+        padding: 10px;
+        font-size: 14px;
+        color: #434242;
+    }
+
+    .left {
+        --w: 65px;
+        --gap: 5px;
+        --stroke: 6px;
+        --inner: calc(var(--w) - var(--gap));
+        --circle: calc(var(--inner) - var(--stroke));
+        --center: calc(var(--circle) - var(--stroke));
+        width: 12%;
+        display: flex;
+        align-items: center;
+        margin-right: 10px;
+
+        .container-box::after {
+            font-size: 16px;
+            font-weight: normal;
+        }
+    }
+
+    .right {
+        flex: 1;
+
+        .fs {
+            display: flex;
+            justify-content: space-between;
+
+            .name {
+                color: #000;
+            }
+        }
+
+        .progress {
+            background: #E6E7EB;
+            height: 5px;
+            border-radius: 20px;
+            margin: 11px 0;
+
+            .bar {
+                background: #8E8691;
+                height: 5px;
+                border-radius: inherit;
+                width: 20%;
+            }
+        }
+
+        .fsInfo {
+            display: flex;
+            justify-content: space-between;
+
+            >div {
+                display: flex;
+                align-items: center;
+
+                .icon {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: #45BC83;
+                    margin-right: 5px
+                }
+            }
+        }
+    }
+
+    .disk-io {
+        @extend %box-bag;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 12px 10px 10px;
+        padding: 12px;
+
+        .disk-io-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .disk-name {
+            min-width: 0;
+            color: #465367;
+            font-size: 12px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .disk-io-label {
+            flex: 0 0 auto;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(95, 112, 135, 0.09);
+            color: #778398;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .disk-io-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 8px;
+        }
+
+        .disk-io-metric {
+            min-width: 0;
+            padding: 8px 10px;
+            border: 1px solid rgba(95, 112, 135, 0.04);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        .metric-label {
+            display: block;
+            margin-bottom: 4px;
+            color: #778398;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            color: #263b58;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+
+        .metric-unit {
+            color: #778398;
+            font-size: 10px;
+            font-weight: 500;
+        }
+    }
+}
+
+.HardDisk_li {
+
+    .mount {
+        @extend %text-overflow-mission;
+        min-width: 15px;
+        max-width: 3em;
+        line-height: 25px;
+        text-align: left;
+    }
+
+    .percentage {
+        min-width: 2em;
+        line-height: 25px;
+        text-align: center;
+    }
+}
+
+
+.copyright.abs {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    width: max-content;
+}

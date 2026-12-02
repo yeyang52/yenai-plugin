@@ -25,19 +25,26 @@ export default async function getGPU() {
       return false
     }
     let {
-      vendor, model, temperatureGpu, utilizationGpu,
+      model, temperatureGpu, utilizationGpu,
       memoryTotal, memoryUsed /* powerDraw */
     } = graphics
     temperatureGpu && (temperatureGpu = temperatureGpu + "℃")
     // powerDraw && (powerDraw = powerDraw + "W")
+    const usedMemory = `${(memoryUsed / 1024).toFixed(2)} GB`
+    const totalMemory = `${(memoryTotal / 1024).toFixed(2)} GB`
+
     return {
       percentage: utilizationGpu / 100,
       inner: Math.round(utilizationGpu) + "%",
       title: "GPU",
-      detailed: model,
       info: [
-        `${(memoryUsed / 1024).toFixed(2)} GB / ${(memoryTotal / 1024).toFixed(2)} GB`,
-        `${vendor} ${temperatureGpu}`
+        { title: "显卡型号", value: model },
+        {
+          title: "显存占用",
+          value: `${usedMemory} / ${totalMemory}`,
+          used: usedMemory,
+          total: totalMemory
+        }
       ]
     }
   } catch (e) {

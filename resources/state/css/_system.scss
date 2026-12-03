@@ -18,11 +18,11 @@
         padding: 20px;
 
         .sysTitle {
-            @include box-title;
-            border-bottom: none;
+            display: flex;
+            align-items: center;
             color: #404040;
-            padding: 0;
             font-size: 14px;
+            font-weight: 700;
 
             .icon {
                 width: 16px;

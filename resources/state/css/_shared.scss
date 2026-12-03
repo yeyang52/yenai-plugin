@@ -8,9 +8,25 @@
 @mixin box-title {
     display: flex;
     align-items: center;
-    padding: 10px;
-    padding-top: 5px;
-    border-bottom: 2px dashed #707070da;
+    position: relative;
+    padding: 7px 10px 10px;
+    border-bottom: 1px solid rgba(95, 112, 135, 0.2);
+    color: #263b58;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+
+    &::after {
+        position: absolute;
+        bottom: -1px;
+        left: 10px;
+        width: 34px;
+        height: 2px;
+        border-radius: 2px;
+        background: rgba(95, 112, 135, 0.42);
+        content: "";
+    }
 }
 
 @mixin glass-effect {
@@ -21,9 +37,12 @@
 }
 
 %box-bag {
-    background-color: rgba(255, 255, 255, 0.646);
-    border-radius: 10px;
-    box-shadow: #00000054 -1px 1px 2px;
+    background: rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(34, 41, 52, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
 }
 
 %text-overflow-mission {

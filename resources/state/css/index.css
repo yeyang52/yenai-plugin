@@ -65,9 +65,11 @@
 
 .fastFetch .content, .box[data-boxInfo=网络] .networkInfo .chartBox,
 .box[data-boxInfo=网络] .networkInfo .data > div, .box[data-boxInfo=网络] .psTest .data, .memory li, .memory .disk-io, .box[data-boxInfo=redis] .data, .box[data-boxInfo=进程负载] .info .list .stat, .box[data-boxInfo=进程负载] .process .form {
-  background-color: rgba(255, 255, 255, 0.646);
-  border-radius: 10px;
-  box-shadow: rgba(0, 0, 0, 0.3294117647) -1px 1px 2px;
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(34, 41, 52, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
 }
 
 .speed p, .box[data-boxInfo=进程负载] .process .form .cell {
@@ -141,9 +143,26 @@ li {
 .box[data-boxInfo=主硬件] .title {
   display: flex;
   align-items: center;
-  padding: 10px;
-  padding-top: 5px;
-  border-bottom: 2px dashed rgba(112, 112, 112, 0.8549019608);
+  position: relative;
+  padding: 7px 10px 10px;
+  border-bottom: 1px solid rgba(95, 112, 135, 0.2);
+  color: #263b58;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+.box[data-boxInfo=主硬件] .title::after {
+  position: absolute;
+  bottom: -1px;
+  left: 10px;
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(95, 112, 135, 0.42);
+  content: "";
+}
+.box[data-boxInfo=主硬件] .title {
   margin-bottom: 10px;
 }
 .box[data-boxInfo=主硬件] .title .icon {
@@ -155,9 +174,24 @@ li {
 .box[data-boxInfo=进程负载] .title {
   display: flex;
   align-items: center;
-  padding: 10px;
-  padding-top: 5px;
-  border-bottom: 2px dashed rgba(112, 112, 112, 0.8549019608);
+  position: relative;
+  padding: 7px 10px 10px;
+  border-bottom: 1px solid rgba(95, 112, 135, 0.2);
+  color: #263b58;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+.box[data-boxInfo=进程负载] .title::after {
+  position: absolute;
+  bottom: -1px;
+  left: 10px;
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(95, 112, 135, 0.42);
+  content: "";
 }
 .box[data-boxInfo=进程负载] .title .icon {
   width: 20px;
@@ -264,9 +298,26 @@ li {
 .box[data-boxInfo=redis] .title {
   display: flex;
   align-items: center;
-  padding: 10px;
-  padding-top: 5px;
-  border-bottom: 2px dashed rgba(112, 112, 112, 0.8549019608);
+  position: relative;
+  padding: 7px 10px 10px;
+  border-bottom: 1px solid rgba(95, 112, 135, 0.2);
+  color: #263b58;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+.box[data-boxInfo=redis] .title::after {
+  position: absolute;
+  bottom: -1px;
+  left: 10px;
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(95, 112, 135, 0.42);
+  content: "";
+}
+.box[data-boxInfo=redis] .title {
   margin-bottom: 10px;
 }
 .box[data-boxInfo=redis] .title .icon {
@@ -657,9 +708,26 @@ li {
 .memory .title {
   display: flex;
   align-items: center;
-  padding: 10px;
-  padding-top: 5px;
-  border-bottom: 2px dashed rgba(112, 112, 112, 0.8549019608);
+  position: relative;
+  padding: 7px 10px 10px;
+  border-bottom: 1px solid rgba(95, 112, 135, 0.2);
+  color: #263b58;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+.memory .title::after {
+  position: absolute;
+  bottom: -1px;
+  left: 10px;
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(95, 112, 135, 0.42);
+  content: "";
+}
+.memory .title {
   margin-bottom: 10px;
 }
 .memory .title .icon {
@@ -840,9 +908,26 @@ li {
 .box[data-boxInfo=网络] .title {
   display: flex;
   align-items: center;
-  padding: 10px;
-  padding-top: 5px;
-  border-bottom: 2px dashed rgba(112, 112, 112, 0.8549019608);
+  position: relative;
+  padding: 7px 10px 10px;
+  border-bottom: 1px solid rgba(95, 112, 135, 0.2);
+  color: #263b58;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+.box[data-boxInfo=网络] .title::after {
+  position: absolute;
+  bottom: -1px;
+  left: 10px;
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(95, 112, 135, 0.42);
+  content: "";
+}
+.box[data-boxInfo=网络] .title {
   margin-bottom: 10px;
 }
 .box[data-boxInfo=网络] .title .icon {
@@ -1011,9 +1096,26 @@ li {
 .fastFetch .title {
   display: flex;
   align-items: center;
-  padding: 10px;
-  padding-top: 5px;
-  border-bottom: 2px dashed rgba(112, 112, 112, 0.8549019608);
+  position: relative;
+  padding: 7px 10px 10px;
+  border-bottom: 1px solid rgba(95, 112, 135, 0.2);
+  color: #263b58;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+.fastFetch .title::after {
+  position: absolute;
+  bottom: -1px;
+  left: 10px;
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(95, 112, 135, 0.42);
+  content: "";
+}
+.fastFetch .title {
   margin-bottom: 10px;
 }
 .fastFetch .title .icon {
@@ -1094,13 +1196,9 @@ li {
 .box[data-boxInfo=系统信息] > div .sysTitle {
   display: flex;
   align-items: center;
-  padding: 10px;
-  padding-top: 5px;
-  border-bottom: 2px dashed rgba(112, 112, 112, 0.8549019608);
-  border-bottom: none;
   color: #404040;
-  padding: 0;
   font-size: 14px;
+  font-weight: 700;
 }
 .box[data-boxInfo=系统信息] > div .sysTitle .icon {
   width: 16px;

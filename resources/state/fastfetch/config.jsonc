@@ -11,9 +11,10 @@
   },
   "modules": [
     {
-      "key": "(#6670F6)OS",
+      "key": "(#6670F6)操作系统",
       "keyColor": "#6670F6",
-      "type": "os"
+      "type": "os",
+      "format": "{name}{?version} {version}{?}"
     },
     {
       "key": "(#6640F6)内核",
@@ -21,20 +22,15 @@
       "type": "kernel"
     },
     {
-      "key": "(#95959B)CPU",
+      "key": "(#95959B)处理器",
       "keyColor": "#95959B",
       "type": "cpu"
     },
     {
-      "key": "(#AFCD9C)GPU {}",
+      "key": "(#AFCD9C)显卡",
       "keyColor": "#AFCD9C",
       "type": "gpu",
-      "format": "{name}"
-    },
-    {
-      "key": "(#788760)内存 {}",
-      "keyColor": "#788760",
-      "type": "physicalmemory"
+      "hideType": "unknown"
     },
     {
       "key": "(#7C92CE)主板",
@@ -43,19 +39,21 @@
       "format": "{name}"
     },
     {
-      "key": "(#776FA4)BIOS",
+      "key": "(#788760)内存 {}",
+      "keyColor": "#788760",
+      "type": "physicalmemory",
+      "format": "{size} · {type} · {locator}"
+    },
+    {
+      "key": "(#776FA4)硬盘 {}",
       "keyColor": "#776FA4",
-      "type": "bios"
+      "type": "physicaldisk",
+      "format": "{name}{?physical-type} · {size} · {physical-type}{?}{?interconnect} · {interconnect}{?}"
     },
     {
-      "key": "(#F4A460)包",
-      "keyColor": "#F4A460",
-      "type": "packages"
-    },
-    {
-      "key": "(#82df0e)主机",
-      "keyColor": "#82df0e",
-      "type": "host"
+      "key": "(#FF69B4)屏幕分辨率",
+      "keyColor": "#FF69B4",
+      "type": "display"
     },
     {
       "key": "(#20B2AA)终端",
@@ -63,9 +61,9 @@
       "type": "shell"
     },
     {
-      "key": "(#FF69B4)分辨率",
-      "keyColor": "#FF69B4",
-      "type": "display"
+      "key": "(#F4A460)包",
+      "keyColor": "#F4A460",
+      "type": "packages"
     }
   ]
 }

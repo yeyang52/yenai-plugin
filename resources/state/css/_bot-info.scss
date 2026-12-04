@@ -192,23 +192,24 @@
                 }
 
                 .stat-items {
-                    display: grid;
-                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    display: flex;
+                    flex-wrap: wrap;
                     align-items: center;
-                    gap: 4px;
+                    gap: 6px 12px;
                 }
 
                 .stat-item {
                     display: flex;
                     align-items: center;
-                    justify-content: center;
+                    justify-content: flex-start;
                     gap: 5px;
+                    flex: 0 0 auto;
                     min-width: 0;
                     color: #1d2734;
                     font-size: 14px;
                     font-weight: 700;
                     line-height: 1.2;
-                    white-space: normal;
+                    white-space: nowrap;
 
                     img {
                         display: block;
@@ -225,8 +226,7 @@
                 flex: 0 1 auto;
                 min-width: 0;
                 font-weight: 700;
-                white-space: normal;
-                overflow-wrap: anywhere;
+                white-space: nowrap;
 
                 .suffix {
                     margin-left: 2px;

@@ -234,7 +234,7 @@ li {
 .box[data-boxInfo=进程负载] .info .list .stat-label {
   color: #778398;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.2;
 }
 .box[data-boxInfo=进程负载] .info .list .stat-value {
@@ -272,7 +272,7 @@ li {
   background: rgba(95, 112, 135, 0.08);
   color: #778398;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.04em;
 }
 .box[data-boxInfo=进程负载] .process .form .header-row .cell[data-sort=true]::after {
@@ -346,7 +346,7 @@ li {
 .box[data-boxInfo=redis] > .data .section-label {
   color: #778398;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
 }
 .box[data-boxInfo=redis] > .data .info {
   padding-right: 20px;
@@ -618,7 +618,7 @@ li {
   margin-bottom: 5px;
   color: #596476;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
 }
 .botInfo .header .bot-meta .meta-item img {
@@ -631,7 +631,7 @@ li {
 .botInfo .header .bot-meta .meta-item .meta-value {
   color: #202b3a;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.25;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -662,7 +662,7 @@ li {
   margin-bottom: 7px;
   color: #465367;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
 }
 .botInfo .header .bot-stats .stat-group .stat-items {
@@ -829,7 +829,7 @@ li {
 .memory .right .fsInfo .fsInfo-value {
   color: #17191d;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -850,7 +850,7 @@ li {
   min-width: 0;
   color: #17191d;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 .memory .disk-io .disk-io-label {
@@ -860,7 +860,7 @@ li {
   background: rgba(95, 112, 135, 0.09);
   color: #778398;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 400;
 }
 .memory .disk-io .disk-io-metrics {
   display: grid;
@@ -879,7 +879,7 @@ li {
   margin-bottom: 4px;
   color: #778398;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 400;
 }
 .memory .disk-io .metric-value {
   display: flex;
@@ -962,7 +962,7 @@ li {
 .box[data-boxInfo=网络] .networkInfo .chart-unit {
   color: #778398;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
 }
 .box[data-boxInfo=网络] .networkInfo .data {
@@ -1000,7 +1000,7 @@ li {
 }
 .box[data-boxInfo=网络] .networkInfo .data > div .info .networkData .unit {
   color: #696d70;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 12px;
 }
 .box[data-boxInfo=网络] .psTest .data {
@@ -1021,7 +1021,7 @@ li {
   padding: 5px 10px 8px;
   color: #778398;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
 }
 .box[data-boxInfo=网络] .psTest .data .site-header .site-status,
 .box[data-boxInfo=网络] .psTest .data .site-header .site-delay {
@@ -1035,7 +1035,7 @@ li {
   min-width: 0;
   color: #263b58;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 .box[data-boxInfo=网络] .psTest .data .site-row .site-status,
@@ -1055,7 +1055,7 @@ li {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.48);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
@@ -1144,7 +1144,7 @@ li {
   min-width: 0;
   color: #687386;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
 }
 .fastFetch .speed .speed-label > span:last-child {
@@ -1157,7 +1157,7 @@ li {
   min-width: 0;
   color: #30343b;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -1180,9 +1180,12 @@ li {
   padding: 10px;
 }
 
-.title,
+.title {
+    font-weight: 700;
+}
+
 .header-row {
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .box[data-boxInfo=系统信息] {
@@ -1198,7 +1201,7 @@ li {
   align-items: center;
   color: #404040;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 400;
 }
 .box[data-boxInfo=系统信息] > div .sysTitle .icon {
   width: 16px;
@@ -1270,7 +1273,7 @@ li {
   gap: 5px;
   color: #778398;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.3;
 }
 .mainHardware .resource-info-icon {
@@ -1282,7 +1285,7 @@ li {
 .mainHardware .resource-info-value {
   color: #263b58;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.45;
   text-align: left;
   white-space: normal;

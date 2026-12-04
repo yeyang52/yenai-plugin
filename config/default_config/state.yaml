@@ -81,6 +81,9 @@ processLoad:
 # 关闭图表
 closedChart: false
 
+# 隐藏读写速率均为0的磁盘
+hideIdleDiskIo: true
+
 # 是否显示FastFetch 参数:true, false, pro ,default
 # true - 开启
 # false - 关闭

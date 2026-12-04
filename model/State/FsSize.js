@@ -55,6 +55,10 @@ function setColor(use, userColor) {
 export function getDiskSpeed() {
   let data = Monitor.disksIO
   if (!data?.length) return false
+  if (Config.state.hideIdleDiskIo === true) {
+    data = data.filter(item => item.rIO_sec !== 0 || item.wIO_sec !== 0)
+    if (_.isEmpty(data)) return false
+  }
   return data.map(item => {
     return {
       ...item,

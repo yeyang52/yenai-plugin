@@ -51,6 +51,12 @@ export default [
     }
   },
   {
+    field: "state.hideIdleDiskIo",
+    label: "隐藏空闲磁盘速率",
+    bottomHelpMessage: "读写速率均为0的磁盘不显示在状态图片中",
+    component: "Switch"
+  },
+  {
     field: "state.systemResources",
     label: "显示的系统资源",
     bottomHelpMessage: "注意如果gpu获取不到将不会显示",

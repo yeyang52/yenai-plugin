@@ -2,9 +2,12 @@
 @use 'base' as *;
 
 // 通用标题和表头
-.title,
-.header-row {
+.title {
     font-weight: 700;
+}
+
+.header-row {
+    font-weight: 400;
 }
 
 // 系统信息
@@ -22,7 +25,7 @@
             align-items: center;
             color: #404040;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 400;
 
             .icon {
                 width: 16px;

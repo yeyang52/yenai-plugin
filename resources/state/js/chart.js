@@ -86,6 +86,7 @@ if (chartData) {
   const chart = echarts.init(document.getElementById("Chart"), "westeros", {
     renderer: "svg"
   })
+  window.addEventListener("resize", () => chart.resize())
   let option = {
     animation: false,
     textStyle: {

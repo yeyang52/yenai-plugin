@@ -95,10 +95,15 @@ export class ThumbUp extends plugin {
     async function getSuccessMsg() {
       const isImg = cfg.successMsg.includes("{{img}}")
       const successFn = _.sample([ "ganyu", "zan" ])
+      let img = false
+      if (isImg) {
+        const buff = await memes[successFn](avatar)
+        if (buff) img = segment.image(buff)
+      }
       const variableSuccess = {
         ...variableMain,
         thumbUpNum: n + "",
-        img: isImg ? segment.image((await memes[successFn](avatar))) : false,
+        img,
         isFriend
       }
       return handleMsg(cfg.successMsg, variableSuccess)
@@ -106,9 +111,14 @@ export class ThumbUp extends plugin {
 
     async function getfailsMsg() {
       const isImg = cfg.failsMsg.includes("{{img}}")
+      let img = false
+      if (isImg) {
+        const buff = await memes.crawl(avatar)
+        if (buff) img = segment.image(buff)
+      }
       return handleMsg(cfg.failsMsg, {
         ...variableMain,
-        img: isImg ? segment.image((await memes.crawl(avatar))) : false
+        img
       })
     }
 

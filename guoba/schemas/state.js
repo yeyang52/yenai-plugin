@@ -168,12 +168,6 @@ export default [
     component: "InputNumber"
   },
   {
-    field: "state.monitor.statusPowerShellStart",
-    label: "PowerShellStart",
-    bottomHelpMessage: "如果win出现内存异常的情况可将此配置项开启，如果打开后报错请将监控任务关闭",
-    component: "Switch"
-  },
-  {
     field: "state.monitor.openRedisSaveData",
     label: "redis存储监控数据",
     bottomHelpMessage: "使用redis存储监控数据 重启后数据会保留",

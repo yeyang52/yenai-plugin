@@ -1,3 +1,4 @@
+import "./components/checkRuntime.js"
 import Ver from "./components/Version.js"
 import chalk from "chalk"
 import Data from "./components/Data.js"

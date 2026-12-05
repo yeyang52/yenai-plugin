@@ -66,13 +66,11 @@
     }
 </script>
 
+{{if series.cpu.length}}
 <div class="box">
     <div id="cpu" style="height: 300px;"></div>
     <script>
         let cpuElement = document.getElementById("cpu");
-        if (chartData.ram.length == 0) {
-            cpuElement.parentNode.parentNode.removeChild(cpuElement.parentNode);
-        }
         const cpuChart = echarts.init(cpuElement, 'westeros', {
             renderer: 'svg'
         })
@@ -109,13 +107,12 @@
         })
     </script>
 </div>
+{{/if}}
+{{if series.ram.length}}
 <div class="box">
     <div id="ram" style="height: 300px;"></div>
     <script>
         let ramElement = document.getElementById("ram");
-        if (chartData.ram.length == 0) {
-            ramElement.parentNode.parentNode.removeChild(ramElement.parentNode);
-        }
         const ramChart = echarts.init(ramElement, 'westeros', {
             renderer: 'svg'
         })
@@ -145,14 +142,13 @@
         })
     </script>
 </div>
+{{/if}}
+{{if series.network.upload.length || series.network.download.length}}
 <div class="box">
     <div id="network" style="height: 300px;"></div>
     <script>
         let { upload, download } = chartData.network
         let networkElement = document.getElementById("network");
-        if (upload.length == 0 && download.length == 0) {
-            networkElement.parentNode.parentNode.removeChild(networkElement.parentNode);
-        }
         const networkChart = echarts.init(networkElement, 'westeros', {
             renderer: 'svg'
         })
@@ -195,14 +191,13 @@
         })
     </script>
 </div>
+{{/if}}
+{{if series.disksIO.readSpeed.length || series.disksIO.writeSpeed.length}}
 <div class="box">
     <div id="disksIO" style="height: 300px;"></div>
     <script>
         let { readSpeed, writeSpeed } = chartData.disksIO
         let disksIOElement = document.getElementById("disksIO");
-        if (readSpeed.length == 0 && writeSpeed.length == 0) {
-            disksIOElement.parentNode.parentNode.removeChild(disksIOElement.parentNode);
-        }
         const disksIOChart = echarts.init(disksIOElement, 'westeros', {
             renderer: 'svg'
         })
@@ -251,5 +246,6 @@
         })
     </script>
 </div>
+{{/if}}
 
 {{/block}}

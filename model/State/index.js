@@ -7,7 +7,7 @@ import getFastFetch from "./FastFetch.js"
 import { getDiskSpeed, getFsSize } from "./FsSize.js"
 import Monitor from "./Monitor.js"
 import { getNetwork, getNetworkTestList } from "./Network.js"
-import getOtherInfo, { getCopyright } from "./OtherInfo.js"
+import getOtherInfo, { copyrightInfo } from "./OtherInfo.js"
 import { BuildDebug } from "./Debug.js"
 import getProcessLoad from "./ProcessLoad.js"
 import getRedisInfo from "./Redis.js"
@@ -17,30 +17,14 @@ import getSystemResources from "./SystemResources/index.js"
 export async function getData(e) {
   e.isPro = e.msg.includes("pro")
   e.isDebug = e.msg.includes("debug")
-  const debugFun = new BuildDebug(e)
-  e.debugFun = debugFun
+  const debug = new BuildDebug(e)
 
   // 配置
   const { chartsCfg } = Config.state
-  const debugTasks = debugFun.addIn({
-    "FastFetch": getFastFetch(e),
-    "FsSize": getFsSize(),
-    "NetworkTest": getNetworkTestList(e),
-    "BotState": getBotState(e),
-    "Style": getStyle(),
-    "Redis": getRedisInfo(e.isPro),
-    "ProcessLoad": getProcessLoad(e)
-  })
-
-  const promiseTaskList = [
-    getCopyright(),
-    getSystemResources(e),
-    ...debugTasks
-  ]
-
   const [
     copyright,
     visualData,
+    otherInfo,
     fastFetch,
     HardDisk,
     psTest,
@@ -48,9 +32,20 @@ export async function getData(e) {
     style,
     redisInfo,
     processLoad
-  ] = await debugFun.add(Promise.all(promiseTaskList), "all")
+  ] = await Promise.all([
+    debug.measure("Copyright", () => copyrightInfo),
+    getSystemResources(debug),
+    debug.measure("OtherInfo", getOtherInfo),
+    debug.measure("FastFetch", () => getFastFetch(e)),
+    debug.measure("FsSize", getFsSize),
+    debug.measure("NetworkTest", () => getNetworkTestList(e)),
+    debug.measure("BotState", () => getBotState(e)),
+    debug.measure("Style", getStyle),
+    debug.measure("Redis", () => getRedisInfo(e.isPro)),
+    debug.measure("ProcessLoad", () => getProcessLoad(e))
+  ])
 
-  e.isDebug && debugFun.send()
+  if (e.isDebug) await debug.send()
 
   return {
     // 数据
@@ -58,7 +53,7 @@ export async function getData(e) {
     redis: redisInfo,
     chartData: getChartData(e, chartsCfg.show),
     visualData: _.compact(visualData),
-    otherInfo: getOtherInfo(e),
+    otherInfo,
     disks: {
       disksIo: getDiskSpeed(),
       disksSize: HardDisk
@@ -83,6 +78,7 @@ export async function getData(e) {
 
 export async function getMonitorData() {
   return {
+    series: Monitor.chartData,
     chartData: JSON.stringify(Monitor.chartData),
     ...await getStyle()
   }

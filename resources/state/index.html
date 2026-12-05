@@ -234,30 +234,28 @@
         {{/each}}
     </ul>
     {{if disks.disksIo}}
-    {{each disks.disksIo}}
     <div class="disk-io">
         <div class="disk-io-heading">
-            <span class="disk-name">{{$value.name}}</span>
+            <span class="disk-name">Disk IO</span>
             <span class="disk-io-label">读写速率</span>
         </div>
         <div class="disk-io-metrics">
             <div class="disk-io-metric">
                 <span class="metric-label">读取</span>
-                <div class="metric-value">{{@$value.rIO_sec}}<span class="metric-unit">/s</span></div>
+                <div class="metric-value"><span>{{disks.disksIo.read}}</span><span class="metric-unit">/s</span></div>
             </div>
             <div class="disk-io-metric">
                 <span class="metric-label">写入</span>
-                <div class="metric-value">{{@$value.wIO_sec}}<span class="metric-unit">/s</span></div>
+                <div class="metric-value"><span>{{disks.disksIo.write}}</span><span class="metric-unit">/s</span></div>
             </div>
-            {{if $value.tIO_sec}}
+            {{if disks.disksIo.total}}
             <div class="disk-io-metric">
                 <span class="metric-label">总计</span>
-                <div class="metric-value">{{@$value.tIO_sec}}<span class="metric-unit">/s</span></div>
+                <div class="metric-value"><span>{{disks.disksIo.total}}</span><span class="metric-unit">/s</span></div>
             </div>
             {{/if}}
         </div>
     </div>
-    {{/each}}
     {{/if}}
 </div>
 {{/if}}

@@ -2,31 +2,29 @@ import si from "systeminformation"
 import { getFileSize } from "../utils.js"
 import { Log_Prefix } from "#yenai.components"
 
-const memLayoutPromise = si.memLayout().catch(error => {
+const memoryFrequency = si.memLayout().then(([ slot ]) => slot?.clockSpeed ? `${slot.clockSpeed}MHz` : false).catch(error => {
   logger.warn(`${Log_Prefix}[State] 获取内存布局失败`, error)
-  return []
+  return false
 })
 
-/** 获取当前内存占用 */
-export default async function getMemUsage() {
-  const [ memoryData, memLayout ] = await Promise.all([
-    si.get({ mem: "total,active" }),
-    memLayoutPromise
+// 内存快照由当前状态请求提供，与 SWAP 共用。
+export default async function getMemUsage(memory) {
+  const [ { total, active }, frequency ] = await Promise.all([
+    memory,
+    memoryFrequency
   ])
-  const { total, active } = memoryData.mem
+  if (!(total > 0) || !Number.isFinite(active)) return false
   const activePercentage = (active / total).toFixed(2)
 
   const totalMem = getFileSize(total)
   const activeMem = getFileSize(active)
-
-  const memoryClockSpeed = memLayout[0]?.clockSpeed
 
   return {
     percentage: activePercentage,
     inner: `${Math.round(activePercentage * 100)}%`,
     title: "RAM",
     info: [
-      { title: "内存频率", value: memoryClockSpeed ? `${memoryClockSpeed}MHz` : false, icon: "ram-frequency.svg" },
+      { title: "内存频率", value: frequency, icon: "ram-frequency.svg" },
       {
         title: "内存用量",
         value: `${activeMem} / ${totalMem}`,

@@ -1,3 +1,0 @@
-{
-  "modules": [{ "type": "netio", "defaultRouteOnly": false }]
-}

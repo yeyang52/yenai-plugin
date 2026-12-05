@@ -45,7 +45,7 @@ git clone -b v2 --depth=1 https://github.com/yeyang52/yenai-plugin.git ./plugins
 git clone -b v2 --depth=1 https://gitee.com/yeyang52/yenai-plugin.git ./plugins/yenai-plugin
 ```
 
-2. 安装依赖
+2. 安装依赖（状态模块使用 systeminformation v6，需要 Node.js 20 或更高版本）
 
 ```sh
 pnpm install

@@ -38,8 +38,6 @@ monitor:
   getDataInterval: 60000
   # 存储的数据数量，当数据量超出此值时会将最旧的数据删除
   saveDataNumber: 60
-  # 如果出现内存异常的情况可将此配置项开启，如果打开后报错请将监控任务关闭
-  statusPowerShellStart: false
   # 开启redis存储数据
   openRedisSaveData: true
 

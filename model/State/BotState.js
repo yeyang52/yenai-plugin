@@ -6,6 +6,12 @@ import { formatDuration } from "../../tools/index.js"
 import { createAbortCont } from "./utils.js"
 // import { getImgPalette } from "./utils.js"
 const require = createRequire(import.meta.url)
+let icqqVersion = "ICQQ"
+try {
+  icqqVersion += ` v${require("icqq/package.json").version}`
+} catch (error) {
+  if (error.code !== "MODULE_NOT_FOUND") logger.debug(`${Log_Prefix}[State] 获取 ICQQ 版本失败`, error)
+}
 const AVATAR_CACHE_TTL = 60 * 60 * 1000
 const AVATAR_FAILURE_RETRY_DELAY = 30 * 1000
 const avatarCache = new Map()
@@ -37,7 +43,7 @@ export default async function getBotState(e) {
 
     const botVersion = version
       ? `${version.name}${apk ? ` ${version.version}` : ""}`
-      : `ICQQ v${require("icqq/package.json").version}`
+      : icqqVersion
 
     const testData = botVersion === "标准输入"
       ? {

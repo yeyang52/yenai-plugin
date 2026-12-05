@@ -6,88 +6,58 @@ import { Version } from "../../components/index.js"
 import { formatDuration } from "../../tools/index.js"
 import moment from "moment"
 
-let osInfo = null;
+const bootTime = moment().subtract(os.uptime(), "seconds").format("MM/DD HH:mm:ss")
+const hostInfo = si.osInfo().catch(error => {
+  logger.debug("获取状态系统信息失败", error)
+  return {}
+}).then(({ platform, distro, hostname }) => ({
+  osInfo: { main: platform || os.platform(), secondary: distro },
+  hostname: { main: hostname || os.hostname() }
+}))
+const pluginsDir = "./plugins"
+const packageCount = countPluginPackages()
 
-(async() => {
-  osInfo = await si.osInfo()
-})()
-
-export default function otherInfo(e) {
-  let otherInfo = {
-    osInfo: {
-      main: osInfo?.platform,
-      secondary: osInfo?.distro
-    },
-    hostname: {
-      main: osInfo.hostname
-    },
+export default async function otherInfo() {
+  return {
+    ...await hostInfo,
     sysTime: {
-      main: getSystime(),
-      secondary: moment()
-        .subtract(os.uptime(), "seconds")
-        .format("MM/DD HH:mm:ss")
+      main: formatDuration(os.uptime(), "dd天 hh:mm:ss"),
+      secondary: bootTime
     },
-    pluginNum: getPluginNum(e)
+    pluginNum: { main: `${packageCount} plugins`, secondary: `${countExampleScripts()} js` }
   }
-
-  return otherInfo
 }
 
-function getSystime() {
-  return formatDuration(os.uptime(), "dd天 hh:mm:ss")
-}
-
-let pluginNumCache = 0
-function getPluginNum(e) {
-  let plugins = 0
-  const dir = "./plugins"
-  if (!pluginNumCache) {
-    // 获取插件数量插件包目录包含package.json才被视为一个插件包
-    const dirArr = fs.readdirSync(dir, { withFileTypes: true })
-    const exc = [ "example" ]
-    const plugin = dirArr.filter(i =>
-      i.isDirectory() &&
-    fs.existsSync(path.join(dir, i.name, "package.json")) &&
-    !exc.includes(i.name)
-    )
-    pluginNumCache = plugin.length
-    plugins = plugin.length
-  } else {
-    plugins = pluginNumCache
-  }
-  // 获取js插件数量，以.js结尾的文件视为一个插件
-  const jsDir = path.join(dir, "example")
-  let js = 0
+function countPluginPackages() {
   try {
-    js = fs.readdirSync(jsDir)
-      ?.filter(item => item.endsWith(".js"))
-      ?.length
+    return fs.readdirSync(pluginsDir, { withFileTypes: true }).filter(entry =>
+      entry.isDirectory() && entry.name !== "example" && fs.existsSync(path.join(pluginsDir, entry.name, "package.json"))
+    ).length
   } catch (error) {
     logger.debug(error)
-  }
-
-  // const pluginsStr = `${plugins ?? 0} plugins | ${js ?? 0} js`
-  // if (loader && e.isPro) {
-  //   const { priority, task } = loader
-  //   const loaderStr = `${priority?.length} fnc | ${task?.length} task`
-  //   return `${pluginsStr} | ${loaderStr}`
-  // }
-  return {
-    main: (plugins ?? 0) + " plugins",
-    secondary: (js ?? 0) + " js"
+    return 0
   }
 }
 
-let copyrightCache = ""
-export async function getCopyright() {
-  if (copyrightCache) return copyrightCache
-  const { node, v8, git } = await si.versions("node,v8,git")
+function countExampleScripts() {
+  try {
+    return fs.readdirSync(path.join(pluginsDir, "example")).filter(name => name.endsWith(".js")).length
+  } catch (error) {
+    logger.debug(error)
+    return 0
+  }
+}
+
+export const copyrightInfo = si.versions("git").catch(error => {
+  logger.debug("获取 Git 版本失败", error)
+  return {}
+}).then(({ git }) => {
+  const { node, v8 } = process.versions
   let v = `Created By ${Version.name}<span class="version">${Version.yunzai}</span> & Yenai-Plugin<span class="version">v${Version.ver}</span>`
   v += "<br>"
   v += `Node <span class="version">v${node}</span> & V8 <span class="version">v${v8}</span>`
   if (git) {
     v += ` & Git <span class="version">v${git}</span>`
   }
-  copyrightCache = v
   return v
-}
+})

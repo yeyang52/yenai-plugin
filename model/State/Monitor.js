@@ -1,18 +1,17 @@
-import _ from "lodash"
 import si from "systeminformation"
 import { Config, Log_Prefix } from "../../components/index.js"
-import { getDiskIo, getNetIo } from "./FastFetch.js"
 const CHART_DATA_KEY = "yenai:state:chartData"
 const DEFAULT_INTERVAL = 60 * 1000
 const DEFAULT_SAVE_DATA_NUMBER = 60
 const NETWORK_INTERFACE_TTL = 5 * 60 * 1000
+const FAILURE_LIMIT = 3
+const RETRY_DELAY = 5 * 60 * 1000
+const isMetric = value => Number.isFinite(value) && value >= 0
 
 export default new class monitor {
   constructor() {
-    this.checkDataNum = 0
-    this.checkNetIoDataNum = 0
     this.network = null
-    this.disksIO = null
+    this.fsStats = null
     this.chartData = {
       network: {
         upload: [], // 上行
@@ -25,51 +24,70 @@ export default new class monitor {
       cpu: [], // cpu
       ram: [] // 内存
     }
-    this.valueObject = {
-      networkStats: "rx_sec,tx_sec,iface,rx_bytes,tx_bytes",
-      currentLoad: "currentLoad",
-      mem: "active",
-      disksIO: "wIO_sec,rIO_sec,tIO_sec"
+    this.collectors = {
+      cpuCurrentLoad: () => si.cpuCurrentLoad(),
+      mem: () => si.mem(),
+      fsStats: () => si.fsStats(),
+      networkStats: () => this.networkInterface ? this.readSelectedNetwork() : si.networkStats()
     }
+    this.health = new Map()
 
     this.config = Config.state.monitor
     this.networkInterface = this.config.networkInterface || ""
-    this.sampleSelectedNetwork = Boolean(this.networkInterface)
-    // 指定网卡会单独采样，批量查询中不再重复读取默认网卡。
-    if (this.sampleSelectedNetwork) delete this.valueObject.networkStats
     this.networkMissing = false
     this.adapterExpiresAt = 0
-    this.getDataInterval = this.config.getDataInterval ?? DEFAULT_INTERVAL
-    this.saveDataNumber = this.config.saveDataNumber ?? DEFAULT_SAVE_DATA_NUMBER
-    this.init()
+    this.getDataInterval = Math.min(Math.max(Number(this.config.getDataInterval) || DEFAULT_INTERVAL, 500), 2147483647)
+    this.saveDataNumber = Math.max(1, Math.trunc(Number(this.config.saveDataNumber) || DEFAULT_SAVE_DATA_NUMBER))
+    this.init().catch(err => logger.error(`${Log_Prefix}[Monitor] 初始化失败`, err))
   }
 
   async init() {
     await this.getRedisChartData()
     if (!this.config?.open) return
 
-    if (this.config?.statusPowerShellStart) si.powerShellStart()
     let busy = false
     const sample = async() => {
       // 慢查询跨过下一个采样点时直接跳过该轮，不排队补采。
       if (busy) return
       busy = true
       try {
-        const [ data, networkStats ] = await Promise.all([
-          si.get(this.valueObject),
-          this.sampleSelectedNetwork ? this.readSelectedNetwork() : undefined
-        ])
-        if (networkStats !== undefined) data.networkStats = networkStats
-        this.handleData(data)
+        await this.sample()
       } catch (err) {
         logger.debug(`${Log_Prefix}[Monitor] 采样失败`, err)
       } finally {
         busy = false
       }
     }
-    // Node 会把超过 32 位有符号整数上限的定时周期重置为 1 毫秒。
-    const interval = Math.min(Math.max(Number(this.getDataInterval) || 0, 500), 2147483647)
-    this.timer = setInterval(sample, interval)
+    this.timer = setInterval(sample, this.getDataInterval)
+    await sample()
+  }
+
+  async sample() {
+    const now = Date.now()
+    const results = await Promise.all(Object.entries(this.collectors).map(async([ key, collect ]) => {
+      const state = this.health.get(key)
+      if (state?.retryAt > now) return false
+      let value
+      try {
+        value = await collect()
+      } catch (err) {
+        logger.debug(`${Log_Prefix}[Monitor] ${key} 采样失败`, err)
+      }
+      if (this.recordMetric(key, value, now)) {
+        if (state?.retryAt) logger.info(`${Log_Prefix}[Monitor] ${key} 已恢复采样`)
+        this.health.set(key, { failures: 0, retryAt: 0 })
+        return true
+      }
+      // 速率依赖两次读数，首次返回 null 是正常预热，不计为失败。
+      const warmingUp = !state && ((key === "fsStats" && value?.rx_sec === null && value.wx_sec === null) ||
+        (key === "networkStats" && value?.[0]?.rx_sec === null && value[0].tx_sec === null))
+      const failures = warmingUp ? 0 : (state?.failures ?? 0) + 1
+      const retryAt = failures >= FAILURE_LIMIT ? now + RETRY_DELAY : 0
+      if (failures === FAILURE_LIMIT) logger.warn(`${Log_Prefix}[Monitor] ${key} 连续 ${failures} 次无有效数据，5 分钟后重试`)
+      this.health.set(key, { failures, retryAt })
+      return false
+    }))
+    if (results.some(Boolean)) await this.setRedisChartData()
   }
 
   reportMissingNetwork(missing) {
@@ -92,7 +110,11 @@ export default new class monitor {
       }
       const stats = await si.networkStats(this.adapterId)
       // 无采样结果或接口名不符时重新枚举；零速率只表示网卡空闲。
-      if (!stats?.length || (this.adapterId && stats[0].iface !== this.networkInterface)) this.adapterExpiresAt = 0
+      if (!stats.length || (this.adapterId && stats[0].iface !== this.networkInterface)) {
+        this.adapterExpiresAt = 0
+        return []
+      }
+      if (!isMetric(stats[0].rx_sec) || !isMetric(stats[0].tx_sec)) this.adapterExpiresAt = 0
       return stats
     } catch (err) {
       this.adapterExpiresAt = 0
@@ -101,167 +123,52 @@ export default new class monitor {
     }
   }
 
-  handleData(data) {
-    this.checkData(data)
-
-    const now = Date.now()
-
-    const {
-      disksIO = {},
-      networkStats = [],
-      mem: { active } = {},
-      currentLoad: { currentLoad } = {}
-    } = data
-
-    const addDataIfNumber = (chart, value) => {
-      if (_.isNumber(value)) {
-        this._addData(chart, [ now, value ])
-      }
+  recordMetric(key, value, now) {
+    const add = (chart, n) => this._addData(chart, [ now, n ])
+    switch (key) {
+      case "cpuCurrentLoad":
+        if (!isMetric(value?.currentLoad) || value.currentLoad > 100) return false
+        add(this.chartData.cpu, value.currentLoad)
+        break
+      case "mem":
+        if (!isMetric(value?.active)) return false
+        add(this.chartData.ram, value.active)
+        break
+      case "fsStats":
+        this.fsStats = isMetric(value?.rx_sec) && isMetric(value.wx_sec) ? value : null
+        if (!this.fsStats) return false
+        add(this.chartData.disksIO.writeSpeed, value.wx_sec)
+        add(this.chartData.disksIO.readSpeed, value.rx_sec)
+        break
+      case "networkStats":
+        this.network = isMetric(value?.[0]?.tx_sec) && isMetric(value[0].rx_sec) ? value : null
+        if (!this.network) return false
+        add(this.chartData.network.upload, value[0].tx_sec)
+        add(this.chartData.network.download, value[0].rx_sec)
+        break
+      default: return false
     }
-
-    addDataIfNumber(this.chartData.ram, active)
-    addDataIfNumber(this.chartData.cpu, currentLoad)
-
-    if (_.isNumber(disksIO?.wIO_sec) && _.isNumber(disksIO?.rIO_sec)) {
-      disksIO.wIO_sec *= 1024
-      disksIO.rIO_sec *= 1024
-      disksIO.name = "Disk IO"
-      this.disksIO = [ disksIO ]
-      addDataIfNumber(this.chartData.disksIO.writeSpeed, disksIO.wIO_sec)
-      addDataIfNumber(this.chartData.disksIO.readSpeed, disksIO.rIO_sec)
-    }
-
-    if (networkStats.length > 0 && _.isNumber(networkStats[0]?.tx_sec) && _.isNumber(networkStats[0]?.rx_sec)) {
-      this.network = networkStats
-      addDataIfNumber(this.chartData.network.upload, networkStats[0].tx_sec)
-      addDataIfNumber(this.chartData.network.download, networkStats[0].rx_sec)
-    }
-
-    this.setRedisChartData()
-    return data
-  }
-
-  checkData(data) {
-    // 只在启动后的前六轮探测哪些指标可用，之后沿用选定的采样方式。
-    if (this.checkDataNum <= 5) {
-      if (_.isEmpty(data)) clearInterval(this.timer)
-      _.forIn(data, (value, key) => {
-        if (_.isEmpty(value) && !(key === "networkStats" && this.sampleSelectedNetwork)) {
-          if (key === "disksIO") {
-            logger.debug(`${Log_Prefix}[Monitor][DisksIO]获取${key}数据失败，尝试使用FastFetch获取DiskIO数据`)
-            this.fastfetchGetDiskIo()
-          } else {
-            logger.debug(`${Log_Prefix}[Monitor]获取${key}数据失败，停止获取对应数据`)
-          }
-          delete this.valueObject[key]
-        } else if (key === "networkStats") {
-          if (!this.checkNetIoData(value)) {
-            logger.debug(`${Log_Prefix}[Monitor][Network]获取${key}数据失败，尝试使用FastFetch获取NetworkIO数据`)
-            this.sampleSelectedNetwork = false
-            this.fastfetchGetNetIo()
-            delete this.valueObject[key]
-          }
-        }
-      })
-      this.checkDataNum++
-    }
-  }
-
-  _isValidNetIoData(value) {
-    return _.isArray(value) && value.length > 0 && _.isNumber(value[0]?.rx_sec) && _.isNumber(value[0]?.tx_sec)
-  }
-
-  checkNetIoData(value) {
-    if (this._isValidNetIoData(value)) {
-      return true
-    }
-
-    // 首次采样可能还算不出速率；探测期间累计三次无效才切换采样器。
-    this.checkNetIoDataNum++
-    return this.checkNetIoDataNum < 3
-  }
-
-  async _startFastFetchTimer(fetcher, onSuccess, logLabel) {
-    // 先确认 Fastfetch 能返回数据，再启动周期任务，避免反复拉起不可用的命令。
-    const initialData = await fetcher()
-    if (!_.isArray(initialData) || !initialData.length) return false
-    onSuccess(initialData)
-
-    let errorNum = 0
-    let busy = false
-    const timer = setInterval(async() => {
-      if (busy) return
-      busy = true
-      try {
-        const data = await fetcher()
-        if (_.isArray(data) && data.length) {
-          onSuccess(data)
-        } else {
-          logger.debug(`${Log_Prefix}[Monitor][FastFetch][${logLabel}]第${errorNum + 1}次使用FastFetch获取${logLabel}数据无效：`, data)
-          errorNum++
-        }
-      } catch (err) {
-        logger.debug(`${Log_Prefix}[Monitor][FastFetch][${logLabel}]第${errorNum + 1}次使用FastFetch获取${logLabel}数据失败：`, err)
-        errorNum++
-      } finally {
-        busy = false
-        if (errorNum >= 3) {
-          logger.debug(`${Log_Prefix}[Monitor][FastFetch][${logLabel}]尝试使用FastFetch获取${logLabel}数据失败超过3次，停止尝试`)
-          clearInterval(timer)
-        }
-      }
-    }, this.getDataInterval)
-    return timer
-  }
-
-  async fastfetchGetNetIo() {
-    return this._startFastFetchTimer(
-      async() => {
-        const data = await getNetIo(Boolean(this.networkInterface))
-        if (!this.networkInterface || !data?.length) return data
-        const selected = data.find(i => i.iface === this.networkInterface)
-        this.reportMissingNetwork(!selected)
-        if (selected) return [ selected ]
-        const fallback = data.find(i => i.defaultRoute)
-        // 部分环境没有默认路由标记，此时让 Fastfetch 自行选择默认接口。
-        return fallback ? [ fallback ] : getNetIo()
-      },
-      (data) => {
-        this.network = data
-        const { rx_sec, tx_sec } = data[0]
-        if (_.isNumber(rx_sec) && _.isNumber(tx_sec)) {
-          this._addData(this.chartData.network.download, [ Date.now(), rx_sec ])
-          this._addData(this.chartData.network.upload, [ Date.now(), tx_sec ])
-        }
-      },
-      "NetIo"
-    )
-  }
-
-  async fastfetchGetDiskIo() {
-    return this._startFastFetchTimer(
-      getDiskIo,
-      (data) => {
-        this.disksIO = data
-        const { bytesRead, bytesWritten } = data[0]
-        if (_.isNumber(bytesRead) && _.isNumber(bytesWritten)) {
-          this._addData(this.chartData.disksIO.writeSpeed, [ Date.now(), bytesWritten ])
-          this._addData(this.chartData.disksIO.readSpeed, [ Date.now(), bytesRead ])
-        }
-      },
-      "DisksIO"
-    )
+    return true
   }
 
   async getRedisChartData() {
     if (!this.config.openRedisSaveData) return false
-    let data = await redis.get(CHART_DATA_KEY)
-    if (data) {
-      // 旧缓存可能缺少新增的曲线，合并到初始结构以保留这些空数组。
-      _.merge(this.chartData, JSON.parse(data))
+    try {
+      const raw = await redis.get(CHART_DATA_KEY)
+      if (!raw) return false
+      const cached = JSON.parse(raw)
+      const restore = series => Array.isArray(series)
+        ? series.filter(p => Array.isArray(p) && p.length === 2 && isMetric(p[0]) && isMetric(p[1])).slice(-this.saveDataNumber)
+        : []
+      for (const [ key, series ] of Object.entries(this.chartData)) {
+        if (Array.isArray(series)) this.chartData[key] = restore(cached?.[key])
+        else for (const name of Object.keys(series)) series[name] = restore(cached?.[key]?.[name])
+      }
       return true
+    } catch (err) {
+      logger.warn(`${Log_Prefix}[Monitor] 无法读取历史曲线，继续实时采样`, err)
+      return false
     }
-    return false
   }
 
   async setRedisChartData() {
@@ -284,7 +191,7 @@ export default new class monitor {
     if (data === null || data === undefined) return
     // 如果数组长度超过允许的最大值，删除第一个元素
     if (arr.length >= maxLen) {
-      _.pullAt(arr, 0)
+      arr.shift()
     }
     // 添加新数据
     arr.push(data)

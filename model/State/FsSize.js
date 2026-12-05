@@ -16,7 +16,7 @@ export async function getFsSize() {
   // 将其用量合并到根目录上展示，避免根目录百分比失真
   mergeRootWithDataVolume(fsSize)
   fsSize = fsSize
-    .filter(item => item.size && item.used && item.available && item.use)
+    .filter(item => item.size > 0 && [ item.used, item.available, item.use ].every(Number.isFinite))
     .filter(item => !isHiddenMount(item))
     // 为空返回false
   if (_.isEmpty(fsSize)) return false
@@ -48,27 +48,15 @@ function setColor(use, userColor) {
   return userColor ?? "var(--low-color)"
 }
 
-/**
- * 获取磁盘读写速度
- * @returns {object | boolean} 返回一个对象，包含读速度（rx_sec）和写速度（wx_sec），如果无法获取则返回false。
- */
+/** 获取文件系统总读写速率（字节/秒） */
 export function getDiskSpeed() {
-  let data = Monitor.disksIO
-  if (!data?.length) return false
-  if (Config.state.hideIdleDiskIo === true) {
-    data = data.filter(item => item.rIO_sec !== 0 || item.wIO_sec !== 0)
-    if (_.isEmpty(data)) return false
+  const data = Monitor.fsStats
+  if (!data || (Config.state.hideIdleDiskIo && data.rx_sec === 0 && data.wx_sec === 0)) return false
+  return {
+    read: getFileSize(data.rx_sec, { showByte: false }),
+    write: getFileSize(data.wx_sec, { showByte: false }),
+    total: Number.isFinite(data.tx_sec) && getFileSize(data.tx_sec, { showByte: false })
   }
-  return data.map(item => {
-    return {
-      ...item,
-      rIO_sec: "<span>" + getFileSize(item.rIO_sec, { showByte: false }) + "</span>",
-      wIO_sec: "<span>" + getFileSize(item.wIO_sec, { showByte: false }) + "</span>",
-      tIO_sec: Number.isFinite(item.tIO_sec)
-        ? "<span>" + getFileSize(item.tIO_sec, { showByte: false }) + "</span>"
-        : false
-    }
-  })
 }
 function Circle(res) {
   let perimeter = 3.14 * 54

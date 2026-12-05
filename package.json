@@ -1,9 +1,12 @@
 {
   "name": "yenai-plugin",
-  "version": "2.0.3",
+  "version": "2.1.0",
   "description": "Yunzai-Bot插件扩展",
   "main": "index.js",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "imports": {
     "#yenai.common": "./lib/common/common.js",
     "#yenai.request": "./lib/request/request.js",
@@ -28,7 +31,7 @@
     "form-data": "^4.0.6",
     "jimp": "^2.3.0",
     "node-fetch": "^3.3.2",
-    "systeminformation": "^5.33.31"
+    "systeminformation": "^6.0.0-rc.5"
   },
   "devDependencies": {
     "eslint": "^8.57.1",

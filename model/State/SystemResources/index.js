@@ -4,6 +4,7 @@ import getRAM from "./RAM.js"
 import getCPU from "./CPU.js"
 import getNode from "./Node.js"
 import { Config } from "../../../components/index.js"
+import si from "systeminformation"
 const SYSTEM_RESOURCE_MAP = {
   "CPU": getCPU,
   "RAM": getRAM,
@@ -12,27 +13,25 @@ const SYSTEM_RESOURCE_MAP = {
   "Node": getNode
 }
 
-export default async function getSystemResources(e) {
+export default async function getSystemResources(debug) {
   const { systemResources, style } = Config.state
-  const systemResourcesList = systemResources.map(i => SYSTEM_RESOURCE_MAP[i]())
-  const visualDataPromise = Promise.all(
-    e.debugFun.adds(systemResourcesList, systemResources)
-  ).then(r => {
-    let n = 0
-    return r.map(i => {
-      if (i.percentage !== undefined) {
-        let userColor = null
-        if (style.progressBarColor.low instanceof Array && style.progressBarColor.low.length > 0) {
-          userColor = style.progressBarColor.low[n % style.progressBarColor.low.length]
-          n++
-        }
-        i.percentage = Circle(i.percentage, userColor)
+  let memory
+  const cards = await Promise.all(systemResources.map(name => debug.measure(name === "GPU" ? "GPU（缓存）" : name, () => {
+    if (name === "RAM" || name === "SWAP") return SYSTEM_RESOURCE_MAP[name](memory ??= si.mem())
+    return SYSTEM_RESOURCE_MAP[name]()
+  })))
+  let n = 0
+  return cards.map(i => {
+    if (i.percentage !== undefined) {
+      let userColor = null
+      if (style.progressBarColor.low instanceof Array && style.progressBarColor.low.length > 0) {
+        userColor = style.progressBarColor.low[n % style.progressBarColor.low.length]
+        n++
       }
-      return i
-    })
+      i.percentage = Circle(i.percentage, userColor)
+    }
+    return i
   })
-
-  return visualDataPromise
 }
 
 export function Circle(res, userColor) {

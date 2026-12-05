@@ -1,10 +1,7 @@
 import { getFileSize } from "../utils.js"
-import si from "systeminformation"
-export default async function getSwapInfo() {
-  const swapData = await si.get({
-    mem: "swaptotal,swapused,swapfree"
-  })
-  const { mem: { swaptotal, swapused, swapfree } } = swapData
+export default async function getSwapInfo(memory) {
+  const { swaptotal, swapused, swapfree } = await memory
+  if (!(swaptotal > 0)) return false
 
   const swapUsagePercentage = (swapused / swaptotal) * 100
   const formatSwaptotal = getFileSize(swaptotal)

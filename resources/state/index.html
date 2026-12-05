@@ -270,7 +270,9 @@
         <div class="title">
             <img src="{{_res_path}}state/icon/network.svg" class="icon">
             网络状态
-            </img>
+            {{if network.speed.iface}}
+            <span class="iface-note">监控网卡：<strong>{{network.speed.iface}}</strong></span>
+            {{/if}}
         </div>
         {{if chartData}}
         <div class="chartBox">

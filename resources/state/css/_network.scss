@@ -17,6 +17,23 @@
 
 
     .networkInfo {
+        .iface-note {
+            @extend %box-bag;
+            box-sizing: border-box;
+            padding: 4px 10px;
+            font-weight: 400;
+
+            strong {
+                color: #263b58;
+            }
+
+            max-width: 65%;
+            margin-left: auto;
+            color: #596b82;
+            font-size: 12px;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
 
         .chartBox,
         .data>div {

@@ -33,7 +33,7 @@ export function getNetwork() {
     }
   }
 
-  return _.isEmpty(result) ? false : result
+  return _.isEmpty(result) ? false : { ...result, iface: data.iface }
 }
 
 /**

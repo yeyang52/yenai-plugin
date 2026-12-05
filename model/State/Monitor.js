@@ -5,6 +5,7 @@ import { getDiskIo, getNetIo } from "./FastFetch.js"
 const CHART_DATA_KEY = "yenai:state:chartData"
 const DEFAULT_INTERVAL = 60 * 1000
 const DEFAULT_SAVE_DATA_NUMBER = 60
+const NETWORK_INTERFACE_TTL = 5 * 60 * 1000
 
 export default new class monitor {
   constructor() {
@@ -32,6 +33,12 @@ export default new class monitor {
     }
 
     this.config = Config.state.monitor
+    this.networkInterface = this.config.networkInterface || ""
+    this.sampleSelectedNetwork = Boolean(this.networkInterface)
+    // 指定网卡会单独采样，批量查询中不再重复读取默认网卡。
+    if (this.sampleSelectedNetwork) delete this.valueObject.networkStats
+    this.networkMissing = false
+    this.adapterExpiresAt = 0
     this.getDataInterval = this.config.getDataInterval ?? DEFAULT_INTERVAL
     this.saveDataNumber = this.config.saveDataNumber ?? DEFAULT_SAVE_DATA_NUMBER
     this.init()
@@ -42,8 +49,56 @@ export default new class monitor {
     if (!this.config?.open) return
 
     if (this.config?.statusPowerShellStart) si.powerShellStart()
-    const cb = (data) => this.handleData(data)
-    this.timer = si.observe(this.valueObject, this.getDataInterval, cb)
+    let busy = false
+    const sample = async() => {
+      // 慢查询跨过下一个采样点时直接跳过该轮，不排队补采。
+      if (busy) return
+      busy = true
+      try {
+        const [ data, networkStats ] = await Promise.all([
+          si.get(this.valueObject),
+          this.sampleSelectedNetwork ? this.readSelectedNetwork() : undefined
+        ])
+        if (networkStats !== undefined) data.networkStats = networkStats
+        this.handleData(data)
+      } catch (err) {
+        logger.debug(`${Log_Prefix}[Monitor] 采样失败`, err)
+      } finally {
+        busy = false
+      }
+    }
+    // Node 会把超过 32 位有符号整数上限的定时周期重置为 1 毫秒。
+    const interval = Math.min(Math.max(Number(this.getDataInterval) || 0, 500), 2147483647)
+    this.timer = setInterval(sample, interval)
+  }
+
+  reportMissingNetwork(missing) {
+    if (missing && !this.networkMissing) {
+      logger.warn(`${Log_Prefix}[Monitor] 找不到监控网卡 ${this.networkInterface}，使用系统默认网卡`)
+    }
+    this.networkMissing = missing
+  }
+
+  async readSelectedNetwork() {
+    try {
+      if (Date.now() >= this.adapterExpiresAt) {
+        const list = await si.networkInterfaces()
+        const adapter = list.find(i => i.iface === this.networkInterface)
+        this.reportMissingNetwork(!adapter)
+        // Windows 采样库会清理名称中的空格和括号；MAC 同样可作为查询标识。
+        this.adapterId = process.platform === "win32" && adapter?.mac && !/^00(:00){5}$/.test(adapter.mac) ? adapter.mac : adapter?.iface
+        // 找不到网卡时缩短缓存时间，以便重新接入后尽快切回。
+        this.adapterExpiresAt = Date.now() + (adapter ? NETWORK_INTERFACE_TTL : Math.min(this.getDataInterval, NETWORK_INTERFACE_TTL))
+      }
+      const stats = await si.networkStats(this.adapterId)
+      // 无采样结果或接口名不符时重新枚举；零速率只表示网卡空闲。
+      if (!stats?.length || (this.adapterId && stats[0].iface !== this.networkInterface)) this.adapterExpiresAt = 0
+      return stats
+    } catch (err) {
+      this.adapterExpiresAt = 0
+      logger.debug(`${Log_Prefix}[Monitor] 网卡采样失败`, err)
+      return []
+    }
   }
 
   handleData(data) {
@@ -87,10 +142,11 @@ export default new class monitor {
   }
 
   checkData(data) {
+    // 只在启动后的前六轮探测哪些指标可用，之后沿用选定的采样方式。
     if (this.checkDataNum <= 5) {
       if (_.isEmpty(data)) clearInterval(this.timer)
       _.forIn(data, (value, key) => {
-        if (_.isEmpty(value)) {
+        if (_.isEmpty(value) && !(key === "networkStats" && this.sampleSelectedNetwork)) {
           if (key === "disksIO") {
             logger.debug(`${Log_Prefix}[Monitor][DisksIO]获取${key}数据失败，尝试使用FastFetch获取DiskIO数据`)
             this.fastfetchGetDiskIo()
@@ -101,6 +157,7 @@ export default new class monitor {
         } else if (key === "networkStats") {
           if (!this.checkNetIoData(value)) {
             logger.debug(`${Log_Prefix}[Monitor][Network]获取${key}数据失败，尝试使用FastFetch获取NetworkIO数据`)
+            this.sampleSelectedNetwork = false
             this.fastfetchGetNetIo()
             delete this.valueObject[key]
           }
@@ -119,11 +176,13 @@ export default new class monitor {
       return true
     }
 
+    // 首次采样可能还算不出速率；探测期间累计三次无效才切换采样器。
     this.checkNetIoDataNum++
     return this.checkNetIoDataNum < 3
   }
 
   async _startFastFetchTimer(fetcher, onSuccess, logLabel) {
+    // 先确认 Fastfetch 能返回数据，再启动周期任务，避免反复拉起不可用的命令。
     const initialData = await fetcher()
     if (!_.isArray(initialData) || !initialData.length) return false
     onSuccess(initialData)
@@ -157,7 +216,16 @@ export default new class monitor {
 
   async fastfetchGetNetIo() {
     return this._startFastFetchTimer(
-      getNetIo,
+      async() => {
+        const data = await getNetIo(Boolean(this.networkInterface))
+        if (!this.networkInterface || !data?.length) return data
+        const selected = data.find(i => i.iface === this.networkInterface)
+        this.reportMissingNetwork(!selected)
+        if (selected) return [ selected ]
+        const fallback = data.find(i => i.defaultRoute)
+        // 部分环境没有默认路由标记，此时让 Fastfetch 自行选择默认接口。
+        return fallback ? [ fallback ] : getNetIo()
+      },
       (data) => {
         this.network = data
         const { rx_sec, tx_sec } = data[0]
@@ -189,6 +257,7 @@ export default new class monitor {
     if (!this.config.openRedisSaveData) return false
     let data = await redis.get(CHART_DATA_KEY)
     if (data) {
+      // 旧缓存可能缺少新增的曲线，合并到初始结构以保留这些空数组。
       _.merge(this.chartData, JSON.parse(data))
       return true
     }

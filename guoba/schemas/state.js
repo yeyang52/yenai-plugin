@@ -1,4 +1,15 @@
 import fs from "fs"
+import si from "systeminformation"
+
+const networkOptions = [ { label: "自动（系统默认网卡）", value: "" } ]
+try {
+  for (const { iface, ip4, ip6 } of await si.networkInterfaces()) {
+    const ip = ip4 || ip6
+    networkOptions.push({ label: ip ? `${iface} (${ip})` : iface, value: iface })
+  }
+} catch (err) {
+  logger.warn("[椰奶状态] 无法列出监控网卡", err)
+}
 
 export default [
   {
@@ -136,6 +147,13 @@ export default [
     label: "开启监控任务",
     bottomHelpMessage: "网络 CPU RAM DiskIO",
     component: "Switch"
+  },
+  {
+    field: "state.monitor.networkInterface",
+    label: "监控网卡",
+    bottomHelpMessage: "选择实际走流量的网卡，修改后重启生效。网卡不存在时使用系统默认网卡。",
+    component: "Select",
+    componentProps: { options: networkOptions }
   },
   {
     field: "state.monitor.getDataInterval",
@@ -327,7 +345,7 @@ export default [
     field: "state.style.redisInfoValColor",
     label: "redis值颜色",
     component: "GColorPicker"
-  },
+  }
 ]
 function getBackdropDirectory() {
   const Bg_Path = "./plugins/yenai-plugin/resources/state/img/bg"

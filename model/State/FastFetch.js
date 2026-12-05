@@ -125,9 +125,12 @@ export async function getDiskIo() {
     return false
   }
 }
-export async function getNetIo() {
+export async function getNetIo(allInterfaces = false) {
   try {
-    let { stdout } = await execAsync("fastfetch -s netIO --format json", {
+    const args = allInterfaces
+      ? "--config ./plugins/yenai-plugin/resources/state/fastfetch/netio.jsonc"
+      : "-s netIO"
+    let { stdout } = await execAsync(`fastfetch ${args} --format json`, {
       timeout: FASTFETCH_TIMEOUT
     })
     if (!stdout) return false

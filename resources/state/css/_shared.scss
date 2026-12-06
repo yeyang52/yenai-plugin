@@ -37,12 +37,9 @@
 }
 
 %box-bag {
-    background: rgba(255, 255, 255, 0.38);
-    border: 1px solid rgba(255, 255, 255, 0.52);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(34, 41, 52, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    backdrop-filter: blur(10px);
+    border: 1px solid rgba(126, 117, 178, 0.13);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.5);
 }
 
 %text-overflow-mission {

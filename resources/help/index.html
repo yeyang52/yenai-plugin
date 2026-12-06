@@ -2,46 +2,69 @@
 
 {{block 'css'}}
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/help/index.css" />
-<style>
-  .container {
-    background: url("{{_res_path}}/help/imgs/{{bg}}") center !important;
-    background-size: cover !important;
-  }
-</style>
 {{/block}}
 
 {{block 'main'}}
-
-<div class="info-box">
-  <div class="head-box type{{bgType}}">
-    <div class="title">{{helpCfg.title||"使用帮助"}}</div>
-    <div class="label">{{helpCfg.subTitle || "Yunzai-Bot & Yenai-Plugin"}}</div>
-  </div>
-</div>
-
-{{each helpGroup group}}
-{{set len = group?.list?.length || 0 }}
-<div class="cont-box">
-  <div class="help-group">{{group.group}}</div>
-  {{if len > 0}}
-  <div class="help-table">
-    <div class="tr">
-      {{each group.list help idx}}
-      <div class="td">
-        <span class="help-icon" style="{{help.css}}"></span>
-        <strong class="help-title">{{help.title}}</strong>
-        <span class="help-desc">{{help.desc}}</span>
-      </div>
-      {{if idx%colCount === colCount-1 && idx>0 && idx< len-1}} </div>
-        <div class="tr">
-          {{/if}}
-          {{/each}}
-          <% for(let i=(len-1)%colCount; i< colCount-1 ; i++){ %>
-            <div class="td"></div>
-            <% } %>
-        </div>
+<main class="help-page">
+  <header class="hero">
+    <div class="hero-orbit orbit-one"></div>
+    <div class="hero-orbit orbit-two"></div>
+    <div class="hero-copy">
+      <span class="eyebrow">YENAI PLUGIN · GUIDE</span>
+      <h1>{{helpCfg.title||"椰奶功能指南"}}</h1>
+      <p>{{helpCfg.subTitle || "把日常灵感，变成群聊里的小小魔法"}}</p>
     </div>
+    <div class="hero-mascot" aria-hidden="true"><span class="mascot-face">✦</span><i></i><b></b></div>
+    <span class="hero-note">今日は何をしよう？</span>
+  </header>
+
+  <nav class="help-nav" aria-label="其他帮助命令">
+    <div class="nav-intro">
+      <span class="nav-kicker">EXPLORE MORE</span>
+      <strong>还有更多功能等你发现</strong>
+      <small>发送对应命令，切换帮助分类</small>
+    </div>
+    <div class="nav-options">
+      {{each helpNav item}}
+      <div class="nav-option {{if item.active}}is-active{{/if}}">
+        <span class="nav-title">{{item.title}}</span>
+        <code>{{item.command}}</code>
+        {{if item.active}}<span class="nav-current">当前页面</span>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+  </nav>
+
+  <section class="help-groups">
+    {{each helpGroup group}}
+    {{set len = group?.list?.length || 0 }}
+    {{if len > 0}}
+    <article class="group-card">
+      <header class="group-heading">
+        <span class="group-index tone-{{group.artwork.tone}}" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {{each group.artwork.paths path}}
+            <path d="{{path}}" />
+            {{/each}}
+          </svg>
+        </span>
+        <h2>{{group.group}}</h2>
+        <span class="group-count">{{len}} FEATURES</span>
+      </header>
+      <div class="feature-grid">
+        {{each group.list help}}
+        <div class="feature-card">
+          <span class="feature-spark" aria-hidden="true">✧</span>
+          <strong class="feature-title">{{help.title}}</strong>
+          {{if help.desc}}
+          <span class="feature-desc">{{help.desc}}</span>
+          {{/if}}
+        </div>
+        {{/each}}
+      </div>
+    </article>
     {{/if}}
-  </div>
-  {{/each}}
-  {{/block}}
+    {{/each}}
+  </section>
+</main>
+{{/block}}

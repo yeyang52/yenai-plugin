@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#c9d7f0"/>
+      <stop offset=".48" stop-color="#f1d9e6"/>
+      <stop offset="1" stop-color="#f5e9db"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#a9bfdc"/>
+      <stop offset="1" stop-color="#d4d8e8"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#fff9e8" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#f5cbbd" stop-opacity=".08"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1120v1500H0z"/>
+  <circle cx="830" cy="330" r="190" fill="url(#sun)"/>
+  <circle cx="830" cy="330" r="70" fill="#fff4df" opacity=".68"/>
+  <g fill="#fff" opacity=".42" filter="url(#soft)">
+    <ellipse cx="235" cy="340" rx="210" ry="42"/>
+    <ellipse cx="785" cy="570" rx="250" ry="36"/>
+    <ellipse cx="390" cy="690" rx="280" ry="26"/>
+  </g>
+  <path fill="#b4b9d5" opacity=".52" d="m0 770 125-120 78 75 152-188 168 207 114-132 188 172 106-103 189 150v230H0z"/>
+  <path fill="#929fbe" opacity=".42" d="m0 850 165-110 105 78 172-143 139 160 166-130 145 113 118-88 110 83v210H0z"/>
+  <path fill="url(#sea)" opacity=".82" d="M0 850q280-42 560 0t560 0v650H0z"/>
+  <g fill="none" stroke="#f7f2f3" stroke-linecap="round" opacity=".42">
+    <path stroke-width="5" d="M50 1010q220-26 440 0m100-25q220-25 430 0M130 1130q170-20 340 0m120-18q190-18 360 0M40 1270q210-22 400 0m170-32q200-16 410 0"/>
+    <path stroke-width="2" d="M340 1060q140-14 280 0m-170 130q160-12 320 0m-380 160q170-14 330 0"/>
+  </g>
+  <g fill="#f5d5df" opacity=".72">
+    <path d="M65 215c-10-20 7-38 22-25 8-22 33-12 27 8 23-7 30 20 11 28-8 19-34 14-35-2-17 12-35 5-25-9z"/>
+    <path d="M1010 720c-7-15 5-28 16-18 6-16 24-9 19 6 17-5 22 14 8 20-6 14-24 10-25-1-12 9-25 4-18-7z"/>
+    <path d="M262 900c-7-14 5-27 15-17 6-15 22-9 18 6 16-5 21 13 8 18-6 13-22 10-23-1-12 8-24 4-18-6z"/>
+    <path d="M920 1180c-6-13 5-24 14-16 5-13 20-8 16 5 14-4 19 12 7 17-5 12-20 9-21-1-10 8-21 4-16-5z"/>
+  </g>
+  <g fill="#fff" opacity=".35">
+    <circle cx="170" cy="510" r="3"/><circle cx="940" cy="470" r="4"/><circle cx="690" cy="220" r="3"/>
+    <circle cx="510" cy="820" r="3"/><circle cx="1060" cy="950" r="3"/><circle cx="90" cy="1320" r="4"/>
+  </g>
+</svg>

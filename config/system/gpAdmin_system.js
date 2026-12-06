@@ -26,227 +26,231 @@ export const helpCfg = {
 export const helpList = [
   {
     group: "基础功能",
+    artwork: "grid",
     list: [
       {
         icon: 1,
-        title: "#禁言 <@QQ> <时间>",
-        desc: "=-="
+        title: "#禁言 <@QQ> <时间>"
       },
       {
         icon: 2,
-        title: "#解禁 <@QQ>",
-        desc: "=-="
+        title: "#解禁 <@QQ>"
       },
       {
         icon: 3,
-        title: "#全体禁言|解禁",
-        desc: "顾名思义"
+        title: "#全体禁言|解禁"
       },
       {
         icon: 16,
         title: "#发通知 <消息>",
-        desc: "发送@全体的通知"
+        desc: "向全群发送通知"
       },
       {
         title: "#踢 <@QQ>",
-        desc: "顾名思义",
         icon: 4
       }, {
         title: "#发群公告 <文字>",
-        desc: "发送简易公告",
+        desc: "发布群公告",
         icon: 16
       }, {
         title: "#查群公告$",
-        desc: "查看现有公告",
+        desc: "查看本群公告",
         icon: 3
       }, {
         title: "#删群公告 <序号>",
-        desc: "用查看公告获取序号",
+        desc: "先查看公告获取序号",
         icon: 4
       },
       {
         title: "#获取禁言列表",
-        desc: "查看本群被禁言的人",
+        desc: "查看当前禁言成员",
         icon: 8
       },
       {
         title: "#解除全部禁言",
-        desc: "解除本群全部被禁言的人",
+        desc: "解除本群成员禁言",
         icon: 6
       },
       {
         title: "#查看n月没发言的人",
-        desc: "查看多少天|周|月没发言的人",
+        desc: "按周期筛选不活跃成员",
         icon: 15
       },
       {
         title: "#清理n天没发言的人",
-        desc: "清理多少天|周|月没发言的人",
+        desc: "移出指定周期未发言成员",
         icon: 14
       },
       {
         title: "#查看从未发言的人",
-        desc: "查看进群后从未发言的人",
+        desc: "查看入群后未发言成员",
         icon: 1
       },
       {
         title: "#清理从未发言的人",
-        desc: "清理进群后从未发言的人",
+        desc: "移出入群后未发言成员",
         icon: 5
       },
       {
         title: "#查看不活跃排行榜",
-        desc: "后面可以加数字",
+        desc: "可追加数量限制",
         icon: 16
       },
       {
         title: "#查看最近入群情况",
-        desc: "后面可以加数字",
+        desc: "可追加数量限制",
         icon: 4
       },
       {
         title: "#查看加群申请",
-        desc: "查看本群的加群申请",
+        desc: "查看待处理入群申请",
         icon: 2
       },
       {
         title: "#同意|拒绝加群申请<QQ>",
-        desc: "处理本群的加群申请",
+        desc: "处理指定入群申请",
         icon: 19
       },
       {
         title: "#同意|拒绝全部加群申请",
-        desc: "处理本群的全部加群申请",
+        desc: "批量处理入群申请",
         icon: 3
       },
       {
         title: "#加|移精",
-        desc: "回复消息进行加/移精",
+        desc: "回复目标消息操作",
         icon: 18
       },
       {
         title: "#我要自闭 <时间>",
-        desc: "自闭一会",
+        desc: "临时开启免打扰",
         icon: 20
       }
     ]
   }, {
     group: "字符",
+    artwork: "chat",
     list: [
       {
         title: "#幸运字符列表",
-        desc: "查看现有字符",
+        desc: "查看可用字符",
         icon: 16
       },
       {
         title: "#替换幸运字符+(id)",
-        desc: "用列表获取id",
+        desc: "先查看列表获取 ID",
         icon: 3
       },
       {
         title: "#抽幸运字符",
-        desc: "bot抽取字符",
+        desc: "抽取幸运字符",
         icon: 4
       },
       {
         title: "#开启|关闭幸运字符",
-        desc: "=-=",
         icon: 5
       }
     ]
   },
   {
     group: "定时禁言",
+    artwork: "clock",
     list: [
       {
         title: "#定时(禁言|解禁)00:00",
-        desc: "设置定时可用cron表达式设置",
+        desc: "使用 Cron 表达式设定时间",
         icon: 12
       }, {
         title: "#定时禁言任务",
-        desc: "查看禁言任务",
+        desc: "查看已设定任务",
         icon: 10
       }, {
         title: "#取消定时(禁言|解禁)",
-        desc: "取消查看禁言任务",
+        desc: "取消定时禁言或解禁任务",
         icon: 3
       }
     ]
   },
   {
     group: "群信息",
+    artwork: "people",
     list: [
       {
         icon: 2,
-        title: "#群星级",
-        desc: "查看群星级"
+        title: "#群星级"
       }, {
         title: "#哪个叼毛是龙王",
-        desc: "查看谁是龙王",
+        desc: "查询当前龙王",
         icon: 6
       }, {
         title: "#今日打卡",
-        desc: "查看今日打卡",
         icon: 5
       }, {
         title: "#群数据(7天)?",
-        desc: "活跃数据等",
+        desc: "查看群活跃统计",
         icon: 7
       }, {
         title: "#群发言榜单(7天)?",
-        desc: "不加7天查看昨天的数据",
+        desc: "默认查看昨日数据",
         icon: 16
       }
     ]
   }, {
-    group: "群投票(更多配置请看config/groupAdmin.yaml)",
+    group: "群投票",
+    artwork: "chart",
     list: [
       {
         title: "#(启用|禁用)投票(禁言|踢人)",
-        desc: "是否允许群员投票",
+        desc: "开启或关闭群员投票",
         icon: 4
       }, {
         title: "#投票(禁言|踢人)<@QQ>",
-        desc: "投票裁决不听话的群员",
+        desc: "发起禁言或踢人投票",
         icon: 6
       }, {
         title: "#(支持|反对)投票<@QQ>",
-        desc: "跟随投票",
+        desc: "为投票表态",
         icon: 12
       }, {
         title: "#投票设置超时时间<时间>",
-        desc: "单位：秒",
+        desc: "单位为秒",
         icon: 16
       }, {
         title: "#投票设置最低票数<数字>",
-        desc: "投票成功所需的人数",
+        desc: "设置投票通过所需票数",
         icon: 13
       }, {
         title: "#投票设置禁言时间<时间>",
-        desc: "投票成功禁言的时间，单位：秒",
+        desc: "设置投票通过后的禁言时长",
         icon: 15
+      }, {
+        icon: 9,
+        title: "#投票设置",
+        desc: "设置投票参数"
       }
     ]
   }, {
     group: "其他",
+    artwork: "sparkle",
     list: [
       {
         title: "#开启|关闭加群通知",
-        desc: "将加群申请发送至群",
+        desc: "在群内通知加群申请",
         icon: 2
       }, {
         title: "#群管(加|删)白 <@QQ>",
-        desc: "白名单可以不被群管功能操作",
+        desc: "将成员加入群管白名单",
         icon: 1
       }, {
         title: "#开启|关闭白名单解禁",
-        desc: "白名单被禁言时自动解禁",
+        desc: "自动解除白名单成员禁言",
         icon: 8
       }
     ]
   },
   {
     group: "进群验证",
+    artwork: "shield",
     list: [
       {
         title: "#开启验证",
@@ -260,84 +264,80 @@ export const helpList = [
       },
       {
         title: "#重新验证 <@群员>",
-        desc: "重新发起验证",
+        desc: "重新发送入群验证",
         icon: 1
       }, {
         title: "#绕过验证 <@群员>",
-        desc: "绕过本次验证",
+        desc: "跳过本次验证",
         icon: 3
       },
       {
         title: "#切换验证模式",
-        desc: "更换答案匹配模式",
+        desc: "切换验证答案匹配方式",
         icon: 2
       },
       {
         title: "#设置验证超时时间+(s)",
-        desc: "多少秒后踢出",
+        desc: "设置验证超时时长",
         icon: 17
       }
     ]
   }, {
     group: "违禁词",
+    artwork: "shield",
     list: [
       {
         title: "#新增违禁词.*",
-        desc: "文档查看具体用法",
         icon: 7
       },
       {
         title: "#删除违禁词.*",
-        desc: "---",
         icon: 3
       },
       {
         title: "#查看违禁词.*",
-        desc: "---",
         icon: 9
       },
       {
         title: "#违禁词列表",
-        desc: "列表",
         icon: 17
       },
       {
         title: "#设置违禁词禁言时间400",
-        desc: "禁言时间",
         icon: 11
       }
     ]
   }, {
     group: "Bot为群主可用",
+    artwork: "bot",
     list: [
       {
         title: "#设置管理 <@QQ>",
-        desc: "增加管理",
+        desc: "设置群管理员",
         icon: 8
       },
       {
         title: "#取消管理 <@QQ> ",
-        desc: "=-=",
         icon: 9
       },
       {
         title: "#申请头衔 <头衔>",
-        desc: "群员自己设置",
+        desc: "由成员自行设置",
         icon: 19
       },
       {
         title: "#修改头衔 <@QQ> <头衔>",
-        desc: "主人给别人设置",
+        desc: "为成员设置专属头衔",
         icon: 10
       },
       {
         title: "#(增加|减少|查看)头衔屏蔽词",
-        desc: "头衔屏蔽词",
+        desc: "管理头衔屏蔽词",
         icon: 2
       },
       {
         title: "#切换头衔屏蔽词匹配模式",
-        desc: "模糊匹配和精确匹配",
+        desc: "切换屏蔽词匹配方式",
         icon: 13
       }
     ]

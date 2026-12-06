@@ -1,8 +1,8 @@
 import plugin from "../../../lib/plugins/plugin.js"
-import fs from "fs"
 import _ from "lodash"
 import { Data } from "../components/index.js"
 import { puppeteer } from "../model/index.js"
+import { helpArtwork } from "../components/HelpArtwork.js"
 const helpType = {
   群管: "gpAdmin",
   娱乐: "fun"
@@ -61,37 +61,22 @@ async function help(e) {
       return true
     }
 
-    _.forEach(group.list, (help) => {
-      let icon = help.icon * 1
-      if (!icon) {
-        help.css = "display:none"
-      } else {
-        let x = (icon - 1) % 10
-        let y = (icon - x - 1) / 10
-        help.css = `background-position:-${x * 50}px -${y * 50}px`
-      }
-    })
-
-    helpGroup.push(group)
+    const artwork = helpArtwork[group.artwork] || helpArtwork.default
+    helpGroup.push({ ...group, artwork })
   })
+  const helpNav = [
+    { title: "全部功能", command: "#椰奶帮助", active: !special },
+    { title: "群管专区", command: "#椰奶群管帮助", active: special === "群管" },
+    { title: "娱乐专区", command: "#椰奶娱乐帮助", active: special === "娱乐" }
+  ]
+
   return await puppeteer.render("help/index", {
     helpCfg: helpConfig,
     helpGroup,
-    bg: await rodom(),
-    colCount: 3,
+    helpNav,
     element: "default"
   }, {
     e,
     scale: 1.2
   })
-}
-
-const rodom = async function() {
-  let image = fs.readdirSync("./plugins/yenai-plugin/resources/help/imgs/")
-  let list_img = []
-  for (let val of image) {
-    list_img.push(val)
-  }
-  let imgs = list_img.length == 1 ? list_img[0] : list_img[_.random(0, list_img.length - 1)]
-  return imgs
 }

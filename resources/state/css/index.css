@@ -65,11 +65,9 @@
 
 .fastFetch .content, .box[data-boxInfo=网络] .networkInfo .iface-note, .box[data-boxInfo=网络] .networkInfo .chartBox,
 .box[data-boxInfo=网络] .networkInfo .data > div, .box[data-boxInfo=网络] .psTest .data, .memory li, .memory .disk-io, .box[data-boxInfo=redis] .data, .box[data-boxInfo=进程负载] .info .list .stat, .box[data-boxInfo=进程负载] .process .form {
-  background: rgba(255, 255, 255, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.52);
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(34, 41, 52, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(10px);
+  border: 1px solid rgba(126, 117, 178, 0.13);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5);
 }
 
 .speed p, .box[data-boxInfo=进程负载] .process .form .cell {
@@ -116,7 +114,6 @@ li {
   background: rgba(255, 255, 255, 0.5);
   box-shadow: 0 8px 32px 0 rgba(51, 51, 52, 0.5), inset 3px 3px 10px 0px rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .box {
@@ -127,7 +124,8 @@ li {
   padding: 10px;
 }
 .box {
-  break-inside: avoid;
+  -moz-column-break-inside: avoid;
+       break-inside: avoid;
   display: block;
 }
 .box .time {
@@ -626,7 +624,8 @@ li {
   flex: 0 0 auto;
   width: 15px;
   height: 15px;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .botInfo .header .bot-meta .meta-item .meta-value {
   color: #202b3a;
@@ -689,7 +688,8 @@ li {
   flex: 0 0 auto;
   width: 15px;
   height: 15px;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .botInfo .header .bot-stats .stat-value {
   display: block;
@@ -902,6 +902,7 @@ li {
   left: 50%;
   bottom: 10px;
   transform: translateX(-50%);
+  width: -moz-max-content;
   width: max-content;
 }
 
@@ -1031,7 +1032,8 @@ li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 104px 128px;
   align-items: center;
-  column-gap: 12px;
+  -moz-column-gap: 12px;
+       column-gap: 12px;
 }
 .box[data-boxInfo=网络] .psTest .data .site-header {
   padding: 5px 10px 8px;
@@ -1259,7 +1261,8 @@ li {
   width: 18px;
   height: 18px;
   flex: 0 0 18px;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .mainHardware article {
   display: flex;
@@ -1296,7 +1299,8 @@ li {
   width: 14px;
   height: 14px;
   flex: 0 0 14px;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .mainHardware .resource-info-value {
   color: #263b58;
@@ -1311,7 +1315,8 @@ li {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  column-gap: 5px;
+  -moz-column-gap: 5px;
+       column-gap: 5px;
 }
 .mainHardware .resource-usage .used {
   color: #17191d;
@@ -1328,4 +1333,4 @@ li {
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-}
+}/*# sourceMappingURL=index.css.map */

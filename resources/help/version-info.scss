@@ -1,123 +1,227 @@
 body {
-    background-color: #141726;
+  width: 900px;
+  color: #30364a;
+  background: #f3f0f7;
 }
 
 .container {
-    width: 520px;
-    padding: 10px 0 10px 0;
-    background-size: 100% 100%;
-    background-color: #141726;
+  width: 900px;
+  padding: 30px 34px 22px;
+  overflow: hidden;
+  background-color: #f3f0f7;
+  background-image:
+    linear-gradient(rgba(246, 244, 250, .72), rgba(246, 244, 250, .8)),
+    url("./imgs/anime-background.svg");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
-.log-cont {
-    background-size: cover;
-    margin: 20px 25px;
-    border-radius: 15px;
-
-    .cont {
-        margin: 0;
-        background-color: rgb(41, 44, 53);
-        box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.4);
-        border-top: 1px solid rgba(255, 255, 255, 0.3);
-        border-left: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .cont-title {
-        font-size: 16px;
-        padding: 10px 20px 6px;
-        border-bottom: 1px solid #b5b5b5;
-
-        &.current-version {
-            font-size: 20px;
-        }
-    }
-
-    ul {
-        font-size: 14px;
-        padding-left: 20px;
-
-        li {
-            margin: 3px 0;
-        }
-
-        &.sub-log-ul {
-            li {
-                margin: 1px 0;
-            }
-        }
-    }
-
-    .cmd {
-        color: #d3bc8e;
-        display: inline-block;
-        border-radius: 3px;
-        background: rgba(0, 0, 0, 0.5);
-        padding: 0 3px;
-        margin: 1px 2px;
-    }
-
-    .strong {
-        color: #f9df8f;
-    }
-
-    .new {
-        display: inline-block;
-        width: 18px;
-        margin: 0 -3px 0 1px;
-
-        &:before {
-            content: "NEW";
-            display: inline-block;
-            transform: scale(0.6);
-            transform-origin: 0 0;
-            color: #d3bc8e;
-            white-space: nowrap;
-        }
-    }
+.release-page {
+  position: relative;
 }
 
-/* cont */
-.cont {
-    border-radius: 10px;
-    background-size: auto 100%;
-    margin: 5px 15px 5px 10px;
-    position: relative;
-    box-shadow: 0 0 1px 0 #ccc, 2px 2px 4px 0 rgba(50, 50, 50, 0.8);
-    overflow: hidden;
+.release-hero {
+  margin-bottom: 23px;
+  padding: 29px 36px;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 28px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .35));
+  box-shadow: 0 18px 42px rgba(93, 103, 151, .1), inset 0 1px 0 #fff;
+  backdrop-filter: blur(20px);
+}
+
+.eyebrow {
+  color: #7d70c1;
+  font: 700 11px/1.4 sans-serif;
+  letter-spacing: .2em;
+}
+
+.release-hero h1 {
+  margin: 10px 0 5px;
+  color: #393a55;
+  font-size: 34px;
+  letter-spacing: .03em;
+}
+
+.release-hero p {
+  color: #74788e;
+  font-size: 15px;
+}
+
+.release-list {
+  display: grid;
+  gap: 16px;
+}
+
+.release-card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .82);
+  border-radius: 23px;
+  background: rgba(255, 255, 255, .47);
+  box-shadow: 0 12px 30px rgba(93, 103, 151, .09), inset 0 1px 0 #fff;
+  backdrop-filter: blur(18px);
+}
+
+.release-card.is-current {
+  border-color: rgba(126, 112, 193, .3);
+}
+
+.release-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 22px 14px;
+}
+
+.release-mark {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+  background: #8c83bd;
+}
+
+.is-current .release-mark {
+  background: #6f63b3;
+  box-shadow: 0 0 0 4px rgba(111, 99, 179, .12);
+}
+
+.release-title-wrap {
+  min-width: 0;
+}
+
+.release-label {
+  display: block;
+  margin-bottom: 3px;
+  color: #9189ad;
+  font: 700 9px sans-serif;
+  letter-spacing: .15em;
+}
+
+.release-title-wrap h2 {
+  color: #484765;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.release-badge {
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #5c519e;
+  background: #efebf9;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.release-body {
+  padding: 0 22px 17px 45px;
+}
+
+.log-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-item {
+  position: relative;
+  margin-top: 9px;
+  padding: 10px 13px;
+  border: 1px solid rgba(126, 117, 178, .1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .42);
+}
+
+.log-item::before {
+  position: absolute;
+  top: 15px;
+  left: -17px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #aaa1cf;
+  content: "";
+}
+
+.log-title {
+  margin: 0;
+  color: #514b70;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sub-log-list {
+  margin: 6px 0 0;
+  padding-left: 17px;
+  color: #747b8e;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.sub-log-list li {
+  margin: 2px 0;
+}
+
+.log-title,
+.sub-log-list {
+  .cmd {
+    display: inline-block;
+    margin: 1px 2px;
+    padding: 0 5px;
+    border: 1px solid rgba(126, 117, 178, .14);
+    border-radius: 5px;
+    color: #675b9b;
+    background: rgba(239, 235, 249, .82);
+    font-family: "MapleMono", monospace;
+    font-size: .92em;
+  }
+
+  .strong {
+    color: #a05e7b;
+    font-weight: 800;
+    background: linear-gradient(transparent 62%, rgba(240, 195, 214, .55) 62%);
+  }
+
+  .important-update {
+    display: inline-block;
+    margin-right: 5px;
+    padding: 1px 6px;
+    border: 1px solid rgba(184, 119, 83, .18);
+    border-radius: 5px;
+    color: #a45f3d;
+    background: #fbefe7;
+    font-size: .78em;
+    font-weight: 800;
+    vertical-align: 1px;
+  }
+
+  .new {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 5px;
+    padding: 1px 5px;
+    border-radius: 999px;
     color: #fff;
-    font-size: 16px;
+    background: #8c78c4;
+    font: 700 8px/1.4 sans-serif;
+    letter-spacing: .05em;
+    vertical-align: middle;
 
-    &>ul {
-        &.cont-msg {
-            display: block;
-            padding: 5px 10px;
-            background: rgba(0, 0, 0, 0.5);
-        }
+    &::before {
+      content: "NEW";
     }
+  }
 }
 
-.cont-title {
-    color: #d3bc8e;
-    padding: 10px 20px;
-    text-align: left;
-    border-radius: 10px 10px 0 0;
-
-    span {
-        font-size: 12px;
-        color: #aaa;
-        margin-left: 10px;
-        font-weight: normal;
-    }
-
-    &.border-less {
-        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
-        box-shadow: none;
-        padding-bottom: 5px;
-    }
+.copyright {
+  color: rgba(91, 89, 122, .75);
+  text-shadow: none;
 }
 
-.cont-body {
-    padding: 10px 15px;
-    font-size: 12px;
-    font-weight: normal;
+.copyright .version {
+  color: #9a7acb;
 }

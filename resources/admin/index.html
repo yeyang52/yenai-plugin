@@ -1,38 +1,66 @@
-{{extend defaultLayout}} {{block 'css'}}
+{{extend defaultLayout}}
 
+{{block 'css'}}
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/admin/index.css" />
-<style>
-    .container {
-        background: url("{{_res_path}}/admin/imgs/bg/{{bg}}") #000144 top !important;
-        background-size: cover !important;
-        width: 800px;
-    }
-</style>
-{{/block}} {{block 'main'}}
+{{/block}}
 
-<div class="info_box">
-    <div class="head-box type{{bgType}}">
-        <div class="label">{{label ?? "#椰奶设置"}}</div>
-        <div class="title">{{title ?? "椰奶管理面板"}}</div>
-    </div>
-</div>
-{{each list}}
-<div class="cfg-box  {{specialList?.includes?.($index)? "cfg-special":""}}">
-    <div class="cfg-group">{{$index}}</div>
-    {{each $value v k}}
-    <ul class="cfg-ul">
-        <li class="cfg-li">
-            <div class="cfg-line">
-                {{v.key}}
-                <span class="cfg-hint">{{v.hint}}</span>
-                {{@v.value}}
+{{block 'main'}}
+<main class="settings-page">
+    <header class="settings-hero">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-copy">
+            <span class="eyebrow">YENAI PLUGIN · SETTINGS</span>
+            <h1>{{title ?? "椰奶管理面板"}}</h1>
+            <p>轻松查看与调整插件功能</p>
+        </div>
+    </header>
+
+    <nav class="settings-nav" aria-label="设置导航">
+        <div class="nav-intro">
+            <span class="nav-kicker">SETTINGS MENU</span>
+            <strong>快速切换设置分类</strong>
+            <small>发送对应命令打开设置面板</small>
+        </div>
+        <div class="nav-options">
+            {{each settingsNav item}}
+            <div class="nav-option {{if item.active}}is-active{{/if}}">
+                <span class="nav-title">{{item.title}}</span>
+                <code>{{item.command}}</code>
+                {{if item.active}}<span class="nav-current">当前页面</span>{{/if}}
             </div>
-            {{if v.desc}}
-            <div class="cfg-desc">{{v.desc}}</div>
-            {{/if}}
-        </li>
-    </ul>
-    {{/each}}
-</div>
-{{/each}}
+            {{/each}}
+        </div>
+    </nav>
+
+    <section class="settings-groups">
+        {{each list}}
+        <article class="settings-group {{specialList?.includes?.($index)? "is-special":""}}">
+            <header class="group-heading">
+                <span class="group-mark" aria-hidden="true"></span>
+                <h2>{{$index}}</h2>
+                <span class="group-caption">SETTINGS</span>
+            </header>
+            <div class="settings-grid">
+                {{each $value v k}}
+                <div class="setting-card">
+                    <div class="setting-main">
+                        <div class="setting-copy">
+                            <strong class="setting-name">{{v.key}}</strong>
+                            {{if v.desc}}
+                            <p class="setting-desc">{{v.desc}}</p>
+                            {{/if}}
+                        </div>
+                        {{@v.value}}
+                    </div>
+                    {{if v.hint}}
+                    <div class="setting-hint"><code>{{v.hint}}</code></div>
+                    {{/if}}
+                </div>
+                {{/each}}
+            </div>
+        </article>
+        {{/each}}
+    </section>
+</main>
 {{/block}}

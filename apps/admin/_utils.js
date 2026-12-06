@@ -1,6 +1,4 @@
 import { puppeteer } from "../../model/index.js"
-import fs from "fs"
-import _ from "lodash"
 export const getStatus = function(rote, badge) {
   let _badge = ""
   if (badge) {
@@ -52,21 +50,17 @@ export function checkNumberValue(value, limit) {
 }
 
 export async function sendImg(e, data) {
+  const settingsNav = [
+    { title: "基础设置", command: "#椰奶设置", active: data.label === "#椰奶设置" },
+    { title: "通知设置", command: "#椰奶通知设置", active: data.label === "#椰奶通知设置" },
+    { title: "娱乐设置", command: "#椰奶娱乐设置", active: data.label === "#椰奶娱乐设置" }
+  ]
+
   return await puppeteer.render("admin/index", {
     ...data,
-    bg: await rodom()
+    settingsNav
   }, {
     e,
     scale: 1.4
   })
-}
-
-const rodom = async function() {
-  let image = fs.readdirSync("./plugins/yenai-plugin/resources/admin/imgs/bg")
-  let listImg = []
-  for (let val of image) {
-    listImg.push(val)
-  }
-  let imgs = listImg.length == 1 ? listImg[0] : listImg[_.random(0, listImg.length - 1)]
-  return imgs
 }

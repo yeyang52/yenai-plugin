@@ -17,6 +17,7 @@ const getLine = function(line) {
   line = line.replace(/`\s*/g, "</span>")
   line = line.replace(/\s*\*\*([^*]+\*\*)/g, "<span class=\"strong\">$1")
   line = line.replace(/\*\*\s*/g, "</span>")
+  line = line.replace(/\[(?:!|重点|重要|highlight)\]\s*/gi, "<span class=\"important-update\">重点更新</span> ")
   line = line.replace(/ⁿᵉʷ/g, "<span class=\"new\"></span>")
   return line
 }

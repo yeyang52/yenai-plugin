@@ -5,31 +5,42 @@
 {{/block}}
 
 {{block 'main'}}
-{{each changelogs ds idx}}
-<div class="log-cont">
-  <div class="cont">
-    {{if idx === 0 }}
-    <div class="cont-title current-version">当前版本 {{ds.version}}</div>
-    {{else}}
-    <div class="cont-title">椰奶版本 {{ds.version}}</div>
-    {{/if}}
-    <div class="cont-body">
-      <ul class="log-ul">
-        {{each ds.logs log}}
-        <li>
-          <p>{{@log.title}}</p>
-          {{if log.logs.length > 0}}
-          <ul class="sub-log-ul">
-            {{each log.logs ls}}
-            <li>{{@ls}}</li>
-            {{/each}}
-          </ul>
-          {{/if}}
-        </li>
-        {{/each}}
-      </ul>
-    </div>
-  </div>
-</div>
-{{/each}}
+<main class="release-page">
+  <header class="release-hero">
+    <span class="eyebrow">YENAI PLUGIN · RELEASE NOTES</span>
+    <h1>版本记录</h1>
+    <p>来看看椰奶这次又带来了什么新变化</p>
+  </header>
+
+  <section class="release-list">
+    {{each changelogs ds idx}}
+    <article class="release-card {{if idx === 0}}is-current{{/if}}">
+      <header class="release-heading">
+        <span class="release-mark" aria-hidden="true"></span>
+        <div class="release-title-wrap">
+          <span class="release-label">{{if idx === 0}}CURRENT VERSION{{else}}YENAI PLUGIN{{/if}}</span>
+          <h2>{{ds.version}}</h2>
+        </div>
+        {{if idx === 0}}<span class="release-badge">当前版本</span>{{/if}}
+      </header>
+      <div class="release-body">
+        <ul class="log-list">
+          {{each ds.logs log}}
+          <li class="log-item">
+            <p class="log-title">{{@log.title}}</p>
+            {{if log.logs && log.logs.length > 0}}
+            <ul class="sub-log-list">
+              {{each log.logs ls}}
+              <li>{{@ls}}</li>
+              {{/each}}
+            </ul>
+            {{/if}}
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+    </article>
+    {{/each}}
+  </section>
+</main>
 {{/block}}

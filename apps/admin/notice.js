@@ -167,7 +167,8 @@ export class Admin_Notice extends plugin {
         if (!key) continue
         map[type].push({
           key,
-          value: getStatus(obj[k])
+          value: getStatus(obj[k]),
+          desc: "此范围的单独设置，不修改默认通知配置。"
         })
       }
       if (!map[type]?.length) delete map[type]
@@ -193,30 +194,31 @@ export class Admin_Notice extends plugin {
             key: "好友消息",
             value: data.privateMessage,
             hint: "#椰奶通知设置好友消息 + 开启/关闭",
-            desc: "好友的消息转发给主人，包括戳一戳"
+            desc: "将机器人收到的好友私聊和戳一戳转发给主人。"
           },
           {
             key: "群消息",
             value: data.groupMessage,
             hint: "#椰奶通知设置群消息 + 开启/关闭",
-            desc: "\"所有群聊\"的消息转发给主人"
+            desc: "默认将机器人收到的群消息转发给主人，可按群单独调整。"
           },
           {
             key: "群临时消息",
             value: data.grouptemporaryMessage,
             hint: "#椰奶通知设置群临时消息 + 开启/关闭",
-            desc: "群聊临时消息"
+            desc: "将群成员通过临时会话发给机器人的私聊消息转发给主人。"
           },
           {
             key: "群撤回",
             value: data.groupRecall,
             hint: "#椰奶通知设置群撤回 + 开启/关闭",
-            desc: "群撤回监听"
+            desc: "群消息被撤回时通知主人，并附上尚未过期的消息内容。"
           },
           {
             key: "好友撤回",
             value: data.PrivateRecall,
-            hint: "#椰奶通知设置好友撤回 + 开启/关闭"
+            hint: "#椰奶通知设置好友撤回 + 开启/关闭",
+            desc: "好友撤回私聊消息时通知主人，并附上尚未过期的消息内容。"
           }
         ],
         申请通知: [
@@ -224,18 +226,19 @@ export class Admin_Notice extends plugin {
             key: "好友申请",
             value: data.friendRequest,
             hint: "#椰奶通知设置好友申请 + 开启/关闭",
-            desc: "可以同意或拒绝"
+            desc: "通知主人有新的好友申请。未自动处理时，可引用通知回复「同意」或「拒绝」。"
           },
           {
             key: "加群申请",
             value: data.addGroupApplication,
             hint: "#椰奶通知设置加群申请 + 开启/关闭",
-            desc: "加群申请通知"
+            desc: "有人申请加入机器人所在的群时，将申请信息转发给主人。"
           },
           {
             key: "群聊邀请",
             value: data.groupInviteRequest,
-            hint: "#椰奶通知设置群邀请 + 开启/关闭"
+            hint: "#椰奶通知设置群邀请 + 开启/关闭",
+            desc: "有人邀请机器人入群时通知主人。未自动处理时，可引用通知回复「同意」或「拒绝」。"
           }
         ],
         列表变动: [
@@ -243,31 +246,33 @@ export class Admin_Notice extends plugin {
             key: "好友列表变动",
             value: data.friendNumberChange,
             hint: "#椰奶通知设置好友列表变动 + 开启/关闭",
-            desc: "好友的增加或减少发送给主人"
+            desc: "机器人新增或失去好友时通知主人。"
           },
           {
             key: "群聊列表变动",
             value: data.groupNumberChange,
             hint: "#椰奶通知设置群聊列表变动 + 开启/关闭",
-            desc: "群聊的增加或减少发送给主人"
+            desc: "机器人入群、被移出群聊，或收到群解散、转让事件时通知主人。"
           },
           {
             key: "群成员变动",
             value: data.groupMemberNumberChange,
             hint: "#椰奶通知设置群成员变动 + 开启/关闭",
-            desc: "群成员的增加或减少发送给主人"
+            desc: "群成员入群、退群或被移出时通知主人。"
           },
           {
             key: "群管理变动",
             value: data.groupAdminChange,
-            hint: "#椰奶通知设置群管理变动 + 开启/关闭"
+            hint: "#椰奶通知设置群管理变动 + 开启/关闭",
+            desc: "群管理员被设置或取消时通知主人，包括机器人的管理员身份变动。"
           }
         ],
         其他通知: [
           {
-            key: "Bot被禁言",
+            key: "机器人禁言通知",
             value: data.botBeenBanned,
-            hint: "#椰奶通知设置禁言 + 开启/关闭"
+            hint: "#椰奶通知设置禁言 + 开启/关闭",
+            desc: "机器人在群里被禁言或解除禁言时通知主人。"
           }
         ],
         系统设置: [
@@ -275,13 +280,13 @@ export class Admin_Notice extends plugin {
             key: "通知全部主人",
             value: data.notificationsAll,
             hint: "#椰奶通知设置全部通知 + 开启/关闭",
-            desc: "将通知发送给设置的全部主人，关闭则发给第一个主人"
+            desc: "开启后发送给所有主人；关闭后仅发送给首位主人。不改变各类通知的开关。"
           },
           {
-            key: "删除缓存时间",
+            key: "撤回消息缓存时长",
             value: data.msgSaveDeltime,
-            hint: "#椰奶设置删除缓存时间 + 时间(秒)",
-            desc: "不建议设置太久"
+            hint: "#椰奶通知设置删除缓存时间120秒",
+            desc: "开启撤回通知后，原消息的缓存保留时间，单位为秒。缓存过期后不再转发该条撤回。"
           }
         ],
         ...map

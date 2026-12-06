@@ -80,19 +80,19 @@ export class Admin_Index extends plugin {
             key: "陌生人点赞",
             value: getStatus(Config.thumbUp.strangeThumbUp),
             hint: "#椰奶设置陌生人点赞 + 开启/关闭",
-            desc: "不活跃的号可能会点赞失败"
+            desc: "允许机器人尝试给非好友点赞；关闭后仅给好友点赞。"
           },
           {
             key: "椰奶作为默认状态",
             value: getStatus(Config.state.defaultState),
             hint: "#椰奶设置状态 + 开启/关闭",
-            desc: "开启后将使用椰奶版状态作为yunzai的默认状态"
+            desc: "开启后，发送 #状态 可查看椰奶状态；关闭后请使用 #椰奶状态。"
           },
           {
             key: "渲染精度",
             value: getStatus(Config.other.renderScale),
             hint: "#椰奶设置渲染精度100",
-            desc: "可选值50~200，建议100。设置高精度会提高图片的精细度，但因图片较大可能会影响渲染与发送速度"
+            desc: "调整生成图片的缩放比例。范围 50–200，100 为基准；比例越高，图片越大，生成和发送可能更慢。"
           }
         ]
       }

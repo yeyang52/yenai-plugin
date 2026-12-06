@@ -105,14 +105,14 @@ body {
 .nav-intro strong {
   display: block;
   color: #484765;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .nav-intro small {
   display: block;
   margin-top: 4px;
   color: #81869b;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .nav-options {
@@ -137,13 +137,14 @@ body {
 
 .nav-title {
   color: #62647d;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
-.nav-option code {
+.nav-command {
   color: #776ba9;
-  font: 10px/1.3 sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .nav-option.is-active {
@@ -164,7 +165,7 @@ body {
   border-radius: 8px;
   color: #fff;
   background: #7062c6;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .settings-groups {
@@ -220,11 +221,21 @@ body {
 }
 
 .setting-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
   min-width: 0;
   padding: 15px 16px 12px;
   border: 1px solid rgba(126, 117, 178, 0.13);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.5);
+}
+
+@supports (grid-template-rows: subgrid) {
+  .setting-card {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
 }
 
 .setting-main {
@@ -241,17 +252,17 @@ body {
 
 .setting-name {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
   color: #514b70;
-  font-size: 15px;
-  line-height: 1.35;
+  font-size: 17px;
+  line-height: 1.4;
 }
 
 .setting-desc {
   margin: 0;
   color: #7a8092;
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 .cfg-status {
@@ -284,9 +295,10 @@ body {
   border-top: 1px solid rgba(126, 117, 178, 0.1);
 }
 
-.setting-hint code {
+.setting-hint {
   color: #776ba9;
-  font: 11px/1.5 sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
   overflow-wrap: anywhere;
 }
 
@@ -309,4 +321,4 @@ body {
 
 .copyright .version {
   color: #9a7acb;
-}
+}/*# sourceMappingURL=index.css.map */

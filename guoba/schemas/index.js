@@ -87,7 +87,7 @@ export function setConfigData(data, { Result }) {
       removeExcessAlone(y, dataMap.groupAdmin, "groupVerify.SuccessMsgs")
     }
   }
-  return Result.ok({}, "保存成功辣ε(*´･ω･)з")
+  return Result.ok({}, "配置已保存")
 }
 
 function removeExcessAlone(yamlReader, newData, path = "") {

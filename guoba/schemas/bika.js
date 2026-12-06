@@ -5,41 +5,41 @@ export default [
   },
   {
     field: "bika.allowPM",
-    label: "哔咔私聊使用",
-    bottomHelpMessage: "哔咔是否允许私聊使用",
+    label: "允许私聊使用哔咔",
+    bottomHelpMessage: "关闭后，哔咔命令仅在群聊可用。",
     component: "Switch"
   },
   {
     field: "bika.bikaDirectConnection",
     label: "哔咔图片直连",
-    bottomHelpMessage: "直接使用官方图片链接发送，请确保你的网络环境可以访问哔咔",
+    bottomHelpMessage: "使用哔咔官方图片地址。开启前请确认机器人能访问图片服务器。",
     component: "Switch"
   },
   {
     field: "bika.limit",
-    label: "哔咔次数限制",
-    bottomHelpMessage: "每名用户每日次数限制（0 则无限制）",
+    label: "哔咔每日使用上限",
+    bottomHelpMessage: "按用户计次；设为 0 不限制。",
     component: "InputNumber"
   },
   {
     field: "bika.bikaImageProxy",
-    label: "哔咔图片反代",
-    bottomHelpMessage: "哔咔图片反代服务，如可以直接访问bika请直接打开图片直连",
+    label: "哔咔图片反代域名",
+    bottomHelpMessage: "关闭图片直连后使用。只填域名，不加 https:// 或路径。",
     component: "Input"
   },
   {
     field: "bika.imageQuality",
     label: "哔咔图片质量",
-    bottomHelpMessage: "哔咔返回的图片质量",
+    bottomHelpMessage: "选择请求哔咔图片时使用的画质。",
     component: "Select",
     componentProps: {
       options: [
-        { label: "低", value: "low" },
-        { label: "中", value: "medium" },
-        { label: "高", value: "high" },
+        { label: "低画质", value: "low" },
+        { label: "中等画质", value: "medium" },
+        { label: "高画质", value: "high" },
         { label: "原图", value: "original" }
       ],
-      placeholder: "请选择图片质量"
+      placeholder: "选择哔咔图片画质"
     }
   }
 ]

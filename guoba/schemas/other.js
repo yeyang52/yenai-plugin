@@ -1,26 +1,26 @@
 export default [
   {
     component: "SOFT_GROUP_BEGIN",
-    label: "其他配置"
+    label: "通用配置"
   },
   {
     field: "other.autoMaegeCfg",
-    label: "配置文件合并",
-    bottomHelpMessage: "检测到默认配置文件更新自动合并用户配置文件",
+    label: "自动合并默认配置",
+    bottomHelpMessage: "加载配置时，将默认配置中新加的字段补入用户配置。",
     component: "Switch"
   },
   {
     field: "other.githubAssetsImg",
-    label: "github缩略图",
-    bottomHelpMessage: "检测到github链接自动发送缩略图",
+    label: "GitHub 链接预览",
+    bottomHelpMessage: "收到可识别的 GitHub 链接时，自动发送预览图。",
     component: "Switch"
   },
   {
     field: "other.renderScale",
-    label: "渲染精度",
+    label: "图片渲染缩放比例",
     component: "InputNumber",
     componentProps: { min: 50, max: 200 },
-    bottomHelpMessage: "数字越大渲染精度越高，但会占用更多资源 50 - 200"
+    bottomHelpMessage: "范围 50–200，100 为基准。比例越高，生成的图片越大，占用的资源也越多。"
   }
 
 ]

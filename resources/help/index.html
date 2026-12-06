@@ -28,7 +28,7 @@
       {{each helpNav item}}
       <div class="nav-option {{if item.active}}is-active{{/if}}">
         <span class="nav-title">{{item.title}}</span>
-        <code>{{item.command}}</code>
+        <span class="nav-command">{{item.command}}</span>
         {{if item.active}}<span class="nav-current">当前页面</span>{{/if}}
       </div>
       {{/each}}

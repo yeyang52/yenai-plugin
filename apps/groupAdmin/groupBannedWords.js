@@ -11,7 +11,7 @@ export class GroupBannedWords extends plugin {
       priority: 1,
       rule: [
         {
-          reg: "^#?新增(模糊|精确|正则1|正则2|正则)?(踢|禁|撤|踢撤|禁撤|踢黑)?违禁词",
+          reg: "^#?新增(模糊|精确|正则)?(踢|禁|撤|踢撤|禁撤|踢黑)?违禁词",
           fnc: "add"
         },
         {
@@ -58,15 +58,14 @@ export class GroupBannedWords extends plugin {
   async help(e) {
     const msg = [
       "该命令匹配正则：",
-      "^#?新增(模糊|精确|正则1|正则2|正则)?(踢|禁|撤|踢撤|禁撤|踢黑)?违禁词",
+      "^#?新增(模糊|精确|正则)?(踢|禁|撤|踢撤|禁撤|踢黑)?违禁词",
       "-------------------",
-      "支持的模式：模糊，精确，正则1，正则2",
+      "支持的模式：模糊，精确，正则",
       "支持的处理方式：踢，禁，撤，踢撤，禁撤，踢黑",
       "-------------------",
       "命令示例：",
       "\"#新增违禁词123\" --- 默认添加精确禁违禁词",
-      "\"#新增正则1违禁词^123456$\" --- 该种方法需将\"\\\"转义，如：\\d+\\d+\\d+，默认添加正则为正则1",
-      "\"#新增正则2违禁词/^123456$/\" --- 该种方法无需转义",
+      "\"#新增正则违禁词^123456$\" --- 该种方法需将\"\\\"转义，如：\\d+\\d+\\d+，默认添加正则为正则1",
       "\"#新增模糊踢违禁词123\" --- 添加模糊匹配处理方法为踢出群聊的正则"
     ].join("\n")
     e.reply(msg)
@@ -155,17 +154,13 @@ export class GroupBannedWords extends plugin {
   async add(e) {
     if (!common.checkPermission(e, "admin", "admin")) return false
     let word = this.#trimAlias(this.message)
-    let [ , matchType, penaltyType, words ] = word.match(/#?新增(模糊|精确|正则1|正则2|正则)?(踢|禁|撤|踢撤|禁撤)?违禁词(.*)/)
+    let [ , matchType, penaltyType, words ] = word.match(/#?新增(模糊|精确|正则)?(踢|禁|撤|踢撤|禁撤)?违禁词(.*)/)
 
     if (!words) return this.help(e)
     // 校验正则
-    if (/正则(1|2)?/.test(matchType)) {
+    if (/正则/.test(matchType)) {
       try {
-        if (matchType == "正则2") {
-          global.eval(words)
-        } else {
-          words = new RegExp(words)
-        }
+        words = new RegExp(words)
       } catch (error) {
         logger.error(`${Log_Prefix} 违禁词正则错误`, error)
         let msg = [
@@ -174,9 +169,6 @@ export class GroupBannedWords extends plugin {
           "使用示例：",
           "#新增正则违禁词^123456$",
           "该种方法需将\"\\\"转义，如：\\d+\\d+\\d+",
-          "-------------------",
-          "#新增正则2违禁词/^123456$/",
-          "改种方法无需转义，如：/^123456$/"
         ].join("\n")
         return e.reply(msg)
       }

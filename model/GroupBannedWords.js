@@ -126,8 +126,6 @@ export default new class {
         data[item].rawItem = item
         if (data[item].matchType == 2) {
           _data.set(new RegExp(escapeRegExp(item)), data[item])
-        } else if (data[item].matchType == 3) {
-          _data.set(global.eval(item), data[item])
         } else {
           _data.set(new RegExp(`^${escapeRegExp(item)}$`), data[item])
         }

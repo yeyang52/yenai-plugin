@@ -36,7 +36,7 @@ export class GroupWhiteListCtrl extends plugin {
    * @param model
    */
   async addList(e, custom, operation, model) {
-    if (!common.checkPermission(e, "admin", "admin")) return
+    if (!common.checkPermission(e, "master")) return
 
     operation ||= /加/.test(e.msg) ? "add" : "del"
     model ||= /黑/.test(e.msg) ? "blackQQ" : "whiteQQ"
@@ -46,14 +46,31 @@ export class GroupWhiteListCtrl extends plugin {
 
     if (!qq) return this.reply(`❎ 请艾特或输入需要加${type}的QQ`)
 
-    const list = Config.groupAdmin[model]
-    const isWhite = list.includes(qq)
+    const result = this.modifyList(qq, operation, model)
+    if (!result.ok) return this.reply(`❎ 此人${result.already ? "已在" : "未在"}群管${type}名单${result.already ? "内" : "中"}`)
 
-    if (isWhite && operation === "add") return this.reply(`❎ 此人已在群管${type}名单内`)
-    if (!isWhite && operation === "del") return this.reply(`❎ 此人未在群管${type}名单中`)
+    e.reply(`✅ 群管${type}名单已${operation === "add" ? "加入" : "删除"}${qq}`)
+  }
+
+  /**
+   * 修改全局黑白名单，供已授权的管理流程及自动处罚逻辑调用。
+   * @param {number|string} qq
+   * @param {"add"|"del"} operation
+   * @param {"whiteQQ"|"blackQQ"} model
+   */
+  modifyList(qq, operation, model) {
+    const list = Config.groupAdmin[model]
+    if (!Array.isArray(list) || ![ "whiteQQ", "blackQQ" ].includes(model) || ![ "add", "del" ].includes(operation)) {
+      return { ok: false, already: false }
+    }
+
+    const exists = list.includes(qq)
+    if ((exists && operation === "add") || (!exists && operation === "del")) {
+      return { ok: false, already: exists }
+    }
 
     Config.modifyArr("groupAdmin", model, qq, operation)
-    e.reply(`✅ 群管${type}名单已${operation === "add" ? "加入" : "删除"}${qq}`)
+    return { ok: true }
   }
 
   /**

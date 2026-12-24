@@ -91,6 +91,10 @@ export class GroupVerify extends plugin {
   }
 
   async cmdReverifyNeverSpeak(e) {
+    if (!common.checkPermission(e, "admin", "admin")) return
+
+    if (!this.verifycfg.openGroup.includes(e.group_id)) return e.reply("当前群未开启验证哦~", true)
+
     let list = null
     try {
       list = await new Ga(e).getNeverSpeak(e.group_id)

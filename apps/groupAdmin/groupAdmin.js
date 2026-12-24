@@ -156,6 +156,7 @@ export class GroupAdmin extends plugin {
 
   async kickMember(e) {
     if (!common.checkPermission(e, "admin", "admin")) return true
+    if (/黑/.test(e.msg) && !common.checkPermission(e, "master")) return true
     let qq = e.message.filter(item => item.type == "at").map(item => item.qq)
     if (qq.length < 2) qq = qq[0] || e.msg.replace(/#|踢黑?/g, "").trim()
     try {
@@ -169,7 +170,7 @@ export class GroupAdmin extends plugin {
           _qq.push(qq)
         }
         for await (let id of _qq) {
-          new GroupWhiteListCtrl().addList(e, id, "add", "blackQQ")
+          new GroupWhiteListCtrl().modifyList(id, "add", "blackQQ")
         }
       }
     } catch (err) {

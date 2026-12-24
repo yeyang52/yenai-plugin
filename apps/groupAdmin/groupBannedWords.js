@@ -105,7 +105,7 @@ export class GroupBannedWords extends plugin {
         e.recall()
       },
       6: () => {
-        new GroupWhiteListCtrl().addList(e, e.user_id, "add", "blackQQ")
+        new GroupWhiteListCtrl().modifyList(e.user_id, "add", "blackQQ")
         e.member.kick()
       }
     }
